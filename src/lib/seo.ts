@@ -6,7 +6,7 @@ export const personSchema = {
   "@id": PERSON_ID,
   name: "Cristian Sanchez-Aguilera",
   url: SITE_URL,
-  jobTitle: "Founder, seller, and product builder",
+  jobTitle: "Account Executive and founder of Northmark",
   sameAs: [
     "https://github.com/Cristian0101",
     "https://linkedin.com/in/cristian-sanchez-aguilera",
@@ -14,7 +14,8 @@ export const personSchema = {
   ],
   worksFor: {
     "@type": "Organization",
-    name: "Northmark Industries",
+    name: "Northmark",
+    url: "https://northmarkcompany.com/",
   },
 };
 

@@ -83,7 +83,7 @@ export default function RulesPage() {
       </ol>
 
       <footer className="blog-footer">
-        <p>© 2026 Cristian Sanchez-Aguilera</p>
+        <Link href="/blog">← Back to writing</Link>
       </footer>
     </main>
   )

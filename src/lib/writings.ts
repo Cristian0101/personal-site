@@ -42,6 +42,16 @@ export const originIssue: Writing = {
 export const defaultNewsletterIssues: Writing[] = [originMk2Issue, originIssue];
 
 const nativeWritings: Writing[] = [
+  {
+    id: "northmark",
+    kind: "essay",
+    title: "Why I built Northmark.",
+    subtitle: "A letter from Cristian Sanchez-Aguilera",
+    date: "December 2026",
+    href: "/northmark",
+    source: "Letter",
+    sortDate: "2026-12-01",
+  },
   ...posts.map((post) => ({
     id: post.slug,
     kind: "essay" as const,

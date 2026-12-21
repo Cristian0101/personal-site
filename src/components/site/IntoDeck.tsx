@@ -20,7 +20,7 @@ export function IntoDeck({ groups }: { groups: IntoGroup[] }) {
   const slidesRef = useRef<(HTMLElement | null)[]>([]);
   const indexRef = useRef(0);
   const [index, setIndex] = useState(0);
-  indexRef.current = index;
+  useLayoutEffect(() => { indexRef.current = index; }, [index]);
   const dragRef = useRef<{
     pointerId: number;
     startX: number;
@@ -34,11 +34,11 @@ export function IntoDeck({ groups }: { groups: IntoGroup[] }) {
     setIndex(clamped);
     const slide = slidesRef.current[clamped];
     if (slide) {
-      slide.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+      slide.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", inline: "start", block: "nearest" });
       return;
     }
     if (track) {
-      track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
+      track.scrollTo({ left: clamped * track.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }
   }, [groups.length]);
 
@@ -136,7 +136,7 @@ export function IntoDeck({ groups }: { groups: IntoGroup[] }) {
       if (drag.dragging) {
         const width = track.clientWidth;
         const next = Math.round(track.scrollLeft / width);
-        track.scrollTo({ left: next * width, behavior: "smooth" });
+        track.scrollTo({ left: next * width, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }
       track.classList.remove("is-dragging");
       dragRef.current = null;
@@ -165,10 +165,12 @@ export function IntoDeck({ groups }: { groups: IntoGroup[] }) {
         if (event.key === "ArrowRight") {
           event.preventDefault();
           goTo(index + 1);
+          document.getElementById("into-tab-" + (index + 1))?.focus({preventScroll:true});
         }
         if (event.key === "ArrowLeft") {
           event.preventDefault();
           goTo(index - 1);
+          document.getElementById("into-tab-" + (index - 1))?.focus({preventScroll:true});
         }
       }}
     >
@@ -235,14 +237,14 @@ export function IntoDeck({ groups }: { groups: IntoGroup[] }) {
         >
           <CaretLeft size={16} weight="bold" />
         </button>
-        <div className="into-deck__dots" aria-hidden="true">
+        <div className="into-deck__dots">
           {groups.map((group, groupIndex) => (
             <button
               key={group.title}
               type="button"
               className={index === groupIndex ? "is-active" : ""}
               onClick={() => goTo(groupIndex)}
-              tabIndex={-1}
+              aria-label={"Show " + group.title} aria-pressed={index === groupIndex}
             />
           ))}
         </div>

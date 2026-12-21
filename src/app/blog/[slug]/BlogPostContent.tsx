@@ -1,4 +1,4 @@
-"use client";
+
 
 import Link from "next/link";
 import type { BlogPost } from "@/lib/posts";
@@ -63,13 +63,13 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
   const blocks = post.content.split("\n\n");
 
   return (
-    <main id="main" className="blog-doc">
+    <main id="main" className="blog-doc article-doc">
       <Link href="/blog" className="blog-back">
         ← Back
       </Link>
 
       <header>
-        <p className="blog-doc__label">Writing</p>
+        <p className="blog-doc__label">Origin</p>
         <h1>{post.title}</h1>
         <p className="blog-doc__meta">
           {post.date} · {post.readTime}

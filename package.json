@@ -7,6 +7,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "test:monochrome": "node scripts/test-monochrome.mjs",
     "test:resources": "node scripts/test-resources.mjs",
     "build:scorecard": "node scripts/build-interview-scorecard.mjs",
     "test:resources:browser": "node scripts/test-resources-browser.mjs",

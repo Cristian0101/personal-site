@@ -2,7 +2,15 @@
 
 import { Moon, Sun } from "@phosphor-icons/react";
 import { useTheme } from "next-themes";
-import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 
 export const typefaces = [
   { id: "inter", label: "Inter", specimen: "Ag" },
@@ -50,35 +58,40 @@ export function useAppearance() {
 }
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
-  const [font, setFontState] = useState<TypefaceId>("serif");
-  const [size, setSizeState] = useState<SizeId>("regular");
-  const [width, setWidthState] = useState<WidthId>("narrow");
-
-  useEffect(() => {
+  const mounted = useSyncExternalStore(subscribe, clientTrue, serverFalse);
+  const [saved] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("csa-appearance") ?? "{}") as Partial<AppearanceState>;
-      if (saved.font && typefaces.some((item) => item.id === saved.font)) setFontState(saved.font);
-      if (saved.size && sizes.some((item) => item.id === saved.size)) setSizeState(saved.size);
-      if (saved.width && widths.some((item) => item.id === saved.width)) setWidthState(saved.width);
+      return JSON.parse(window.localStorage.getItem("csa-appearance") ?? "{}") as Partial<AppearanceState>;
     } catch {
-      /* keep defaults */
+      return {};
     }
-  }, []);
-
+  });
+  const [font, setFontState] = useState<TypefaceId>(
+    () => typefaces.find((t) => t.id === saved?.font)?.id ?? "inter",
+  );
+  const [size, setSizeState] = useState<SizeId>(
+    () => sizes.find((t) => t.id === saved?.size)?.id ?? "regular",
+  );
+  const [width, setWidthState] = useState<WidthId>(
+    () => widths.find((t) => t.id === saved?.width)?.id ?? "narrow",
+  );
   useEffect(() => {
+    if (!mounted) return;
     const root = document.documentElement;
-    root.dataset.font = font;
-    root.dataset.size = size;
-    root.dataset.width = width;
-    localStorage.setItem("csa-appearance", JSON.stringify({ font, size, width }));
-  }, [font, size, width]);
+    Object.assign(root.dataset, { font, size, width });
+    try {
+      localStorage.setItem("csa-appearance", JSON.stringify({ font, size, width }));
+    } catch {
+      /* Private browsing may disable storage. */
+    }
+  }, [font, size, width, mounted]);
 
   return (
     <AppearanceContext.Provider
       value={{
-        font,
-        size,
-        width,
+        font: mounted ? font : "inter",
+        size: mounted ? size : "regular",
+        width: mounted ? width : "narrow",
         setFont: setFontState,
         setSize: setSizeState,
         setWidth: setWidthState,
@@ -105,17 +118,33 @@ export function Customize() {
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        rootRef.current?.querySelector("button")?.focus();
+      }
+    };
+    window.addEventListener("keydown", escape);
     window.addEventListener("pointerdown", onPointerDown);
-    return () => window.removeEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", escape);
+    };
   }, [open]);
 
   return (
-    <div ref={rootRef} className={`customize${open ? " is-open" : ""}`}>
+    <div
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      ref={rootRef}
+      className={`customize${open ? " is-open" : ""}`}
+    >
       <button
         type="button"
         className="customize__trigger"
         aria-label="Customize appearance"
-        aria-haspopup="true"
+        aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
@@ -123,7 +152,7 @@ export function Customize() {
         <span>Customize</span>
       </button>
 
-      <div className="customize__panel" role="dialog" aria-label="Appearance">
+      <div className="customize__panel" hidden={!open} role="dialog" aria-label="Appearance">
         <p className="customize__kicker">Appearance</p>
 
         <div className="customize__block">

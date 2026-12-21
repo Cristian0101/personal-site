@@ -26,7 +26,7 @@ export function PremiumCollection() {
         <div><p className="book-eyebrow">Northmark Press</p><h2 id="premium-heading">Premium Playbooks</h2></div>
         <p>Practical guides for breaking into tech sales, mastering outbound, and building a stronger career.</p>
       </div>
-      <div className="premium-grid">{playbooks.map((book, index) => <PlaybookCard key={book.slug} book={book} priority={index === 0} />)}</div>
+      <div className="premium-grid">{playbooks.map((book, index) => <PlaybookCard key={book.slug} book={book} priority={index < 3} />)}</div>
     </section>
   );
 }

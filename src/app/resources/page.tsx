@@ -21,10 +21,10 @@ export default function ResourcesPage() {
         <p className="blog-doc__label">Resources</p>
         <h1>Put the next step on paper.</h1>
         <p className="blog-doc__lede">Practical tools for breaking into tech sales and doing the work. Pick one thing you want to get better at.</p>
-        <p className="resource-index__note">Five practical tools. Free to use. No email required.</p>
+        <a className="resource-index__note" href="#free-tools">Browse the five free tools ↓</a>
       </header>
       <PremiumCollection />
-      <div className="free-library-heading"><p className="book-eyebrow">Open resources</p><h2>Start with something useful.</h2><p>Five practical tools. Free to use. No email required.</p></div>
+      <div className="free-library-heading" id="free-tools"><p className="book-eyebrow">Open resources</p><h2>Start with something useful.</h2><p>Five practical tools. Free to use. No email required.</p></div>
       <ResourcesLibrary />
       <section className="resource-section" aria-labelledby="start-small">
         <h2 id="start-small">One useful tool at a time.</h2>

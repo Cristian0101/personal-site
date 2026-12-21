@@ -1,84 +1,70 @@
 "use client";
-
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Customize } from "@/components/site/Appearance";
-import { primarySections } from "@/lib/nav";
+import { usePathname } from "next/navigation";
+import { primarySections, librarySections, profileLinks } from "@/lib/nav";
+import { Arrow, Brand } from "../monochrome/Mark";
+import { useDisclosure } from "../monochrome/Disclosure";
+import { Customize } from "./Appearance";
 
 export function Header() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const navRef = useRef<HTMLElement>(null);
-  const [ink, setInk] = useState<{ x: number; width: number } | null>(null);
-  const [inkLive, setInkLive] = useState(false);
-
-  useLayoutEffect(() => {
-    const nav = navRef.current;
-    const current = nav?.querySelector<HTMLElement>("a.is-current");
-    if (!nav || !current) return;
-    setInk({
-      x: current.offsetLeft + 10,
-      width: Math.max(8, current.offsetWidth - 20),
-    });
-  }, [pathname]);
-
-  useEffect(() => {
-    if (ink) setInkLive(true);
-  }, [ink]);
-
-  useEffect(() => {
-    for (const link of primarySections) router.prefetch(link.href);
-  }, [router]);
-
-  useEffect(() => {
-    const onResize = () => {
-      const nav = navRef.current;
-      const current = nav?.querySelector<HTMLElement>("a.is-current");
-      if (!nav || !current) return;
-      setInk({
-        x: current.offsetLeft + 10,
-        width: Math.max(8, current.offsetWidth - 20),
-      });
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [pathname]);
-
+  const path = usePathname();
+  const { root, trigger, open, setOpen } = useDisclosure();
+  const editorial = path === "/" || path === "/northmark";
   return (
-    <header className={`masthead${pathname === "/resources" ? " masthead--resources" : ""}`}>
-      <a href="#main" className="skip-link">
+    <div
+      className={
+        "mono site-heading " +
+        (path === "/" ? "home-heading" : editorial ? "letter-heading" : "library-heading")
+      }
+    >
+      <a href="#main" className="skip">
         Skip to content
       </a>
-      <div className="masthead__inner">
-        <Link href="/" className="masthead__mark">
-          Cristian
-        </Link>
-        <nav ref={navRef} className="masthead__nav" aria-label="Primary">
-          {primarySections.map((link) => {
-            const current = link.match(pathname);
+      <header
+        ref={root}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) setOpen(false);
+        }}
+      >
+        <Brand />
+        <button
+          className="toggle"
+          ref={trigger}
+          aria-controls="nav"
+          aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+        </button>
+        <nav id="nav" aria-label="Primary">
+          {(editorial ? primarySections : librarySections).map(({ href, label }) => {
+            const current =
+              path === href || path.startsWith(href + "/") || (path === "/rules" && href === "/blog");
             return (
               <Link
-                key={link.href}
-                href={link.href}
-                prefetch
-                scroll={false}
-                className={current ? "is-current" : undefined}
+                key={href}
+                prefetch={editorial ? null : false}
+                href={current && path === "/northmark" ? "#top" : href}
                 aria-current={current ? "page" : undefined}
               >
-                {link.label}
+                {label}
               </Link>
             );
           })}
-          {ink ? (
-            <span
-              className={`masthead-ink${inkLive ? " is-live" : ""}`}
-              style={{ transform: `translateX(${ink.x}px)`, width: ink.width }}
-            />
-          ) : null}
+          {editorial && (
+            <a className="social" href={profileLinks.LinkedIn}>
+              LinkedIn <Arrow dir="ext" />
+            </a>
+          )}
         </nav>
-        <Customize />
-      </div>
-    </header>
+        {!editorial && (
+          <div className="preferences">
+            <Customize key={path} />
+          </div>
+        )}
+      </header>
+    </div>
   );
 }

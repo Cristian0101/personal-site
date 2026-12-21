@@ -5,23 +5,26 @@ export const contentType = "image/png";
 
 export default function Icon() {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          background: "#1C1917",
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: "6px",
-        }}
-      >
-        <span style={{ color: "#F7F5F2", fontSize: 20, fontWeight: 300, fontFamily: "serif" }}>
-          C
-        </span>
-      </div>
-    ),
-    { ...size }
+    <div
+      style={{
+        background: "#030303",
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: "6px",
+      }}
+    >
+      <svg viewBox="0 0 48 32" width="26" height="18" fill="none">
+        <path
+          stroke="white"
+          strokeLinecap="round"
+          strokeWidth="3.4"
+          d="M19 4h-4a12 12 0 0 0 0 24h24a6 6 0 0 0 0-12H28a6 6 0 0 1 0-12h15"
+        />
+      </svg>
+    </div>,
+    { ...size },
   );
 }

@@ -5,7 +5,17 @@ import { allResources } from "@/lib/resources";
 import { playbooks, playbookPath } from "@/lib/playbooks";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/businesses", "/blog", "/rules", "/resources", ...allResources.map(resource => resource.path), ...playbooks.map(playbookPath)];
+  const staticPaths = [
+    "",
+    "/northmark",
+    "/about",
+    "/businesses",
+    "/blog",
+    "/rules",
+    "/resources",
+    ...allResources.map((resource) => resource.path),
+    ...playbooks.map(playbookPath),
+  ];
   const postPaths = getAllSlugs().map((slug) => `/blog/${slug}`);
 
   return [...staticPaths, ...postPaths].map((pathname) => ({

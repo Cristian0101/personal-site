@@ -1,60 +1,53 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
+import { CompanyHeading, Companies } from "@/components/monochrome/Directory";
+import { Arrow } from "@/components/monochrome/Mark";
 import { BuildingBoard } from "@/components/site/BuildingBoard";
-import { businesses, parentCompany } from "@/lib/businesses";
-import { graphSchema, PERSON_ID, personSchema, SITE_URL } from "@/lib/seo";
-
-export const metadata: Metadata = {
-  title: "Businesses — Northmark Industries",
-  description:
-    "Cristian Sanchez-Aguilera is the owner and founder of Northmark, the parent company behind each venture across software, memberships, open-source projects, and services.",
+import { graphSchema, personSchema, PERSON_ID, SITE_URL } from "@/lib/seo";
+import { platforms, consulting } from "@/lib/platforms";
+export const metadata = {
+  title: "Businesses — Northmark",
+  description: "Software and education for people who sell and build.",
   alternates: { canonical: "/businesses" },
+  openGraph: { title: "Businesses — Northmark", url: "/businesses" },
 };
-
-export default function BusinessesPage() {
-  const linkedBusinesses = businesses.filter((business) => business.href);
-  const schema = graphSchema(
-    personSchema,
-    {
-      "@type": "CollectionPage",
-      "@id": `${SITE_URL}/businesses#collection-page`,
-      url: `${SITE_URL}/businesses`,
-      name: "Businesses — Northmark Industries",
-      about: { "@id": PERSON_ID },
-      mainEntity: {
-        "@type": "ItemList",
-        itemListElement: linkedBusinesses.map((business, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: business.name,
-          url: business.href,
-        })),
-      },
+export default function Businesses() {
+  const schema = graphSchema(personSchema, {
+    "@type": "CollectionPage",
+    url: SITE_URL + "/businesses",
+    name: "Businesses — Northmark",
+    about: { "@id": PERSON_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: [...platforms, { name: "Northmark Consulting", href: consulting }].map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: p.name,
+        url: p.href,
+      })),
     },
-  );
-
+  });
   return (
-    <main id="main" className="doc businesses-doc">
+    <main id="main" className="business-doc">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <header className="page-intro">
-        <p className="blog-doc__label">Parent Company &amp; Ventures</p>
-        <h1>Businesses</h1>
-        <p className="blog-doc__lede">
-          Owner and founder of <strong>{parentCompany.shortName}</strong> ({parentCompany.name}) — the parent company to all my businesses. Practical software, memberships, open-source tools, and services built to help people get in, perform, build, and grow.
-        </p>
-      </header>
-
-      <figure className="northmark-banner">
-        <Image
-          src={parentCompany.banner}
-          alt="Northmark — Software and education for people who sell and build"
-          width={1024}
-          height={341}
-          priority
-        />
-      </figure>
-
-      <BuildingBoard />
+      <section className="mono section business-main">
+        <CompanyHeading as="h1" />
+        <div className="directory-intro">
+          <p>Software and education for people who sell and build.</p>
+          <Link className="underline" href="/northmark">
+            Read my founder’s letter <Arrow />
+          </Link>
+        </div>
+        <Companies />
+      </section>
+      <section className="project-index">
+        <p className="blog-doc__label">Project archive</p>
+        <h2>What I’ve worked on.</h2>
+        <BuildingBoard />
+        <div className="blog-footer">
+          <Link href="/about">How I build →</Link>
+          <Link href="/blog">Read Origin →</Link>
+        </div>
+      </section>
     </main>
   );
 }

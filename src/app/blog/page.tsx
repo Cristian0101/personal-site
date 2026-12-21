@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+
 import Link from "next/link";
 import { Newsletter } from "@/components/site/Newsletter";
 import { fetchBeehiivIssues, newsletterConfig } from "@/lib/newsletter";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Writing — Origin",
     description: "Notes on founder life, tech sales, systems, and building.",
-    images: [{ url: "/origin/banner.jpg", width: 1024, height: 576 }],
+    url: "/blog",
   },
 };
 
@@ -26,27 +26,17 @@ export default async function BlogPage() {
 
   return (
     <main id="main" className="blog-doc writing-doc">
-      <p className="blog-doc__label">Writing</p>
-      <h1>Origin</h1>
-      <p className="blog-doc__lede">
-        Notes on founder life, tech sales, systems, and building. The weekly letter lives on Beehiiv; essays stay here.
-      </p>
-
-      <figure className="origin-banner">
-        <Image
-          src="/origin/banner.jpg"
-          alt="Origin — notes on founder life, tech sales, systems, and building"
-          width={1024}
-          height={576}
-          priority
-        />
-      </figure>
-
-      <Newsletter />
-
+      <header className="archive-heading">
+        <div>
+          <p className="blog-doc__label">Selected writing</p>
+          <h1>Origin.</h1>
+          <p className="blog-doc__lede">My notes from the sales floor and behind the scenes at Northmark.</p>
+        </div>
+        <Newsletter />
+      </header>
       <section className="writing-index" aria-labelledby="writing-index-title">
         <div className="writing-index__head">
-          <h2 id="writing-index-title">Recent</h2>
+          <h2 id="writing-index-title">Writing</h2>
           <a href={archiveUrl} target="_blank" rel="noreferrer">
             Origin archive ↗
           </a>
@@ -60,7 +50,12 @@ export default async function BlogPage() {
               <span className="writing-card__copy">
                 <span className="writing-card__title">
                   {item.title}
-                  {item.external ? <span className="writing-card__out">↗</span> : null}
+                  {item.external ? (
+                    <span aria-hidden="true" className="writing-card__out">
+                      {" "}
+                      ↗
+                    </span>
+                  ) : null}
                 </span>
                 <span className="writing-card__sub">{item.subtitle}</span>
               </span>
@@ -81,7 +76,8 @@ export default async function BlogPage() {
       </section>
 
       <footer className="blog-footer">
-        <p>&copy; 2026 Cristian Sanchez-Aguilera</p>
+        <Link href="/about">My personal notebook →</Link>
+        <Link href="/businesses">Businesses →</Link>
       </footer>
     </main>
   );

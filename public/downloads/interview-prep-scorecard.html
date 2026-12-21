@@ -5,6 +5,43 @@
 .page:nth-child(2) .field{margin-top:8px}.page:nth-child(2) textarea{height:43px}.page:nth-child(2) textarea.tall{height:68px}.page:nth-child(3) .question{margin-top:12px}.page:nth-child(3) .field{margin-top:6px}.page:nth-child(3) textarea{height:43px}
 @media(max-width:840px){.page{width:calc(100% - 24px);min-height:0;padding:28px 24px 84px}.grid{grid-template-columns:1fr;gap:0}h1{font-size:38px}h2{font-size:31px}footer{left:24px;right:24px}.table-wrap{overflow-x:auto}table{min-width:580px}.screen-note{font-size:13px}}
 @media print{@page{size:Letter;margin:0}body{background:white}.screen-note{display:none}.page{width:8.5in;height:11in;min-height:0;margin:0;padding:0.5in 0.54in 0.73in;background:white;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}.grid{grid-template-columns:1fr 1fr;gap:20px}h1{font-size:44px}h2{font-size:36px}footer{left:0.54in;right:0.54in;bottom:0.29in}textarea{resize:none}table{min-width:0}.table-wrap{overflow:visible}a{color:#174ba8}}
+
+/* Monochrome edition. Self-contained both offline and in print. */
+:root { --ink:#151512; --blue:#151512; --line:#bbb9b1 }
+body{background:#030303;color:var(--ink);letter-spacing:-.012em}
+.screen-note{color:#fcfcfc;font-size:1rem;line-height:1.55;padding:1.4rem 1.5rem}
+.screen-note a{color:inherit}
+.page{background:#f7f5ef}
+h1{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.055em}
+h2{font-style:italic;letter-spacing:-.047em}
+.eyebrow{letter-spacing:.16em}
+.page :is(a,.branches strong,.anchor-grid b,.step){color:var(--ink)}
+.callout,.brief,thead th{background:#ebe9e1}
+.good,.bad,.callout{border-left-color:var(--ink)}
+@media screen{
+ .page{margin-block:0 1.5rem;line-height:1.5}
+ .page h1{font-size:clamp(2.1rem,6vw,3.5rem);overflow-wrap:anywhere}
+ .page h2{font-size:clamp(1.9rem,5vw,2.8rem);overflow-wrap:anywhere}
+ .page .lede{font-size:1.1rem}
+ .page :is(.field,.hint,.field span,.checks,.callout,.brief,.sources,.review .lede,.muted){font-size:.9rem}
+ .page :is(input,textarea,select){font-size:1rem;min-height:2.75rem;max-width:100%}
+ .page :is(input[type=radio],input[type=checkbox]){width:18px;height:18px;min-height:18px;flex-basis:18px;accent-color:var(--ink)}
+ .page :is(.checks,.branches,.anchor-grid) label{min-height:44px;padding-block:8px}
+ .page .table-wrap{max-width:100%;overflow-x:auto}
+ .page footer{align-items:flex-end;gap:.75rem}
+ .page :is(p,span,fieldset,div){min-width:0;overflow-wrap:anywhere}
+ .page textarea{line-height:25px}
+}
+@media screen and (max-width:520px){
+ .page{padding-inline:1.14rem}
+ .page footer{left:1.14rem;right:1.14rem}
+ .screen-note{padding:.5rem 1.2rem}
+}
+@media print{
+ body,.page{color:#111;background:white}
+ .page h1{font-size:40px}
+ .page :is(a,.step){color:#111}
+}
 </style></head><body>
 <p class="screen-note">Free printable worksheet. Type into the fields, then print or save as PDF to keep your notes. Entries are not sent or saved by this page; closing or reloading may clear them. This HTML version provides labeled fields and a responsive reading view.</p>
 <main>

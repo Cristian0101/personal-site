@@ -1,0 +1,2325 @@
+@font-face {
+  font-family: Publication;
+  src: url(/monochrome/Inter-400Regular.woff) format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Publication;
+  src: url(/monochrome/Inter-700Bold.woff) format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #030303;
+  --paper: #fcfcfc;
+  --silver: #c1c1c1;
+  --line: #383838;
+  --edge: max(4.2vw, (100vw - 1710px)/2);
+  --space: min(7.5vw, 142px);
+  --base: clamp(1rem, 1.6vw, 1.85rem);
+  --label: clamp(0.78rem, 1.04vw, 1.2rem);
+  --action: clamp(1rem, 1.44vw, 1.62rem);
+  --headline: clamp(2.7rem, 6.4vw, 8.75rem);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+.mono {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Publication", "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--base);
+  letter-spacing: -0.032em;
+  line-height: 1.34;
+}
+:where(.mono) h1,
+:where(.mono) h2,
+:where(.mono) h3,
+:where(.mono) p {
+  margin: 0;
+}
+:where(.mono) h1,
+:where(.mono) h2,
+:where(.mono) h3,
+:where(.mono) .name {
+  font-weight: 700;
+  letter-spacing: -0.062em;
+  line-height: 1.005;
+}
+:where(.mono) h2 {
+  font-size: var(--headline);
+}
+:where(.mono) h3 {
+  font-size: clamp(2rem, 3.1vw, 5rem);
+  letter-spacing: -0.05em;
+}
+:where(.mono) p {
+  color: var(--silver);
+  text-wrap: pretty;
+}
+:where(.mono) p + p {
+  margin-top: 0.8em;
+}
+:where(.mono) a,
+:where(.mono) button {
+  background: none;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+:where(.mono) a,
+:where(.mono) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+:where(.mono) button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+:where(.mono) a:focus-visible,
+:where(.mono) button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+:where(.mono) a,
+:where(.mono) button,
+:where(.mono) svg.icon {
+  transition:
+    transform 0.26s,
+    color 0.24s,
+    background-color 0.24s,
+    opacity 0.24s;
+}
+:where(.mono) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:where(.mono) .icon {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  fill: none;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+:where(.mono) .icon.down {
+  rotate: 90deg;
+}
+:where(.mono) .icon.up {
+  rotate: -90deg;
+}
+:where(.mono) .icon.left {
+  rotate: 180deg;
+}
+:where(.mono) .skip {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  padding: 1rem;
+  background: white;
+  color: black;
+  z-index: 10;
+  transform: translateY(-180%);
+}
+:where(.mono) .skip:focus {
+  transform: none;
+}
+:where(.mono) header {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--edge);
+  height: max(74px, 5vw);
+  font-size: clamp(1rem, 1.29vw, 1.55rem);
+}
+:where(.mono) .brand img {
+  width: clamp(40px, 3.05vw, 64px);
+}
+:where(.mono) header nav {
+  display: flex;
+  gap: 2.1vw;
+  position: absolute;
+  left: 0;
+  right: 0;
+  align-items: center;
+  justify-content: center;
+  color: #ddd;
+  pointer-events: none;
+}
+:where(.mono) header nav a,
+:where(.mono) .brand {
+  min-height: 44px;
+  pointer-events: auto;
+}
+:where(.mono) header nav .social {
+  position: absolute;
+  right: var(--edge);
+  color: white;
+}
+:where(.mono) .toggle {
+  display: none;
+}
+:where(.mono) .intro {
+  position: relative;
+  display: flex;
+  isolation: isolate;
+  align-items: center;
+  min-height: 53.2vw;
+  padding: 9vw var(--edge) 4.4vw;
+  overflow: hidden;
+}
+:where(.mono) .portrait {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 51.15vw;
+  object-fit: contain;
+  mask-image: linear-gradient(90deg, transparent, #000 9%);
+}
+:where(.mono) .introText {
+  max-width: 58vw;
+}
+:where(.mono) h1 {
+  font-size: 6.61vw;
+  line-height: 0.97;
+}
+:where(.mono) .role {
+  font-size: 2.4vw;
+  color: #fff;
+  line-height: 1.21;
+  margin-top: 1.4vw;
+}
+:where(.mono) .bio {
+  margin-top: 1.7vw;
+  max-width: 47vw;
+  line-height: 1.31;
+  font-size: clamp(1rem, 1.72vw, 2.1rem);
+}
+:where(.mono) .actions {
+  display: flex;
+  align-items: center;
+  gap: 3.6vw;
+  flex-wrap: wrap;
+  margin-top: 4.2vw;
+  font-size: var(--action);
+}
+:where(.mono) .actions a {
+  font-weight: 400;
+  line-height: 1.22;
+  -webkit-text-stroke: 0.017em;
+}
+:where(.mono) .actions a,
+:where(.mono) .contacts a {
+  min-height: 44px;
+}
+:where(.mono) .button {
+  justify-content: center;
+  background: var(--paper);
+  color: #070707;
+  padding: 0.71em 1.42em;
+}
+:where(.mono) .button:focus-visible {
+  outline-color: #ccc;
+}
+/* Shared details */
+:root {
+  --ivory: #f7f5ef;
+  --book: Georgia, "Times New Roman", serif;
+}
+:where(.mono) h2 {
+  text-wrap: balance;
+}
+:where(.mono) .section {
+  padding: var(--space) var(--edge);
+}
+:where(.mono) .eyebrow {
+  text-transform: uppercase;
+  font-size: var(--label);
+  letter-spacing: 0.17em;
+  line-height: 1.45;
+}
+:where(.mono) .rule,
+:where(.mono) .workHead,
+:where(.mono) .consult {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+:where(.mono) .rule {
+  gap: 1.6rem;
+}
+:where(.mono) .rule:before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #525252;
+  order: 1;
+}
+:where(.mono) .rule > :last-child {
+  order: 2;
+}
+:where(.mono) .underline {
+  position: relative;
+  font-size: var(--action);
+  min-height: 44px;
+  letter-spacing: -0.035em;
+}
+:where(.mono) .underline:after {
+  content: "";
+  height: 1px;
+  position: absolute;
+  inset: auto 0 calc(50% - 0.82em);
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+:where(.mono) .underline .icon {
+  height: 0.87em;
+  width: 0.87em;
+}
+:where(.mono) .button:focus-visible {
+  outline-color: #999;
+}
+:where(.mono) header nav {
+  gap: 2.85vw;
+}
+:where(.mono) .intro .actions {
+  font-size: clamp(1rem, 1.56vw, 2rem);
+}
+:where(.mono) .portrait {
+  filter: grayscale(1);
+}
+:where(.mono) .directory {
+  display: flex;
+  align-items: center;
+  margin: 0 var(--edge);
+  padding: 2.06vw 0;
+  gap: 3.6vw;
+  border-block: 1px solid var(--line);
+  border-top-color: #858585;
+}
+:where(.mono) .directory > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+:where(.mono) .directory a {
+  min-height: 48px;
+  font-size: clamp(1rem, 1.65vw, 1.98rem);
+  line-height: 1.15;
+  gap: 0.56em;
+  letter-spacing: -0.035em;
+  -webkit-text-stroke: 0.01em;
+}
+:where(.mono) .directory > a {
+  font-size: clamp(0.94rem, 1.49vw, 1.82rem);
+  padding-right: 3.2vw;
+  border-right: 1px solid #585858;
+}
+:where(.mono) .directory img {
+  height: clamp(34px, 4.15vw, 76px);
+  width: auto;
+}
+:where(.mono) .directory .icon {
+  width: 0.82em;
+  margin-left: -0.25em;
+}
+:where(.mono) a img {
+  transition:
+    filter 0.5s ease,
+    transform 0.5s cubic-bezier(0.22, 0.74, 0.2, 1);
+}
+:where(.mono) a:has([src$="outflow.webp"]) {
+  --glow: #ff792044;
+}
+:where(.mono) a:has([src$="amphivia.webp"]) {
+  --glow: #0adf9a3b;
+}
+:where(.mono) a:has([src$="syntri.webp"]) {
+  --glow: #337eff5c;
+}
+:where(.mono) a:has([src$="bldr.webp"]) {
+  --glow: #ab47f154;
+}
+:where(.mono) a:is(:focus-visible, :active) img {
+  filter: brightness(1.16) drop-shadow(0 0 12px var(--glow, #ff792044));
+}
+/* A chapter can be opened with a tap, a swipe or the keyboard. */
+:where(.mono) .story {
+  padding-top: min(5.6vw, 106px);
+  padding-bottom: min(6.3vw, 120px);
+}
+:where(.mono) .step {
+  display: flex;
+  gap: 0.5rem;
+}
+:where(.mono) .step button {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: #cdcdcd;
+}
+:where(.mono) .step .icon {
+  width: 1.32em;
+  height: 1.32em;
+  stroke-width: 1.35;
+}
+:where(.mono) .chapter {
+  display: grid;
+  align-items: center;
+  gap: 6.5%;
+  grid-template-columns: 38% 1fr;
+  min-height: min(32.5vw, 620px);
+  margin: 2.2vw 0 4.7vw;
+  touch-action: pan-y pinch-zoom;
+}
+:where(.mono) #numeral {
+  justify-self: center;
+  display: block;
+  width: 94%;
+  stroke-width: 0.83;
+  color: #e7e7e7;
+  overflow: visible;
+}
+:where(.mono) .reflection {
+  max-width: 97%;
+}
+:where(.mono) .reflection .eyebrow {
+  color: #b8b8b8;
+  letter-spacing: 0.22em;
+}
+:where(.mono) .reflection h2 {
+  font-size: clamp(2.18rem, 4.83vw, 5.8rem);
+  line-height: 1.035;
+  margin: 0.31em 0 0.39em;
+}
+:where(.mono) .reflection p {
+  max-width: 33em;
+  line-height: 1.42;
+}
+:where(.mono) .timeline {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  font-size: clamp(0.85rem, 1.39vw, 1.65rem);
+}
+:where(.mono) .timeline:before {
+  content: "";
+  position: absolute;
+  background: #7b7b7b;
+  height: 1px;
+  top: 13px;
+  left: 0;
+  right: 0;
+}
+:where(.mono) .timeline button {
+  display: flex;
+  position: relative;
+  min-height: 54px;
+  color: #adadad;
+  flex-direction: column;
+  gap: 1.15em;
+  align-items: center;
+}
+:where(.mono) .timeline button:first-child {
+  align-items: flex-start;
+}
+:where(.mono) .timeline button:last-child {
+  align-items: flex-end;
+}
+:where(.mono) .timeline button:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  margin-top: 7px;
+  border-radius: 100%;
+  border: 1px solid #aaa;
+  background: var(--ink);
+  transition:
+    box-shadow 0.32s,
+    background 0.25s;
+}
+:where(.mono) .timeline [aria-pressed="true"] {
+  color: #fff;
+}
+:where(.mono) .timeline [aria-pressed="true"]:before {
+  background: #fff;
+  border-color: white;
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 0 0 5px #666;
+}
+:where(.mono) .timeline b {
+  display: none;
+}
+:where(.mono) .timeline em {
+  margin-left: 0.38em;
+  font-style: normal;
+}
+/* Outflow letter */
+:where(.mono) .letter {
+  background: var(--ivory);
+  color: #10100f;
+  display: grid;
+  align-items: start;
+  grid-template-columns: 19.5% 1fr;
+}
+:where(.mono) .letter .eyebrow {
+  padding-top: 1.3vw;
+}
+:where(.mono) .letter h2,
+:where(.mono) .lesson h3 {
+  font: italic 400 min(4.72vw, 5.7rem)/1.04 var(--book);
+  letter-spacing: -0.057em;
+}
+:where(.mono) .letterText {
+  max-width: 36em;
+  margin-top: 2.15em;
+  font-size: clamp(1.1rem, 1.69vw, 2rem);
+  letter-spacing: -0.028em;
+  line-height: 1.5;
+}
+:where(.mono) .letter p {
+  color: #343431;
+}
+:where(.mono) .letter .actions {
+  margin-top: 2.1em;
+}
+:where(.mono) .letter .button {
+  color: var(--paper);
+  background: var(--ink);
+}
+/* The Northmark portfolio */
+:where(.mono) .work {
+  padding-bottom: 0;
+}
+:where(.mono) .workHead :is(h1, h2) {
+  font-size: min(6.6vw, 8rem);
+}
+:where(.mono) .workHead :is(h1, h2) a {
+  display: flex;
+  gap: 0.26em;
+}
+:where(.mono) .workHead img {
+  height: 1.12em;
+  width: auto;
+}
+:where(.mono) .work > p {
+  font-size: clamp(1.55rem, 2.82vw, 3.35rem);
+  max-width: 39em;
+  letter-spacing: -0.046em;
+  margin: 1.05em 0 1.52em;
+  color: #ebebeb;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+:where(.mono) .companies {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid #606060;
+  padding-block: min(3.65vw, 71px);
+}
+:where(.mono) .companies a {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+:where(.mono) .companies a:not(:first-child) {
+  border-left: 1px solid var(--line);
+  padding-left: min(3vw, 55px);
+}
+:where(.mono) .companies img {
+  width: auto;
+  height: min(7.1vw, 137px);
+  margin-bottom: min(2.25vw, 44px);
+  max-width: 87%;
+  object-fit: contain;
+}
+:where(.mono) .companies strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: clamp(1.68rem, 3.04vw, 3.75rem);
+  letter-spacing: -0.055em;
+}
+:where(.mono) .companies .icon {
+  width: 0.66em;
+  height: 0.66em;
+  stroke-width: 1.7;
+}
+:where(.mono) .companies span {
+  font-size: clamp(0.94rem, 1.45vw, 1.75rem);
+  color: var(--silver);
+  margin-top: 0.27em;
+}
+:where(.mono) .consult {
+  padding: 1.6vw 0;
+  color: white;
+}
+:where(.mono) .consult p {
+  color: inherit;
+}
+:where(.mono) .consult .underline {
+  font-size: inherit;
+}
+/* Origin and resources */
+:where(.mono) .origin,
+:where(.mono) .resources {
+  margin: 0 var(--edge);
+  padding-inline: 0;
+  border-top: 1px solid var(--line);
+}
+:where(.mono) .origin {
+  margin-top: min(5.4vw, 100px);
+  display: grid;
+  grid-template-columns: 44.5% 1fr;
+  align-items: center;
+}
+:where(.mono) .writing h2 {
+  font-size: min(9.4vw, 11.2rem);
+  margin: 0.13em 0;
+}
+:where(.mono) .writing p {
+  max-width: 17.5em;
+  font-size: clamp(1.13rem, 1.93vw, 2.33rem);
+}
+:where(.mono) .writing .actions {
+  gap: 2vw;
+  margin-top: 2em;
+}
+:where(.mono) .essays,
+:where(.mono) .paths {
+  display: flex;
+  flex-direction: column;
+}
+:where(.mono) .essays a,
+:where(.mono) .paths > * {
+  border-bottom: 1px solid var(--line);
+  gap: 1em;
+  letter-spacing: -0.036em;
+  padding: 1.15em 0;
+  font-size: clamp(1.06rem, 1.95vw, 2.28rem);
+  line-height: 1.25;
+}
+:where(.mono) .essays .icon,
+:where(.mono) .paths .icon,
+:where(.mono) .contacts .toTop {
+  margin-left: auto;
+}
+:where(.mono) .essays .icon,
+:where(.mono) .paths .icon {
+  width: 0.94em;
+  stroke-width: 1.55;
+}
+:where(.mono) .essays a:first-child {
+  border-top: 1px solid var(--line);
+}
+:where(.mono) #future {
+  scroll-margin-top: 28vh;
+}
+:where(.mono) .resources {
+  padding-top: min(5.6vw, 106px);
+}
+:where(.mono) #path {
+  scroll-margin-top: 4rem;
+}
+:where(.mono) .resources h2 {
+  font-size: min(5.45vw, 6.6rem);
+  margin: 0.53em 0 0.75em;
+}
+:where(.mono) .pathGrid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 46.5% 1fr;
+  gap: 9%;
+}
+:where(.mono) .paths > * {
+  color: #aaa;
+  font-size: clamp(1.04rem, 1.85vw, 2.18rem);
+  min-height: 5.5vw;
+  padding-block: 1em;
+}
+:where(.mono) .paths small {
+  font-size: 0.64em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+:where(.mono) .paths [aria-pressed="true"] {
+  color: white;
+  -webkit-text-stroke: 0.015em;
+}
+:where(.mono) .paths [aria-pressed="false"] .icon {
+  opacity: 0;
+}
+:where(.mono) .paths a .icon {
+  width: 0.78em;
+}
+:where(.mono) .lesson h3 {
+  font-size: clamp(2.5rem, 4vw, 5.25rem);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+:where(.mono) .lesson p {
+  margin: 1.25em 0 1em;
+  max-width: 23em;
+  line-height: 1.43;
+}
+:where(.mono) footer {
+  margin: 0 var(--edge);
+  border-top: 1px solid var(--line);
+  padding-block: 5.9vw 4.6vw;
+}
+:where(.mono) .name {
+  font-size: min(7.9vw, 9.32rem);
+  white-space: nowrap;
+}
+:where(.mono) .name span {
+  white-space: nowrap;
+}
+:where(.mono) .contacts {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  margin-top: 4.5vw;
+  font-size: clamp(1rem, 1.5vw, 1.8rem);
+}
+:where(.mono) .contacts .icon {
+  font-size: 0.9em;
+}
+:where(.mono) #reader {
+  border: 1px solid #404040;
+  background: #101010;
+  color: white;
+  max-width: min(94%, 760px);
+  width: 100%;
+  max-height: 89dvh;
+  overscroll-behavior: contain;
+  padding: 0;
+}
+:where(.mono) #reader::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(7px);
+}
+body:has(#reader[open]) {
+  overflow: hidden;
+}
+:where(.mono) .bar {
+  position: sticky;
+  top: 0;
+  background: #101010;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 5%;
+  border-bottom: 1px solid #333;
+}
+:where(.mono) .bar .eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.09em;
+}
+:where(.mono) .bar button {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+:where(.mono) article {
+  padding: 6% 7% 8%;
+  font-size: 1.13rem;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+}
+:where(.mono) article h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 0.55em;
+}
+:where(.mono) article h3 {
+  margin: 1.3em 0 0.45em;
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+}
+:where(.mono) article .button {
+  font-size: 1rem;
+  margin-top: 2em;
+}
+@media (hover: hover) {
+  :where(.mono) a:hover .ext {
+    transform: translate(3px, -3px);
+  }
+  :where(.mono) a:hover .right,
+  :where(.mono) button:hover .right {
+    transform: translateX(4px);
+  }
+  :where(.mono) a:hover :is(.down, .up),
+  :where(.mono) button:hover .left {
+    transform: translateX(3px);
+  }
+  :where(.mono) header nav a:hover,
+  :where(.mono) .paths > *:hover,
+  :where(.mono) .timeline button:hover,
+  :where(.mono) .step button:hover {
+    color: white;
+  }
+  :where(.mono) .button:hover {
+    background: #ddd;
+  }
+  :where(.mono) .letter .button:hover {
+    background: #383735;
+  }
+  :where(.mono) .underline:hover:after {
+    transform: scaleX(0.36);
+  }
+  :where(.mono) .contacts a:hover,
+  :where(.mono) header nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  :where(.mono) :is(.directory, .companies, .workHead) a:hover img {
+    transform: translateY(-3px);
+    filter: brightness(1.18) drop-shadow(0 0 13px var(--glow, #ff792044));
+  }
+  :where(.mono) .timeline button:hover:before {
+    background: white;
+  }
+  :where(.mono) .essays a:hover,
+  :where(.mono) .paths > *:hover {
+    border-bottom-color: #999;
+  }
+}
+@media (min-width: 1870px) {
+  :where(.mono) .intro {
+    min-height: 995px;
+    padding-block: 168px 84px;
+  }
+  :where(.mono) .introText {
+    max-width: 1080px;
+  }
+  :where(.mono) h1 {
+    font-size: 123px;
+  }
+  :where(.mono) .role {
+    font-size: 45px;
+    margin-top: 26px;
+  }
+  :where(.mono) .bio {
+    margin-top: 32px;
+    max-width: 879px;
+  }
+  :where(.mono) .intro .actions {
+    margin-top: 78px;
+  }
+  :where(.mono) .portrait {
+    right: calc(50% - 935px);
+    width: 956px;
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 89%, transparent);
+  }
+  :where(.mono) .directory {
+    gap: 65px;
+    padding-block: 40px;
+  }
+  :where(.mono) .directory > a {
+    padding-right: 58px;
+  }
+  :where(.mono) .chapter {
+    margin: 36px 0 88px;
+  }
+  :where(.mono) .paths > * {
+    min-height: 100px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  :where(.mono) header {
+    height: 64px;
+    font-size: clamp(0.9rem, 1.77vw, 1.04rem);
+  }
+  :where(.mono) header nav {
+    gap: 2.55vw;
+  }
+  :where(.mono) .portrait {
+    width: 50vw;
+  }
+  :where(.mono) .intro {
+    padding-top: 11vw;
+  }
+  :where(.mono) .bio {
+    max-width: 49vw;
+  }
+  :where(.mono) .actions {
+    gap: 2.4vw;
+  }
+  :where(.mono) .button {
+    padding-inline: 1.1em;
+  }
+  :where(.mono) .directory {
+    gap: 2.6vw;
+  }
+  :where(.mono) .directory > a {
+    padding-right: 2.2vw;
+  }
+  :where(.mono) .directory img {
+    height: 3.65vw;
+  }
+  :where(.mono) .writing .actions {
+    font-size: 0.94rem;
+    gap: 1.5vw;
+  }
+  :where(.mono) .writing .button {
+    padding-inline: 0.78em;
+  }
+  :where(.mono) .companies a:not(:first-child) {
+    padding-left: 1.9vw;
+  }
+  :where(.mono) .companies span {
+    max-width: 11em;
+  }
+  :where(.mono) .chapter {
+    min-height: 35vw;
+  }
+  :where(.mono) .paths > * {
+    gap: 0.65em;
+  }
+  :where(.mono) .pathGrid {
+    grid-template-columns: 48% 1fr;
+    gap: 7%;
+  }
+  :where(.mono) .timeline em {
+    margin-left: 0.15em;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --edge: 6vw;
+    --space: clamp(3.35rem, 14vw, 5rem);
+    --base: clamp(1.025rem, 4.28vw, 1.3rem);
+    --label: clamp(0.72rem, 2.85vw, 0.86rem);
+    --action: clamp(1rem, 4.1vw, 1.13rem);
+  }
+  :where(.mono) header {
+    height: 66px;
+    justify-content: space-between;
+  }
+  :where(.mono) .brand img {
+    width: 36px;
+  }
+  :where(.mono) header nav {
+    display: none;
+    top: 100%;
+    background: var(--ink);
+    padding: 0.5rem var(--edge) 2rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    box-shadow: 0 24px 40px #0008;
+  }
+  :where(.mono) header nav a {
+    font-size: 1.23rem;
+    min-height: 56px;
+    border-top: 1px solid #333;
+  }
+  :where(.mono) header nav .social {
+    position: static;
+  }
+  :where(.mono) .toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    gap: 7px;
+    color: #fff;
+  }
+  :where(.mono) .toggle span {
+    height: 2px;
+    width: 26px;
+    background: currentColor;
+    transition: transform 0.2s;
+  }
+  :where(.mono) header:has([aria-expanded="true"]) {
+    background: var(--ink);
+  }
+  :where(.mono) .toggle[aria-expanded="true"] + nav {
+    display: flex;
+  }
+  :where(.mono) .toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+  :where(.mono) .toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+  :where(.mono) .intro {
+    display: block;
+    padding: 1.05rem 0 2rem;
+  }
+  :where(.mono) .portrait {
+    position: relative;
+    bottom: auto;
+    width: min(91vw, 49svh);
+    max-width: none;
+    margin: 0 auto;
+    right: 7.2vw;
+    mask-image:
+      linear-gradient(#000 68%, transparent),
+      linear-gradient(90deg, transparent, #000 10%, #000 86%, transparent);
+    mask-composite: intersect;
+  }
+  :where(.mono) .introText {
+    position: relative;
+    max-width: none;
+    padding-inline: var(--edge);
+    margin-top: -9vw;
+  }
+  :where(.mono) h1 {
+    font-size: 10.44vw;
+    line-height: 1.02;
+  }
+  :where(.mono) .role {
+    font-size: clamp(1.13rem, 5vw, 1.59rem);
+    margin-top: 1rem;
+    max-width: 22em;
+    text-wrap: balance;
+  }
+  :where(.mono) .bio {
+    margin-top: 0.9rem;
+    max-width: 30em;
+    font-size: var(--base);
+    line-height: 1.42;
+  }
+  :where(.mono) .actions,
+  :where(.mono) .writing .actions,
+  :where(.mono) .letter .actions {
+    gap: 0.65rem 5.5vw;
+    margin-top: 1.55rem;
+  }
+  :where(.mono) .actions a {
+    font-size: clamp(0.96rem, 4vw, 1.15rem);
+    min-height: 48px;
+  }
+  :where(.mono) .button {
+    padding: 0.88em 1.17em;
+  }
+  :where(.mono) .directory {
+    display: block;
+    padding: 0.5rem 0 1.1rem;
+  }
+  :where(.mono) .directory > a {
+    font-size: 1.06rem;
+    justify-content: center;
+    width: 100%;
+    border: 0;
+    padding: 0;
+  }
+  :where(.mono) .directory > a img {
+    height: 30px;
+  }
+  :where(.mono) .directory > div {
+    margin-top: 0.64rem;
+  }
+  :where(.mono) .directory > div a {
+    font-size: clamp(0.8rem, 3.3vw, 1.03rem);
+    flex-direction: column;
+    gap: 0.58rem;
+    min-width: 18%;
+  }
+  :where(.mono) .directory > div img {
+    height: clamp(28px, 8.5vw, 44px);
+  }
+  :where(.mono) .rule {
+    gap: 1rem;
+  }
+  :where(.mono) .step {
+    gap: 0;
+    margin-right: -0.55rem;
+  }
+  :where(.mono) .story {
+    padding-block: 2.25rem 3.6rem;
+  }
+  :where(.mono) .chapter,
+  :where(.mono) .pathGrid,
+  :where(.mono) .origin,
+  :where(.mono) .letter {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+  :where(.mono) .chapter {
+    min-height: unset;
+    margin: 1.4rem 0 1.6rem;
+  }
+  :where(.mono) #numeral {
+    width: clamp(148px, 46vw, 225px);
+    justify-self: start;
+    stroke-width: 1.25;
+  }
+  :where(.mono) .reflection {
+    max-width: none;
+    min-height: 15.1rem;
+  }
+  :where(.mono) .reflection h2 {
+    font-size: clamp(2.05rem, 9.45vw, 3.75rem);
+    margin: 0.43em 0;
+  }
+  :where(.mono) .reflection p {
+    font-size: var(--base);
+  }
+  :where(.mono) .timeline {
+    margin-inline: -0.66rem;
+    font-size: 1rem;
+  }
+  :where(.mono) .timeline button,
+  :where(.mono) .timeline button:is(:first-child, :last-child) {
+    min-width: 44px;
+    min-height: 58px;
+    align-items: center;
+    gap: 0.79em;
+  }
+  :where(.mono) .timeline:before {
+    left: 22px;
+    right: 22px;
+  }
+  :where(.mono) .timeline span {
+    text-align: center;
+  }
+  :where(.mono) .timeline b {
+    display: block;
+    font-size: clamp(min(0.71rem, 5.35vw), 3.1vw, 0.86rem);
+    font-weight: 400;
+    letter-spacing: -0.028em;
+    margin-top: 0.2em;
+  }
+  :where(.mono) .timeline em {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  :where(.mono) .letter .eyebrow {
+    padding: 0;
+  }
+  :where(.mono) .letter h2 {
+    font-size: clamp(2.35rem, 10.45vw, 4.65rem);
+    line-height: 1.03;
+  }
+  :where(.mono) .letterText {
+    font-size: var(--base);
+    margin-top: 1.45em;
+    letter-spacing: -0.022em;
+  }
+  :where(.mono) .letter .actions,
+  :where(.mono) .writing .actions {
+    gap: 0.3rem 4vw;
+  }
+  :where(.mono) .letter .actions a {
+    font-size: clamp(0.9rem, 3.76vw, 1.15rem);
+  }
+  :where(.mono) .letter .button,
+  :where(.mono) .writing .button {
+    padding-inline: 0.88em;
+  }
+  :where(.mono) .workHead,
+  :where(.mono) .consult {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :where(.mono) .workHead :is(h1, h2) {
+    font-size: clamp(2.6rem, 11.7vw, 4.55rem);
+  }
+  :where(.mono) .workHead .underline {
+    margin-top: 0.45rem;
+  }
+  :where(.mono) .work > p {
+    font-size: clamp(1.35rem, 5.65vw, 2rem);
+    margin: 1em 0 1.5em;
+  }
+  :where(.mono) .companies {
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: 0;
+    border-bottom: 0;
+  }
+  :where(.mono) .companies a,
+  :where(.mono) .companies a:not(:first-child) {
+    padding: 1.6rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  :where(.mono) .companies a:nth-child(even) {
+    padding-left: 5vw;
+  }
+  :where(.mono) .companies a:nth-child(even):before {
+    content: "";
+    width: 1px;
+    position: absolute;
+    inset: 1.7rem auto 1.7rem 0;
+    background: var(--line);
+  }
+  :where(.mono) .companies img {
+    height: clamp(40px, 12.8vw, 69px);
+    margin-bottom: 1.05rem;
+  }
+  :where(.mono) .companies strong {
+    font-size: clamp(1.23rem, 5.65vw, 2rem);
+    gap: 0.28em;
+  }
+  :where(.mono) .companies span {
+    font-size: clamp(0.93rem, 3.8vw, 1.13rem);
+    line-height: 1.42;
+    max-width: 92%;
+    text-wrap: pretty;
+  }
+  :where(.mono) .consult {
+    padding-top: 1.8rem;
+  }
+  :where(.mono) .consult p {
+    color: #bbb;
+  }
+  :where(.mono) .origin {
+    margin-top: 2.1rem;
+    gap: 2rem;
+  }
+  :where(.mono) .writing h2 {
+    font-size: clamp(4.25rem, 19vw, 7rem);
+    margin: 0.18em 0;
+  }
+  :where(.mono) .writing p {
+    font-size: clamp(1.25rem, 5.15vw, 1.6rem);
+  }
+  :where(.mono) .essays a,
+  :where(.mono) .paths > * {
+    min-height: 58px;
+    padding: 1.03em 0;
+    gap: 0.8em;
+    font-size: clamp(1.06rem, 4.5vw, 1.37rem);
+  }
+  :where(.mono) .resources {
+    padding-top: 2.75rem;
+  }
+  :where(.mono) .resources .rule {
+    gap: 0.8rem;
+  }
+  :where(.mono) .resources .rule .underline {
+    font-size: 0.91rem;
+  }
+  :where(.mono) .resources h2 {
+    font-size: clamp(2.48rem, 10.45vw, 4.5rem);
+    margin: 0.6em 0;
+  }
+  :where(.mono) .paths > * {
+    font-size: clamp(1rem, 4.25vw, 1.25rem);
+  }
+  :where(.mono) .paths [aria-pressed="false"] .icon {
+    display: none;
+  }
+  :where(.mono) .pathGrid {
+    align-items: start;
+    gap: 2.5rem;
+  }
+  :where(.mono) .lesson {
+    min-height: 15.5rem;
+  }
+  :where(.mono) .lesson p {
+    margin: 1.1em 0 0.8em;
+  }
+  :where(.mono) footer {
+    padding-block: 3rem 2rem;
+  }
+  :where(.mono) .name {
+    font-size: 10.42vw;
+    white-space: normal;
+    max-width: 10em;
+  }
+  :where(.mono) .name span {
+    display: block;
+  }
+  :where(.mono) .contacts {
+    gap: 0.25rem 1.25rem;
+    flex-wrap: wrap;
+    margin-top: 1.7rem;
+  }
+  :where(.mono) .contacts .brand {
+    display: none;
+  }
+  :where(.mono) .contacts .toTop {
+    margin: 0;
+    width: 100%;
+  }
+  :where(.mono) .contacts .icon {
+    font-size: 0.8em;
+  }
+}
+@media (max-width: 370px) {
+  :where(.mono) .actions,
+  :where(.mono) .letter .actions,
+  :where(.mono) .writing .actions {
+    gap: 0.42rem 1rem;
+  }
+  :where(.mono) .button {
+    padding-inline: 0.85em;
+  }
+  :where(.mono) .letter .actions a,
+  :where(.mono) .writing .actions a {
+    font-size: 0.875rem;
+  }
+  :where(.mono) .letter .button,
+  :where(.mono) .writing .button {
+    padding-inline: 0.72em;
+  }
+  :where(.mono) .contacts {
+    gap: 0.2rem 0.6rem;
+  }
+  :where(.mono) .reflection {
+    min-height: 16rem;
+  }
+}
+@media (max-width: 350px) {
+  :where(.mono) .letter .actions {
+    gap: 0.25rem 0.6rem;
+  }
+  :where(.mono) .letter .actions a {
+    font-size: 0.83rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* The founder’s story on the homepage */
+:where(.mono) .promise,
+:where(.mono) .nextSteps {
+  display: grid;
+  grid-template-columns: 44.5% 1fr;
+  align-items: start;
+}
+:where(.mono) .promise {
+  margin: min(4.4vw, 5.3rem) 0 min(4vw, 5rem);
+}
+:where(.mono) .promise h3 {
+  max-width: 8.7em;
+  font-size: clamp(2.4rem, 4.92vw, 5.7rem);
+  line-height: 1.05;
+}
+:where(.mono) .promise h3 em,
+:where(.mono) .cover h1 em,
+:where(.mono) .horizonRows h3,
+:where(.mono) .closingThought,
+:where(.mono) .prose h2 {
+  font-family: var(--book);
+  font-weight: 400;
+  font-style: italic;
+}
+:where(.mono) .promise h3 em {
+  font-size: 1.08em;
+}
+:where(.mono) .promise p {
+  max-width: 33em;
+  line-height: 1.47;
+}
+:where(.mono) .promise p:first-child {
+  color: var(--paper);
+}
+:where(.mono) .promise .underline {
+  margin-top: 1.1em;
+}
+:where(.mono) .companies span {
+  font-size: clamp(1rem, 1.35vw, 1.6rem);
+  max-width: 92%;
+  line-height: 1.42;
+  margin-top: 0.66em;
+}
+:where(.mono) .companies a:last-child span {
+  max-width: 98%;
+}
+:where(.mono) .consult p {
+  font-size: clamp(1rem, 1.36vw, 1.6rem);
+  color: #bfbfbf;
+}
+:where(.mono) .horizons {
+  margin: 4.2vw var(--edge) 0;
+  padding: 3.3vw 0 0;
+}
+:where(.mono) .horizons h2 {
+  font-size: min(5.55vw, 6.5rem);
+  margin: 0.45em 0 0.92em;
+}
+:where(.mono) .horizonRows > div {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 6.5%;
+  align-items: start;
+  padding: 2.5vw 0;
+  border-top: 1px solid var(--line);
+}
+:where(.mono) .horizonRows h3 {
+  font-size: clamp(2.4rem, 4.4vw, 5rem);
+  letter-spacing: -0.05em;
+}
+:where(.mono) .horizonRows p {
+  line-height: 1.46;
+  max-width: 32em;
+}
+:where(.mono) .horizonRows a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+:where(.mono) .horizons + .origin {
+  margin-top: 2.3vw;
+}
+
+/* A long-form letter with section links that follow the reader */
+:where(.mono) .cover {
+  padding: clamp(3rem, 4.4vw, 5.3rem) var(--edge) clamp(3.3rem, 5.4vw, 6.7rem);
+}
+:where(.mono) .coverByline {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+:where(.mono) .cover h1 {
+  font-size: min(8.52vw, 9.9rem);
+  line-height: 1.01;
+  margin: 0.31em 0 0.26em;
+  letter-spacing: -0.069em;
+}
+:where(.mono) .cover h1 em {
+  font-size: 1.11em;
+  letter-spacing: -0.06em;
+}
+:where(.mono) .cover p {
+  font-size: clamp(1.18rem, 2vw, 2.3rem);
+  line-height: 1.33;
+  letter-spacing: -0.033em;
+}
+:where(.mono) .cover p.opening {
+  font-size: clamp(1.9rem, 3.57vw, 4.18rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--paper);
+  letter-spacing: -0.046em;
+  max-width: 19.7em;
+  text-wrap: balance;
+}
+:where(.mono) .cover p + p {
+  margin-top: 0.57em;
+}
+.founderPage header [aria-current] {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+:where(.mono) .paper {
+  color: #151512;
+  background: var(--ivory);
+  padding: clamp(3rem, 5.15vw, 6rem) var(--edge) var(--space);
+}
+:where(.mono) .paperGrid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 23% 1fr;
+  gap: 3.1%;
+}
+:where(.mono) .contents-rail {
+  position: sticky;
+  top: clamp(2rem, 5.05vw, 5.85rem);
+  align-self: start;
+  z-index: 1;
+}
+:where(.mono) .contents-rail .eyebrow {
+  margin-bottom: 1.65em;
+}
+:where(.mono) .jump {
+  display: none;
+}
+:where(.mono) #chapters {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.32rem;
+}
+:where(.mono) #chapters a {
+  padding: 0.46em 0;
+  min-height: 44px;
+  font-size: clamp(1rem, 1.47vw, 1.65rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #5c5b56;
+  border-bottom: 1px solid transparent;
+}
+:where(.mono) #chapters [aria-current] {
+  color: #111;
+  border-color: currentColor;
+  -webkit-text-stroke: 0.024em;
+}
+:where(.mono) .prose {
+  padding: 0;
+  color: inherit;
+  max-width: 38.4em;
+  font-size: clamp(1.17rem, 1.76vw, 1.85rem);
+  letter-spacing: -0.024em;
+  line-height: 1.54;
+}
+:where(.mono) .prose section {
+  scroll-margin-top: clamp(2rem, 5.05vw, 5.85rem);
+  outline: none;
+}
+:where(.mono) .prose section + section {
+  margin-top: 2.55em;
+  padding-top: 2.1em;
+  border-top: 1px solid #c8c6bf;
+}
+:where(.mono) .prose h2 {
+  font-size: clamp(2.9rem, 5.42vw, 6.2rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+  margin: 0 0 0.51em;
+}
+:where(.mono) .prose h3 {
+  font-size: 1.34em;
+  line-height: 1.13;
+  margin: 1.4em 0 0.52em;
+  letter-spacing: -0.047em;
+}
+:where(.mono) .prose p {
+  color: inherit;
+  line-height: inherit;
+}
+:where(.mono) .prose p + p {
+  margin-top: 0.93em;
+}
+:where(.mono) .prose a {
+  display: inline;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: #85847f;
+}
+:where(.mono) .planList {
+  margin: 1.52em 0 0;
+}
+:where(.mono) .planList > div {
+  padding: 1.32em 0;
+  border-top: 1px solid #c8c6bf;
+}
+:where(.mono) .planList > div:last-child {
+  padding-bottom: 0;
+}
+:where(.mono) .planList dt {
+  font-size: 1.14em;
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.034em;
+  text-wrap: pretty;
+}
+:where(.mono) .planList dd {
+  margin: 0.52em 0 0;
+  color: #383833;
+  text-wrap: pretty;
+}
+:where(.mono) .prose .closingThought {
+  font-size: clamp(2rem, 3.24vw, 4rem);
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+  padding: 0.4em 0;
+  text-wrap: balance;
+}
+:where(.mono) .prose .signed {
+  font-size: 0.94em;
+  font-weight: 700;
+}
+:where(.mono) .prose .credit {
+  font-size: 0.84em;
+  margin-top: 0.05em;
+}
+:where(.mono) .nextSteps {
+  align-items: center;
+}
+:where(.mono) .nextSteps h2 {
+  font-size: clamp(2.5rem, 5.5vw, 6.44rem);
+  max-width: 7.5em;
+}
+:where(.mono) .nextSteps p {
+  margin-top: 1.25em;
+  max-width: 18em;
+  line-height: 1.45;
+}
+:where(.mono) .nextSteps .essays a {
+  font-size: clamp(1.1rem, 1.86vw, 2.15rem);
+}
+.founderPage footer {
+  border: 0;
+}
+@media (hover: hover) {
+  :where(.mono) #chapters a:hover,
+  :where(.mono) .prose a:hover {
+    color: #000;
+    text-decoration-color: #000;
+    border-bottom-color: #111;
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  :where(.mono) .promise h3 {
+    max-width: 6em;
+  }
+  :where(.mono) .consult p {
+    max-width: 57%;
+  }
+  :where(.mono) .paperGrid {
+    grid-template-columns: 25% 1fr;
+    gap: 4%;
+  }
+  :where(.mono) .cover p.opening {
+    font-size: 3.58vw;
+  }
+  :where(.mono) .intro .bio {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 760px) {
+  :where(.mono) .intro .actions {
+    gap: 0.32rem 4.5vw;
+  }
+  :where(.mono) .intro .actions a {
+    font-size: clamp(0.91rem, 3.82vw, 1.12rem);
+  }
+  :where(.mono) .intro .button {
+    padding-inline: 1.06em;
+  }
+  :where(.mono) .promise,
+  :where(.mono) .horizonRows > div,
+  :where(.mono) .nextSteps {
+    grid-template-columns: 1fr;
+    gap: 1.3rem;
+  }
+  :where(.mono) .promise {
+    margin: 2.1rem 0 2rem;
+  }
+  :where(.mono) .promise h3 {
+    max-width: none;
+    font-size: clamp(2rem, 8.7vw, 3.9rem);
+  }
+  :where(.mono) .promise .underline {
+    margin-top: 0.65em;
+  }
+  :where(.mono) .companies span,
+  :where(.mono) .companies a:last-child span {
+    max-width: 94%;
+    font-size: 1rem;
+    letter-spacing: -0.029em;
+  }
+  :where(.mono) .companies a:nth-child(even) span {
+    max-width: 100%;
+  }
+  :where(.mono) .consult p {
+    max-width: 21em;
+    line-height: 1.44;
+  }
+  :where(.mono) .horizons {
+    margin-top: 2.45rem;
+    padding-top: 0;
+  }
+  :where(.mono) .horizons .rule {
+    gap: 0.78rem;
+  }
+  :where(.mono) .horizons h2 {
+    font-size: clamp(2.35rem, 9.85vw, 4.35rem);
+    line-height: 1.02;
+    margin: 0.64em 0 0.88em;
+  }
+  :where(.mono) .horizonRows > div {
+    gap: 0.9rem;
+    padding: 1.7rem 0;
+  }
+  :where(.mono) .horizonRows h3 {
+    font-size: clamp(2.24rem, 8.3vw, 3.15rem);
+  }
+  :where(.mono) .horizons + .origin {
+    margin-top: 1rem;
+  }
+  :where(.mono) .cover {
+    padding: 2.2rem var(--edge) 2.8rem;
+  }
+  :where(.mono) .coverByline {
+    font-size: clamp(0.69rem, 2.7vw, 0.86rem);
+    letter-spacing: 0.1em;
+    flex-wrap: wrap;
+    gap: 0.42rem 1rem;
+  }
+  :where(.mono) .cover h1 {
+    margin: 0.48em 0 0.46em;
+    font-size: clamp(3.05rem, 14.25vw, 6rem);
+    line-height: 0.97;
+  }
+  :where(.mono) .cover h1 em {
+    display: block;
+    font-size: 1.21em;
+  }
+  :where(.mono) .cover p.opening {
+    font-size: clamp(1.44rem, 6.22vw, 2.3rem);
+    line-height: 1.15;
+    max-width: 21em;
+  }
+  :where(.mono) .cover p + p {
+    margin-top: 0.85em;
+    font-size: var(--base);
+    line-height: 1.45;
+  }
+  :where(.mono) .paper {
+    padding-top: 0;
+  }
+  :where(.mono) .paperGrid {
+    display: block;
+  }
+  :where(.mono) .contents-rail {
+    top: 0;
+    background: var(--ivory);
+    margin: 0 calc(-1 * var(--edge));
+    padding: 0 var(--edge);
+    border-bottom: 1px solid #c8c6bf;
+  }
+  :where(.mono) .contents-rail .eyebrow {
+    display: none;
+  }
+  :where(.mono) .jump {
+    display: flex;
+    width: 100%;
+    min-height: 56px;
+    font-size: 1rem;
+    justify-content: space-between;
+  }
+  :where(.mono) .jump .icon {
+    transition: rotate 0.22s;
+  }
+  :where(.mono) .jump[aria-expanded="true"] .icon {
+    rotate: -90deg;
+  }
+  :where(.mono) .jump[aria-expanded="true"] + #chapters {
+    display: flex;
+  }
+  :where(.mono) #chapters {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 65svh;
+    overflow: auto;
+    background: var(--ivory);
+    padding: 0.1rem var(--edge) 1.5rem;
+    border-bottom: 1px solid #c8c6bf;
+    gap: 0.1rem;
+    box-shadow: 0 16px 18px #0001;
+  }
+  :where(.mono) #chapters a {
+    width: 100%;
+  }
+  :where(.mono) .prose {
+    font-size: clamp(1.08rem, 4.45vw, 1.32rem);
+    padding: 2.25rem 0 0;
+    line-height: 1.57;
+    letter-spacing: -0.018em;
+  }
+  :where(.mono) .prose h2 {
+    font-size: clamp(2.35rem, 9.65vw, 4.2rem);
+    margin-bottom: 0.64em;
+    line-height: 1.04;
+  }
+  :where(.mono) .prose h3 {
+    font-size: 1.31em;
+  }
+  :where(.mono) .prose section {
+    scroll-margin-top: 5.45rem;
+  }
+  :where(.mono) .prose section + section {
+    margin-top: 2.1em;
+    padding-top: 1.9em;
+  }
+  :where(.mono) .prose .closingThought {
+    font-size: clamp(1.88rem, 7.7vw, 2.95rem);
+  }
+  :where(.mono) .nextSteps {
+    gap: 1.82rem;
+  }
+  :where(.mono) .nextSteps h2 {
+    font-size: clamp(2.42rem, 10.3vw, 4.8rem);
+  }
+  :where(.mono) .nextSteps p {
+    margin-top: 1em;
+  }
+}
+@media (max-width: 365px) {
+  :where(.mono) .intro .actions {
+    gap: 0.35rem 0.75rem;
+  }
+  :where(.mono) .intro .actions a {
+    font-size: 0.86rem;
+  }
+  :where(.mono) .intro .actions .button {
+    padding-inline: 0.7em;
+  }
+  :where(.mono) .coverByline {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  .founderPage {
+    background: white;
+    color: black;
+  }
+  .founderPage header,
+  :where(.mono) .contents-rail,
+  .founderPage .directory,
+  :where(.mono) .nextSteps,
+  .founderPage footer,
+  .founderPage .skip {
+    display: none;
+  }
+  :where(.mono) .cover,
+  :where(.mono) .paper,
+  :where(.mono) .prose {
+    padding: 0;
+    background: white;
+    color: black;
+  }
+  :where(.mono) .cover h1 {
+    font-size: 42pt;
+  }
+  :where(.mono) .cover p.opening {
+    font-size: 17pt;
+    color: black;
+  }
+  :where(.mono) .cover p + p {
+    font-size: 12pt;
+    color: black;
+    margin-bottom: 1.5em;
+  }
+  :where(.mono) .paperGrid {
+    display: block;
+  }
+  :where(.mono) .prose {
+    max-width: none;
+    font-size: 11pt;
+  }
+  :where(.mono) .prose h2 {
+    font-size: 24pt;
+  }
+  :where(.mono) .prose h2,
+  :where(.mono) .prose h3,
+  :where(.mono) .prose dt {
+    break-after: avoid;
+  }
+  :where(.mono) .planList > div {
+    break-inside: avoid;
+  }
+  :where(.mono) .prose p {
+    orphans: 3;
+    widows: 3;
+  }
+  :where(.mono) .prose .closingThought {
+    font-size: 20pt;
+  }
+}
+
+/* Navigation and motion */
+.mono {
+  --line: #383838;
+  color-scheme: dark;
+}
+.mono .underline {
+  text-decoration: none;
+}
+.mono .button {
+  border: 0;
+}
+.mono .timeline button:before {
+  box-sizing: content-box;
+}
+.mono .icon {
+  display: inline-block;
+}
+.mono header {
+  position: relative;
+  z-index: 5;
+  padding-top: env(safe-area-inset-top);
+}
+.home-heading header {
+  position: absolute;
+}
+.mono header nav a {
+  position: relative;
+}
+.mono header nav .social {
+  position: absolute;
+}
+.mono header nav a::after {
+  content: "";
+  position: absolute;
+  bottom: calc(50% - 0.87em);
+  height: 1px;
+  left: 0;
+  right: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 0.78, 0.18, 1);
+}
+.mono header nav a:is([aria-current], :hover, :focus-visible) {
+  text-decoration: none;
+  color: #fcfcfc;
+}
+.mono header nav a:is([aria-current], :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.site-end footer {
+  padding-bottom: max(4.6vw, env(safe-area-inset-bottom), 2rem);
+}
+body:has(.founderPage) .site-end footer {
+  border: 0;
+}
+body:has(.home, .founderPage) {
+  background: var(--ink);
+}
+.mono .name span,
+.mono h1,
+.mono h2,
+.mono h3 {
+  overflow-wrap: anywhere;
+}
+.mono .change-copy {
+  animation: settle-copy 375ms cubic-bezier(0.22, 0.78, 0.18, 1);
+}
+#numeral g {
+  transition: opacity 430ms cubic-bezier(0.22, 0.78, 0.18, 1);
+}
+.mono .timeline button::before {
+  transition:
+    background-color 0.3s,
+    box-shadow 0.375s,
+    border-color 0.3s;
+}
+.mono :is(.workHead, .companies, .directory) a:is(:focus-visible, :active) img {
+  transform: translateY(-3px);
+}
+#reader {
+  margin: auto;
+}
+#reader[open],
+.jump[aria-expanded="true"] + #chapters,
+.toggle[aria-expanded="true"] + nav {
+  animation: settle-copy 0.24s cubic-bezier(0.22, 0.78, 0.18, 1);
+}
+#reader[open]::backdrop {
+  animation: shade-in 0.24s ease;
+}
+@keyframes shade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes settle-copy {
+  from {
+    opacity: 0.58;
+    transform: translateY(10px);
+  }
+}
+@media (max-width: 760px) {
+  .mono header nav .social {
+    position: static;
+  }
+  .mono header nav a::after {
+    display: none;
+  }
+  .mono .brand {
+    min-width: 44px;
+  }
+  .mono .name span {
+    white-space: normal;
+  }
+  .mono .contacts {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mono .contents-rail {
+    top: env(safe-area-inset-top);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mono :is(a, button):is(:hover, :active, :focus-visible) :is(img, .icon) {
+    transform: none !important;
+  }
+}
+@media print {
+  .site-heading,
+  .site-end {
+    display: none;
+  }
+  body:has(.founderPage) {
+    background: white;
+  }
+}
+
+/* Keep room for the longest chapter without truncating enlarged text. */
+@media (max-width: 760px) {
+  .story .reflection {
+    min-height: clamp(15.1rem, 62.5vw, 21rem);
+  }
+  /* Let the longest chapter use some of the gap above the mobile timeline. */
+  .story .chapter {
+    margin-bottom: clamp(1.25rem, 16.7rem - 62.5vw, 1.6rem);
+  }
+  .mono .chapter,
+  .mono .pathGrid,
+  .mono .origin,
+  .mono .letter,
+  .mono .promise,
+  .mono .horizonRows > div,
+  .mono .nextSteps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mono .companies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .companies strong,
+  .companies span,
+  .mono .directory a,
+  .mono .rule,
+  .mono button,
+  .mono .actions a {
+    overflow-wrap: anywhere;
+  }
+
+  .mono .directory > div {
+    gap: 5px;
+  }
+  .timeline b {
+    overflow-wrap: anywhere;
+  }
+  .mono .rule {
+    flex-wrap: wrap;
+  }
+  .mono .directory > a {
+    height: auto;
+  }
+  .mono .toggle[aria-expanded="true"] + nav {
+    max-height: calc(100svh - 66px);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 370px) {
+  .story .reflection {
+    min-height: 16rem;
+  }
+}
+.mono .section,
+.mono .introText,
+.mono .paper,
+.mono .cover {
+  padding-left: max(var(--edge), env(safe-area-inset-left));
+  padding-right: max(var(--edge), env(safe-area-inset-right));
+}
+.mono .resources,
+.mono .origin {
+  padding-inline: 0;
+}
+@media (min-width: 761px) {
+  .mono .introText {
+    padding-inline: 0;
+  }
+}
+.mono .timeline :is(b, em) {
+  font-style: normal;
+}
+.mono .button:focus-visible {
+  outline: 2px solid #fff;
+}
+.mono .letter .button:focus-visible {
+  outline-color: #111;
+}
+.mono .paper a:focus-visible {
+  outline-color: #111;
+}
+.mono .introText h1 {
+  overflow-wrap: normal;
+}
+.mono .directory > div img {
+  object-fit: contain;
+}
+.mono .status-page,
+.status-page {
+  min-height: 56svh;
+}
+.status-page h1 {
+  margin-top: 0.4em;
+  font-size: clamp(3rem, 7.8vw, 9rem);
+}
+.status-page em {
+  font: italic 1.05em/1.04 var(--book);
+}
+.business-main {
+  padding-block: clamp(3rem, 5.9vw, 7rem) 3rem;
+}
+.directory-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 3vw 0 5vw;
+}
+.directory-intro p {
+  font: italic clamp(2rem, 3.6vw, 4.2rem)/1.06 var(--book);
+  letter-spacing: -0.042em;
+  max-width: 19em;
+}
+@media (max-width: 760px) {
+  .directory-intro {
+    margin-block: 2rem;
+  }
+}
+.mono.library-heading header {
+  border-bottom: 1px solid var(--line);
+}
+.mono.library-heading .preferences {
+  margin-left: auto;
+  position: relative;
+}
+.mono.library-heading .customize {
+  font: 1rem/1.4 var(--font-sans);
+  letter-spacing: -0.02em;
+}
+.mono .customize__trigger {
+  min-height: 44px;
+  gap: 0.55em;
+}
+.customize__mark {
+  font: italic 1.5rem var(--book);
+}
+.customize__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #0d0d0d;
+  border: 1px solid #484848;
+  width: min(370px, 90vw);
+  padding: 1.2rem;
+  max-height: calc(100svh - 75px);
+  overflow: auto;
+}
+.customize__panel:not([hidden]) {
+  animation: settle-copy 0.22s ease;
+}
+.customize__row,
+.customize__kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mono .customize__kicker {
+  font-size: 1.35rem;
+  color: white;
+  font-weight: 700;
+}
+.customize__row {
+  margin: 1rem 0 0.45rem;
+}
+.customize__row small {
+  color: #bbb;
+}
+.customize :is(.font-slider, .size-slider, .width-slider, .theme-slider) {
+  display: flex;
+  border: 1px solid #555;
+  gap: 0;
+  width: 100%;
+  padding: 0;
+}
+.mono .customize :is([role="tab"], .theme-slider span) {
+  min-height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  flex: 1;
+  font-size: 0.93rem;
+  gap: 0.15rem;
+  color: #c1c1c1;
+}
+.customize .font-slider button {
+  min-width: 0;
+  padding: 0.6rem 0;
+}
+.customize .font-slider small {
+  font-size: 0.67rem;
+}
+.font-slider button[data-font="serif"] b {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+.font-slider button[data-font="sans"] b {
+  font-family: var(--font-geist-sans), sans-serif;
+}
+.font-slider button[data-font="fraunces"] b {
+  font-family: var(--font-fraunces), serif;
+}
+.font-slider button[data-font="plex"] b {
+  font-family: var(--font-plex), sans-serif;
+}
+.mono .customize .is-active,
+.mono .customize .theme-slider .is-active {
+  background: #fcfcfc;
+  color: #030303;
+}
+@media (max-width: 1040px) {
+  .mono .customize__trigger span:last-child {
+    display: none;
+  }
+  .mono .customize__trigger {
+    width: 44px;
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .mono.library-heading .toggle {
+    order: 3;
+  }
+  .mono.library-heading .preferences {
+    margin-right: 1rem;
+  }
+  .mono.library-heading .customize__panel {
+    right: calc(-44px - 1rem);
+    max-width: 88vw;
+  }
+  .library-heading header .toggle[aria-expanded="false"] + nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    width: max-content;
+    background: none;
+    box-shadow: none;
+    top: auto;
+    left: calc(var(--edge) + 55px);
+    padding: 0;
+  }
+  .library-heading .toggle[aria-expanded="false"] + nav a {
+    display: none;
+  }
+  .library-heading .toggle[aria-expanded="false"] + nav [aria-current] {
+    display: flex;
+    font-size: 1rem;
+    border: 0;
+  }
+}
+.mono.section {
+  padding-inline: var(--edge);
+}
+.mono.status-page {
+  padding-block: var(--space);
+}
+.mono :is(.underline, .button, .directory a, .step, .bar span) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.mono .workHead {
+  min-width: 0;
+}
+.mono .workHead :is(h1, h2) {
+  max-width: 100%;
+}
+.mono .workHead img {
+  max-width: 19%;
+}
+.mono .toggle {
+  flex: none;
+}
+.mono .timeline span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.mono .timeline {
+  margin-inline: 0;
+}
+@media (max-width: 760px) {
+  .mono .timeline {
+    margin-inline: max(-0.66rem, -3.4vw);
+  }
+  .mono .timeline button {
+    max-width: 22%;
+  }
+  .mono .timeline b {
+    hyphens: auto;
+  }
+  .mono .timeline em {
+    white-space: nowrap;
+    left: 0;
+    margin: 0;
+  }
+  .mono .workHead :is(h1, h2) {
+    font-size: clamp(min(2.6rem, 12vw), 11.7vw, 4.55rem);
+  }
+
+  .mono .bar {
+    gap: 0.5rem;
+  }
+  .mono .bar button {
+    flex: none;
+  }
+}
+@media (scripting: none) and (max-width: 760px) {
+  .mono header {
+    height: auto;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  .mono header .toggle,
+  .mono .preferences,
+  .mono .jump {
+    display: none;
+  }
+  .mono header nav#nav,
+  .mono #chapters {
+    display: flex;
+    position: static;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+  .mono header nav#nav a {
+    display: flex;
+    min-height: 44px;
+  }
+  .mono .contents-rail {
+    position: static;
+  }
+}

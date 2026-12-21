@@ -16,9 +16,10 @@ const messages: Record<string, { title: string; copy: string }> = {
 };
 
 export function PurchaseStatus({ sessionId, returnHref, title }: { sessionId: string; returnHref: string; title: string }) {
-  const [state, setState] = useState("checking");
+  const [state, setState] = useState(sessionId ? "checking" : "invalid");
   const [retry, setRetry] = useState(0);
   useEffect(() => {
+    if (!sessionId) return;
     const controller = new AbortController();
     let timer: ReturnType<typeof setTimeout>;
     let count = 0;
