@@ -21,15 +21,19 @@ function currentGuide() {
 export function Reader() {
   const guide = useSyncExternalStore(listen, currentGuide, () => null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const pageState = useRef<unknown>(null);
   const origin = useRef<{ link: HTMLElement; y: number } | null>(null);
   useEffect(() => {
+    // Typing just a new fragment can create a native entry without router state.
+    // Keep this page's entry so closing a guide stays a same-document edit.
+    pageState.current = history.state;
     function open(e: MouseEvent) {
       if (e.defaultPrevented || e.button || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#guide-"]');
       if (!link) return;
       e.preventDefault();
       origin.current = { link, y: window.scrollY };
-      history.pushState({ reading: true }, "", link.hash);
+      history.pushState({ ...(history.state ?? pageState.current), reading: true }, "", link.hash);
       window.dispatchEvent(new HashChangeEvent("hashchange"));
     }
     document.addEventListener("click", open);
@@ -50,7 +54,11 @@ export function Reader() {
       history.back();
       return;
     }
-    history.replaceState({ ...history.state, reading: false }, "", location.pathname + location.search);
+    history.replaceState(
+      { ...(history.state ?? pageState.current), reading: false },
+      "",
+      location.pathname + location.search,
+    );
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
   return (

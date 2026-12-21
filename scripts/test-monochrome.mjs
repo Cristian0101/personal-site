@@ -230,6 +230,16 @@ try {
     await at(".bar button").click();
     await closed();
   }
+  // Successive address-bar fragments on the same document have no reload between them.
+  await ready("/");
+  await at(".paths button").last().click();
+  for (const id of guides) {
+    await page.goto(base + "/#guide-" + id);
+    await guide(id);
+    await at(".bar button").click();
+    await closed();
+    check(page.url() === base + "/", "Direct fragment cleared " + id);
+  }
   console.log("Timeline, scrolling, mobile contents and all reading states passed");
   await page.setViewportSize({ width: 1440, height: 900 });
   await ready("/");
