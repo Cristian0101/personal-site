@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="100" viewBox="0 0 116 100" fill="none">
+  <title>Northmark</title>
+  <defs>
+    <linearGradient id="alloy" x1="23" y1="15" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".3" stop-color="#dee4ee"/>
+      <stop offset=".61" stop-color="#fdfbf5"/>
+      <stop offset="1" stop-color="#a7b3c4"/>
+    </linearGradient>
+    <linearGradient id="night" x2=".22" y2="1">
+      <stop stop-color="#cfdcea"/>
+      <stop offset=".48" stop-color="#96a9c2"/>
+      <stop offset=".9" stop-color="#47566f"/>
+    </linearGradient>
+    <linearGradient id="dawn" x1="4" y1="86" x2="104" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#be7046"/>
+      <stop offset=".3" stop-color="#ffbf82"/>
+      <stop offset=".65" stop-color="#fff2cc"/>
+      <stop offset="1" stop-color="#ffad67"/>
+    </linearGradient>
+    <mask id="arc">
+      <path fill="white" d="M0 0H116V100H0Z"/>
+      <path d="M3 82C14 95 98 41 107 18C100 43 19 104 3 85Z" fill="black"/>
+    </mask>
+  </defs>
+  <!-- The far limb of the orbit tucks behind the left upright. -->
+  <path d="M3 84C-2 78 14 58 44 38S99 7 106 13C98 10 74 20 45 40S2 77 5 82Z" fill="url(#dawn)" opacity=".6"/>
+  <g mask="url(#arc)">
+    <path d="M22 16H40V75L22 83Z" fill="url(#night)"/>
+    <path d="M76 16H94V84H76Z" fill="url(#night)"/>
+    <path d="M22 16H42L94 84H74Z" fill="url(#alloy)"/>
+  </g>
+  <path d="M3 81C16 91 95 41 106 16C103 37 16 100 3 84Z" fill="url(#dawn)"/>
+  <path d="M106 1C107 10 108 12 116 14C108 15 107 17 106 26C105 17 104 15 96 14C104 12 105 10 106 1Z" fill="#ffe1b4"/>
+</svg>

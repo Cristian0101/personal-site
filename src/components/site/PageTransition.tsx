@@ -37,7 +37,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
     );
     pane
       .querySelectorAll(
-        ".chapter,.timeline,.letterBody,.workHead,.companies,.promise,.horizons,.writing,.essays,.pathGrid,.prose section+section,.book-section,.resource-section,.writing-index",
+        ".chapter,.timeline,.roots,.letterBody,.workHead,.companies,.promise,.journey [role=group],#nextStep,.horizonRows>div,.writing,.essays,.pathGrid,.prose section+section,.book-section,.resource-section,.writing-index,.now-entry,.now-goal,.field-body section,.field-exercise,.guide-list li",
       )
       .forEach((el) => observer.observe(el));
     return () => {

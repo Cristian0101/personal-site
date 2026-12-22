@@ -1,41 +1,47 @@
-import { outflow, syntri, bldr } from "./platforms";
+import { consulting, outflow, syntri, bldr } from "./platforms";
+import { readTime } from "./read-time";
 export const stories = [
   [
     "16",
     "My first sale was $45.",
-    "I started a copywriting business. My first client paid me to write TikTok scripts. I was visiting Mexico when I earned that money.",
+    "I was visiting Mexico when my first client paid me to write scripts for TikTok.",
   ],
   [
     "18",
     "I worked nights at Home Depot.",
-    "After one semester of community college, I left school. I unloaded freight at night and went door to door by day, selling roofs and windows.",
+    "I left college after one semester. I unloaded freight at night and sold roofs and windows by day.",
   ],
   [
     "19",
     "One door changed my plans.",
-    "I was knocking on 120 doors a day. A man who answered one of them told me he worked in tech sales. He thought I could do it, too, even without a degree.",
+    "I knocked on 120 doors a day. One guy told me I could get into tech sales without a degree.",
   ],
   [
     "19",
     "I got my first offer in tech.",
-    "I got the email for my first interview while I was still out knocking doors. By fall, I was selling cybersecurity software at Varonis in New York City. I could help my parents with rent.",
+    "I was still knocking doors when the interview email came. By fall, I could help my parents with rent.",
   ],
   [
     "21",
     "I became an Account Executive.",
-    "At Swap I learned who to call. At DataSnipper I had a monthly number to hit. Now I work with business owners and help them decide whether a deal makes sense.",
+    "At Swap, I learned who to call. Now I ask business owners what a problem costs them.",
+  ],
+  [
+    "24",
+    "Northmark at seven figures.",
+    "I want someone who came to Northmark looking for a job to come back and offer one.",
   ],
 ] as const;
 export const lessons = [
   [
     "Turn experience into evidence.",
-    "Pick one job description. For each skill they ask for, write down one time you used it. Practice explaining the result in 30 seconds.",
+    "Search for “sales development representative” or “business development representative.” Pick one opening. Practice a 30-second story about a time you earned someone’s trust.",
     "Try the interview exercise",
     "#guide-role",
   ],
   [
     "Work back from your target.",
-    "Look at the conversations that became real meetings last month. Pick one reason people said yes and test it with the next ten prospects.",
+    "Start with your monthly quota. How many conversations did it take to book your last five qualified meetings? Use that number to plan your week.",
     "Plan your next week",
     "#guide-quota",
   ],
@@ -51,11 +57,21 @@ export const lessons = [
     "Test a business idea",
     "#guide-business",
   ],
+  [
+    "Follow the last inquiry.",
+    "Pick a quote that went quiet. Who spoke to the customer, what did you promise and who was supposed to call back?",
+    "Explore Northmark Consulting",
+    consulting,
+  ],
 ] as const;
 export const library = {
   role: [
     "Your first interview story",
     "When an interviewer asks why you’d be good at sales, give them a moment they can picture.",
+    [
+      "How I’d answer today",
+      "I unloaded freight at Home Depot at night and sold roofs and windows during the day. Some days I knocked on as many as 120 doors. When someone said no, I still had to walk up to the next house and start a conversation. That’s the part of being an SDR I’d already practiced.",
+    ],
     [
       "Choose a real situation",
       "Think of the last time you had to win someone’s trust at work. A customer needed a replacement before closing. A delivery went to the wrong store. What was at stake?",
@@ -107,14 +123,22 @@ export const library = {
       "Bring a call review, your follow-up and one opportunity you helped move forward to your next coaching session. Ask your manager what they’d need to see before you run a meeting yourself.",
     ],
     [
+      "What changed for me",
+      "At Swap I had to figure out who to call. At DataSnipper I had a monthly target. At 21, I became an Account Executive. Now I have to understand what a problem costs and what would make a buyer comfortable saying yes.",
+    ],
+    [
       "Understand the pay",
       "A closing role can raise your earning potential. Compare base salary, commission rules, ramp time and how many people reach quota. On-target earnings describe pay at target. Actual commission depends on results.",
     ],
-    ["Explore free resources", "/resources"],
+    ["Explore free resources", "/resources#free-tools"],
   ],
   business: [
     "Before you build, find a buyer",
     "Start with someone whose work you understand. Ask them to walk you through the last time a specific problem happened.",
+    [
+      "My first lesson in finding a buyer",
+      "At 16, I planned to write website copy for fitness coaches. My first paying client wanted TikTok scripts. I made $45 writing something I hadn’t planned to sell.",
+    ],
     [
       "Listen for the workaround",
       "What did they try? How long did it take? What did it cost? A buyer who already spends time or money on the problem can tell you exactly what a better solution would need to do.",
@@ -151,3 +175,7 @@ export const library = {
     ["Explore BLDR", bldr.href],
   ],
 } as const;
+
+export function guideTime(id: keyof typeof library) {
+  return readTime(library[id].slice(0, -1).flat().join(" "));
+}

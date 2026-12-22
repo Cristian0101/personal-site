@@ -1,7 +1,8 @@
-
-
 import Link from "next/link";
 import type { BlogPost } from "@/lib/posts";
+import { Newsletter } from "@/components/site/Newsletter";
+import { ReadingNext } from "@/components/site/ReadingNext";
+import { ReadingProgress } from "@/components/site/ReadingProgress";
 
 function renderInlineFormatting(text: string) {
   const parts = text.split(/(\*[^*]+\*)/g);
@@ -71,26 +72,29 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
       <header>
         <p className="blog-doc__label">Origin</p>
         <h1>{post.title}</h1>
-        <p className="blog-doc__meta">
+        <ReadingProgress id={post.slug}>
           {post.date} · {post.readTime}
-        </p>
+        </ReadingProgress>
       </header>
 
-      <article className="blog-body">
+      <article className="blog-body" data-reading-body tabIndex={-1}>
         {blocks.map((block, index) => (
           <ContentBlock key={index} block={block} />
         ))}
       </article>
 
-      {post.slug === "take-a-walk-with-me" ? (
-        <aside className="resource-next" aria-labelledby="story-resource-title">
-          <p className="resource-kicker">Put it into practice</p>
-          <h2 id="story-resource-title">Preparing for your own tech sales interview?</h2>
-          <p>Use the free Interview Prep Scorecard to research the role, practice your examples, and choose what to improve next.</p>
-          <Link href="/resources/interview-prep-scorecard">Get the free scorecard →</Link>
-          <p className="resource-small">Printable PDF + accessible HTML. No email required.</p>
-        </aside>
-      ) : null}
+      <ReadingNext current={"/blog/" + post.slug}>
+        {post.slug === "take-a-walk-with-me" ? (
+          <aside className="resource-next" aria-labelledby="story-resource-title">
+            <p className="resource-kicker">Put it into practice</p>
+            <h2 id="story-resource-title">Preparing for your own tech sales interview?</h2>
+            <p>Use the free Interview Prep Scorecard to research the role, practice your examples, and choose what to improve next.</p>
+            <Link href="/resources/interview-prep-scorecard">Get the free scorecard →</Link>
+            <p className="resource-small">Printable PDF + accessible HTML. No email required.</p>
+          </aside>
+        ) : null}
+      </ReadingNext>
+      <Newsletter />
 
       <footer className="blog-footer">
         <Link href="/blog" className="blog-back" style={{ marginBottom: 16 }}>

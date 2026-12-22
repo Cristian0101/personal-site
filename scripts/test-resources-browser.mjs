@@ -20,7 +20,7 @@ try {
       assert.equal(await page.locator('nav a[aria-current="page"]').textContent(),'Resources'); checks++;
       const sizes=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
       assert.equal(sizes.width,width); assert.ok(sizes.scroll<=width,`${path} overflow at ${width} ${theme}`); checks++;
-      const nav=await page.locator('nav').boundingBox(); assert.ok(nav.x>=0 && nav.x+nav.width<=width+1); checks++;
+      const nav=await page.getByRole('navigation', { name: 'Primary' }).boundingBox(); assert.ok(nav.x>=0 && nav.x+nav.width<=width+1); checks++;
       if(path !== '/resources') {
         await page.locator('.resource-sheet-preview > summary').press('Enter');
         await page.locator('details[open] img').waitFor({state:'visible'});

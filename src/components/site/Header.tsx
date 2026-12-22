@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { primarySections, librarySections, profileLinks } from "@/lib/nav";
+import { primarySections, librarySections, moreSections, profileLinks } from "@/lib/nav";
 import { Arrow, Brand } from "../monochrome/Mark";
 import { useDisclosure } from "../monochrome/Disclosure";
 import { Customize } from "./Appearance";
@@ -9,7 +9,7 @@ import { Customize } from "./Appearance";
 export function Header() {
   const path = usePathname();
   const { root, trigger, open, setOpen } = useDisclosure();
-  const editorial = path === "/" || path === "/northmark";
+  const editorial = path === "/" || path === "/northmark" || path === "/start" || path === "/now";
   return (
     <div
       className={
@@ -39,12 +39,13 @@ export function Header() {
           <span />
         </button>
         <nav id="nav" aria-label="Primary">
-          {(editorial ? primarySections : librarySections).map(({ href, label }) => {
+          {[...(editorial ? primarySections : librarySections), ...moreSections].map(({ href, label }) => {
             const current =
               path === href || path.startsWith(href + "/") || (path === "/rules" && href === "/blog");
             return (
               <Link
                 key={href}
+                className={moreSections.some((item) => item.href === href) ? "menu-more" : undefined}
                 prefetch={editorial ? null : false}
                 href={current && path === "/northmark" ? "#top" : href}
                 aria-current={current ? "page" : undefined}

@@ -7,6 +7,7 @@ export const profileLinks = {
 
 export const primarySections = [
   { label: "My story", href: "/#about" },
+  { label: "Start here", href: "/start" },
   { label: "Northmark", href: "/northmark" },
   { label: "Origin", href: "/#origin" },
   { label: "Resources", href: "/#resources" },
@@ -14,8 +15,14 @@ export const primarySections = [
 
 export const librarySections = [
   { label: "About", href: "/about" },
+  { label: "Start here", href: "/start" },
   { label: "Northmark", href: "/northmark" },
   { label: "Businesses", href: "/businesses" },
   { label: "Origin", href: "/blog" },
   { label: "Resources", href: "/resources" },
+];
+
+export const moreSections = [
+  { label: "Now", href: "/now" },
+  { label: "Field guides", href: "/guides" },
 ];

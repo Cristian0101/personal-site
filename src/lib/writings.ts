@@ -1,4 +1,8 @@
 import { posts } from "@/lib/posts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { rules } from "@/lib/rules";
+import { readTime } from "@/lib/read-time";
 import type { NewsletterIssue } from "@/lib/newsletter";
 
 export type WritingKind = "newsletter" | "essay" | "notes";
@@ -12,6 +16,7 @@ export type Writing = {
   href: string;
   external?: boolean;
   source: string;
+  readTime?: string;
   sortDate: string;
 };
 
@@ -21,6 +26,7 @@ export const originMk2Issue: Writing = {
   title: "Origin Mk 2: Minimize & Optimize",
   subtitle: "Weekly notes on AI, tech sales, indie software, and building companies from $0.",
   date: "Sep 30, 2026",
+  readTime: "4 min read",
   href: "https://cristians-newsletter-00abb3.beehiiv.com/p/origin-mk-2-minimize-optimize",
   external: true,
   source: "Origin",
@@ -33,6 +39,7 @@ export const originIssue: Writing = {
   title: "Origin Mk1: Intro / Product",
   subtitle: "Welcome to Origin — notes on founder life, tech sales, systems, and building.",
   date: "Sep 13, 2026",
+  readTime: "3 min read",
   href: "https://cristians-newsletter-00abb3.beehiiv.com/p/origin-mk1-introductions",
   external: true,
   source: "Origin",
@@ -50,6 +57,7 @@ const nativeWritings: Writing[] = [
     date: "December 2026",
     href: "/northmark",
     source: "Letter",
+    readTime: readTime(readFileSync(join(process.cwd(), "content/Why-I-Built-Northmark.md"), "utf8")),
     sortDate: "2026-12-01",
   },
   ...posts.map((post) => ({
@@ -60,6 +68,7 @@ const nativeWritings: Writing[] = [
     date: post.date,
     href: `/blog/${post.slug}`,
     source: "Essay",
+    readTime: post.readTime,
     sortDate: parseLooseDate(post.date),
   })),
   {
@@ -70,6 +79,7 @@ const nativeWritings: Writing[] = [
     date: "Living list",
     href: "/rules",
     source: "Notes",
+    readTime: readTime(rules.join(" ")),
     sortDate: "2026-01-01",
   },
 ];
@@ -95,6 +105,8 @@ function fromIssue(issue: NewsletterIssue): Writing {
     subtitle: issue.subtitle ?? "A weekly Origin issue.",
     date: issue.date,
     href: issue.url,
+    readTime: defaultNewsletterIssues.find((item) => item.href === issue.url.replace(/\/$/, ""))?.readTime
+      ?? issue.readTime,
     external: true,
     source: "Origin",
     sortDate: parseLooseDate(issue.date),

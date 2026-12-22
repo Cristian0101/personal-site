@@ -37,16 +37,20 @@ export default async function BlogPage() {
       <section className="writing-index" aria-labelledby="writing-index-title">
         <div className="writing-index__head">
           <h2 id="writing-index-title">Writing</h2>
-          <a href={archiveUrl} target="_blank" rel="noreferrer">
-            Origin archive ↗
-          </a>
+          <div className="archive-links">
+            <Link href="/guides">Field guides →</Link>
+            <a href={archiveUrl} target="_blank" rel="noreferrer">Origin archive ↗</a>
+          </div>
         </div>
 
         {writings.map((item) => {
           const className = "writing-card";
           const body = (
             <>
-              <span className="writing-card__kind">{item.source}</span>
+              <span className="writing-card__kind">
+                {item.source}
+                {item.readTime && <span className="writing-time">{item.readTime}</span>}
+              </span>
               <span className="writing-card__copy">
                 <span className="writing-card__title">
                   {item.title}

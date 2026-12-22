@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="100" viewBox="0 0 84 100" fill="none">
+  <title>Syntri</title>
+  <defs>
+    <linearGradient id="flight" x1="9" y1="12" x2="40" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d3eaff"/>
+      <stop offset=".41" stop-color="#68afff"/>
+      <stop offset=".73" stop-color="#307bde"/>
+      <stop offset="1" stop-color="#96d6ff"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="54" y1="10" x2="81" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e4f1ff"/>
+      <stop offset="1" stop-color="#659df3"/>
+    </linearGradient>
+  </defs>
+  <path d="M42 31L50 24L33 7L64 18C71 21 75 30 84 37C70 34 66 40 66 50C66 73 44 79 14 100C30 80 59 73 59 50C59 38 63 31 72 31L61 24L51 21L57 26L48 35Z" fill="url(#crest)"/>
+  <path d="M8 0C24 18 56 29 56 50C56 71 32 78 14 100C18 79 46 69 46 50C46 35 11 27 8 0Z" fill="url(#flight)"/>
+  <path d="M1 15C15 33 43 37 43 53C43 64 34 70 21 80C26 71 35 63 35 55C35 43 4 41 1 15Z" fill="url(#flight)"/>
+  <path d="M6 52H24L30 58L12 78M7 65H23" stroke="#70b9ff" stroke-width="4.5"/>
+  <g fill="#b3dcff">
+    <circle cx="6" cy="52" r="5.5"/>
+    <circle cx="7" cy="65" r="5.5"/>
+    <circle cx="12" cy="78" r="5.5"/>
+  </g>
+</svg>

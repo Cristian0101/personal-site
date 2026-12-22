@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="100" viewBox="0 0 116 100" fill="none">
+  <title>Outflow</title>
+  <defs>
+    <linearGradient id="sun" x1="24" y1="14" x2="100" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1ce"/>
+      <stop offset=".32" stop-color="#f7bc65"/>
+      <stop offset=".63" stop-color="#bf6a26"/>
+      <stop offset="1" stop-color="#ffdc91"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="50" y1="43" x2="114" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e38a2e"/>
+      <stop offset=".54" stop-color="#ffe3a4"/>
+      <stop offset="1" stop-color="#fff3d0"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="76" y1="72" x2="112" y2="2" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffbf55"/>
+      <stop offset=".4" stop-color="#e47a24"/>
+      <stop offset="1" stop-color="#ffe4aa"/>
+    </linearGradient>
+  </defs>
+  <path d="M24.6 61.4A41.5 41.5 0 0 1 85 13.9M103 34.5A41.5 41.5 0 0 1 42.5 85.2" stroke="url(#sun)" stroke-width="11"/>
+  <path d="M0 82L72 46L43 66ZM6 99L72 51L49 74Z" fill="url(#sun)"/>
+  <path d="M45 44L116 0L76 42Z" fill="url(#wing)"/>
+  <path d="M76 42L116 0L76 74Z" fill="url(#fold)"/>
+</svg>

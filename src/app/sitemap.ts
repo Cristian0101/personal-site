@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/posts";
+import { guidePath, guides } from "@/lib/field-guides";
 import { SITE_URL } from "@/lib/seo";
 import { allResources } from "@/lib/resources";
 import { playbooks, playbookPath } from "@/lib/playbooks";
@@ -8,6 +9,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     "",
     "/northmark",
+    "/start",
+    "/now",
+    "/guides",
+    ...guides.map(({ id }) => guidePath(id)),
     "/about",
     "/businesses",
     "/blog",

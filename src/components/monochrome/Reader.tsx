@@ -1,6 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore } from "react";
-import { library } from "@/lib/reading";
+import { guideTime, library } from "@/lib/reading";
+import { guidePath } from "@/lib/field-guides";
+import { ReadingProgress } from "@/components/site/ReadingProgress";
 import { Arrow } from "./Mark";
 
 function listen(update: () => void) {
@@ -93,7 +96,7 @@ export function Reader() {
           <Arrow dir="close" />
         </button>
       </div>
-      {guide && <Guide id={guide} />}
+      {guide && <Guide key={guide} id={guide} />}
     </dialog>
   );
 }
@@ -102,17 +105,28 @@ function Guide({ id }: { id: keyof typeof library }) {
   const [label, url] = parts[parts.length - 1];
   return (
     <article>
+      <ReadingProgress id={"guide-" + id}>
+        {guideTime(id)} ·{" "}
+        <Link className="guide-full" href={guidePath(id)}>
+          Open full guide <Arrow />
+        </Link>
+      </ReadingProgress>
       <h2 id="readerTitle">{title}</h2>
-      <p>{intro}</p>
-      {parts.slice(0, -1).map(([heading, text]) => (
-        <section key={heading}>
-          <h3>{heading}</h3>
-          <p>{text}</p>
-        </section>
-      ))}
+      <div data-reading-body tabIndex={-1}>
+        <p>{intro}</p>
+        {parts.slice(0, -1).map(([heading, text]) => (
+          <section key={heading}>
+            <h3>{heading}</h3>
+            <p>{text}</p>
+          </section>
+        ))}
+      </div>
       <a href={url} className="button">
         {label} <Arrow dir={url.startsWith("/") ? "right" : "ext"} />
       </a>
+      <Link className="guide-subscribe" href="/blog#subscribe">
+        Get my next Origin essay by email <Arrow />
+      </Link>
     </article>
   );
 }

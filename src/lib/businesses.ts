@@ -1,3 +1,5 @@
+import { amphivia, bldr, northmark, outflow, syntri } from "./platforms";
+
 export type BusinessLane = "saas" | "membership" | "opensource" | "service";
 
 export type Business = {
@@ -43,7 +45,7 @@ export const businesses: Business[] = [
     price: "$297 one-time",
     outcome: "Qualified SDR/BDR interviews → first offer",
     features: ["Sales-focused résumé", "LinkedIn positioning", "Candidate Proof Pack", "Target Company List", "Job Search CRM", "Interview and cold-call reps"],
-    logo: "/brands/outflow-original-gold.png",
+    logo: outflow.logo,
     accent: "#e6b85d",
     state: "Live",
     href: "https://whop.com/outflow-techsaleswhop/",
@@ -62,7 +64,7 @@ export const businesses: Business[] = [
     price: "$25 / $50 / $90 monthly",
     outcome: "Justified outbound actions → meetings and pipeline",
     features: ["Daily Attack Plan", "Signal Arena", "Blitz", "Outbound Architect", "Competitive Intel", "Voice Practice"],
-    logo: "/brands/syntri-original-blue.png",
+    logo: syntri.logo,
     accent: "#1598ff",
     state: "Live",
     income: {
@@ -110,7 +112,7 @@ export const businesses: Business[] = [
     price: "Pricing intentionally unresolved",
     outcome: "Better career decisions → qualified interviews",
     features: ["Career Vault", "Safe / Leverage / Breakthrough paths", "One active Career Mission", "Opportunity ranking", "Resume Studio", "Daily Motion"],
-    logo: "/brands/amphivia-original-teal.png",
+    logo: amphivia.logo,
     accent: "#31c8aa",
     state: "Building",
   },
@@ -128,7 +130,7 @@ export const businesses: Business[] = [
     price: "$497 one-time",
     outcome: "Scoped product → production app → launch → feedback",
     features: ["Find the Pain", "Blueprint the Product", "Build With Agents", "Build the SaaS Spine", "Ship and Sell", "Production verification"],
-    logo: "/brands/bldr-original-purple.png",
+    logo: bldr.logo,
     accent: "#b16cff",
     state: "Live",
     href: "https://whop.com/bldr-e4e2/exp_3j8U1kPZNIjBmi/app/",
@@ -266,7 +268,7 @@ export const parentCompany = {
   tagline: "Software and education for people who sell and build.",
   description:
     "Parent company and holding umbrella across all my businesses — building practical software and education for people who sell, build, and bring ideas to market.",
-  logo: "/brands/northmark.jpg",
+  logo: northmark.logo,
   banner: "/images/northmark-banner.png",
   ecosystemImage: "/images/northmark-ecosystem.png",
   overview:

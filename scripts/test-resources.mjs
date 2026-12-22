@@ -18,7 +18,7 @@ for (const path of pages) {
   check(title && !titles.has(title), `${path}: unique title`); titles.add(title);
   const expected = path === '/' ? canonical : canonical + path;
   check(html.includes(`rel="canonical" href="${expected}"`) || html.includes(`rel="canonical" href="${expected}/"`), `${path}: page-specific canonical`);
-  check(html.includes('href="/resources"'), `${path}: Resources navigation`);
+  check(html.includes(path === '/' ? 'href="/resources#free-tools"' : 'href="/resources"'), `${path}: Resources navigation`);
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   check(data.length > 0 || path === '/blog', `${path}: valid JSON-LD where defined`);
   if (path.startsWith('/resources')) {

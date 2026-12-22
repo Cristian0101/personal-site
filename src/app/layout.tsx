@@ -11,6 +11,7 @@ import "./globals.css";
 import "./playbooks.css";
 import "./publication.css";
 import "./monochrome.css";
+import "./paths.css";
 
 // The library still offers Geist. Load its two files only on pages using them.
 const GeistSans = localFont({

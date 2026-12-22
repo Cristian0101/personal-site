@@ -14,7 +14,7 @@
   box-sizing: border-box;
 }
 :root {
-  --ink: #030303;
+  --ink: #000;
   --paper: #fcfcfc;
   --silver: #c1c1c1;
   --line: #383838;
@@ -193,7 +193,10 @@
   z-index: -1;
   width: 51.15vw;
   object-fit: contain;
-  mask-image: linear-gradient(90deg, transparent, #000 9%);
+  mask-image:
+    linear-gradient(to right, transparent, #000 12%, #000 96%, transparent),
+    linear-gradient(to bottom, transparent, #000 2%, #000 87%, transparent);
+  mask-composite: intersect;
 }
 :where(.mono) .introText {
   max-width: 58vw;
@@ -344,25 +347,46 @@
   width: 0.82em;
   margin-left: -0.25em;
 }
-:where(.mono) a img {
+:where(.mono) a img,
+.company-row summary img {
   transition:
     filter 0.5s ease,
     transform 0.5s cubic-bezier(0.22, 0.74, 0.2, 1);
 }
-:where(.mono) a:has([src$="outflow.webp"]) {
-  --glow: #ff792044;
+/* Keep the smaller archive marks legible in both reader themes. */
+:is(.notebook img.doc-item__logo, .career-row__side img, .company-row summary img):not([src^="/monochrome/logos/"]) {
+  filter: grayscale(1) contrast(0.72);
 }
-:where(.mono) a:has([src$="amphivia.webp"]) {
-  --glow: #0adf9a3b;
+.dark .career-row__side img.is-light-inverted,
+.light .career-row__side img.is-inverted {
+  filter: grayscale(1) invert(1);
 }
-:where(.mono) a:has([src$="syntri.webp"]) {
-  --glow: #337eff5c;
+/* A diffuse reflection follows each transparent vector, including at strip size. */
+img[src="/monochrome/logos/northmark.svg"] {
+  --hue: 255 163 83;
 }
-:where(.mono) a:has([src$="bldr.webp"]) {
-  --glow: #ab47f154;
+img[src="/monochrome/logos/outflow.svg"] {
+  --hue: 255 169 57;
 }
-:where(.mono) a:is(:focus-visible, :active) img {
-  filter: brightness(1.16) drop-shadow(0 0 12px var(--glow, #ff792044));
+img[src="/monochrome/logos/amphivia.svg"] {
+  --hue: 48 226 190;
+}
+img[src="/monochrome/logos/syntri.svg"] {
+  --hue: 61 143 255;
+}
+img[src="/monochrome/logos/bldr.svg"] {
+  --hue: 173 96 255;
+}
+img[src^="/monochrome/logos/"] {
+  --spread: clamp(6px, 0.8vw, 14px);
+  filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.25));
+}
+.companies img, .workHead img {
+  --spread: clamp(12px, 1.5vw, 26px);
+}
+.mono :is(.workHead, .companies, .directory) a:is(:focus-visible, :active) img,
+.company-row summary:is(:focus-visible, :hover) img[src^="/monochrome/logos/"] {
+  filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.5)) brightness(1.1);
 }
 /* A chapter can be opened with a tap, a swipe or the keyboard. */
 :where(.mono) .story {
@@ -584,7 +608,6 @@
   font-size: inherit;
 }
 /* Origin and resources */
-:where(.mono) .origin,
 :where(.mono) .resources {
   margin: 0 var(--edge);
   padding-inline: 0;
@@ -608,13 +631,12 @@
   gap: 2vw;
   margin-top: 2em;
 }
-:where(.mono) .essays,
-:where(.mono) .paths {
+:where(.mono) .essays {
   display: flex;
   flex-direction: column;
 }
 :where(.mono) .essays a,
-:where(.mono) .paths > * {
+:where(.mono) .paths > button {
   border-bottom: 1px solid var(--line);
   gap: 1em;
   letter-spacing: -0.036em;
@@ -650,17 +672,19 @@
 }
 :where(.mono) .pathGrid {
   display: grid;
-  align-items: center;
-  grid-template-columns: 46.5% 1fr;
-  gap: 9%;
+  grid-template-columns: 46.5% minmax(0, 1fr);
+  column-gap: 9%;
+  overflow-anchor: none;
 }
-:where(.mono) .paths > * {
+:where(.mono) .paths > button {
+  grid-column: 1;
+  scroll-margin-top: 1rem;
   color: #aaa;
   font-size: clamp(1.04rem, 1.85vw, 2.18rem);
   min-height: 5.5vw;
   padding-block: 1em;
 }
-:where(.mono) .paths small {
+:where(.mono) .paths > button small {
   font-size: 0.64em;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
@@ -674,6 +698,62 @@
 }
 :where(.mono) .paths a .icon {
   width: 0.78em;
+}
+.paths .lesson {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  min-width: 0;
+  align-self: center;
+}
+.lessonActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.4em;
+  font-size: var(--action);
+}
+.lessonActions a {
+  min-height: 44px;
+}
+.lessonLinks {
+  margin-top: 1.4em;
+  font-size: clamp(1rem, 1.32vw, 1.45rem);
+}
+.mono .lessonLinks a {
+  display: grid;
+  grid-template-columns: max(2.75rem, 3.25em) minmax(0, 1fr) auto;
+  overflow-wrap: anywhere;
+  gap: 0.75em;
+  min-height: 48px;
+  padding-block: 0.8em;
+  border-top: 1px solid var(--line);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.lessonLinks a:hover {
+  color: var(--silver);
+}
+.lessonLinks small {
+  color: #aaa;
+  font-size: var(--label);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+@container publication (width < 18rem) {
+  .lessonActions .underline {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  .lessonActions .underline::after {
+    display: none;
+  }
+  .mono .lessonLinks a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35em;
+  }
+  .lessonLinks small {
+    grid-column: 1 / -1;
+  }
 }
 :where(.mono) .lesson h3 {
   font-size: clamp(2.5rem, 4vw, 5.25rem);
@@ -777,7 +857,7 @@ body:has(#reader[open]) {
     transform: translateX(3px);
   }
   :where(.mono) header nav a:hover,
-  :where(.mono) .paths > *:hover,
+  :where(.mono) .paths > button:hover,
   :where(.mono) .timeline button:hover,
   :where(.mono) .step button:hover {
     color: white;
@@ -798,13 +878,13 @@ body:has(#reader[open]) {
   }
   :where(.mono) :is(.directory, .companies, .workHead) a:hover img {
     transform: translateY(-3px);
-    filter: brightness(1.18) drop-shadow(0 0 13px var(--glow, #ff792044));
+    filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.5)) brightness(1.1);
   }
   :where(.mono) .timeline button:hover:before {
     background: white;
   }
   :where(.mono) .essays a:hover,
-  :where(.mono) .paths > *:hover {
+  :where(.mono) .paths > button:hover {
     border-bottom-color: #999;
   }
 }
@@ -845,7 +925,7 @@ body:has(#reader[open]) {
   :where(.mono) .chapter {
     margin: 36px 0 88px;
   }
-  :where(.mono) .paths > * {
+  :where(.mono) .paths > button {
     min-height: 100px;
   }
 }
@@ -897,12 +977,12 @@ body:has(#reader[open]) {
   :where(.mono) .chapter {
     min-height: 35vw;
   }
-  :where(.mono) .paths > * {
+  :where(.mono) .paths > button {
     gap: 0.65em;
   }
   :where(.mono) .pathGrid {
     grid-template-columns: 48% 1fr;
-    gap: 7%;
+    column-gap: 7%;
   }
   :where(.mono) .timeline em {
     margin-left: 0.15em;
@@ -1207,7 +1287,7 @@ body:has(#reader[open]) {
     font-size: clamp(1.25rem, 5.15vw, 1.6rem);
   }
   :where(.mono) .essays a,
-  :where(.mono) .paths > * {
+  :where(.mono) .paths > button {
     min-height: 58px;
     padding: 1.03em 0;
     gap: 0.8em;
@@ -1226,18 +1306,27 @@ body:has(#reader[open]) {
     font-size: clamp(2.48rem, 10.45vw, 4.5rem);
     margin: 0.6em 0;
   }
-  :where(.mono) .paths > * {
+  :where(.mono) .paths > button {
     font-size: clamp(1rem, 4.25vw, 1.25rem);
   }
   :where(.mono) .paths [aria-pressed="false"] .icon {
     display: none;
   }
-  :where(.mono) .pathGrid {
-    align-items: start;
-    gap: 2.5rem;
+  .mono .pathGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
   }
-  :where(.mono) .lesson {
-    min-height: 15.5rem;
+  .paths .lesson {
+    width: 100%;
+    padding-block: 1.4rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .paths .lesson h3 {
+    font-size: clamp(1.8rem, 7.25vw, 2.3rem);
+  }
+  .paths > button[aria-pressed="true"] .icon {
+    rotate: 90deg;
   }
   :where(.mono) .lesson p {
     margin: 1.1em 0 0.8em;
@@ -1922,7 +2011,7 @@ body:has(.home, .founderPage) {
   animation: settle-copy 375ms cubic-bezier(0.22, 0.78, 0.18, 1);
 }
 #numeral g {
-  transition: opacity 430ms cubic-bezier(0.22, 0.78, 0.18, 1);
+  transition: opacity 430ms cubic-bezier(0.42, 0, 0.28, 1);
 }
 .mono .timeline button::before {
   transition:
@@ -2050,8 +2139,7 @@ body:has(.home, .founderPage) {
   padding-left: max(var(--edge), env(safe-area-inset-left));
   padding-right: max(var(--edge), env(safe-area-inset-right));
 }
-.mono .resources,
-.mono .origin {
+.mono .resources {
   padding-inline: 0;
 }
 @media (min-width: 761px) {
@@ -2274,7 +2362,7 @@ body:has(.home, .founderPage) {
     margin-inline: max(-0.66rem, -3.4vw);
   }
   .mono .timeline button {
-    max-width: 22%;
+    max-width: 16.66%;
   }
   .mono .timeline b {
     hyphens: auto;
@@ -2321,5 +2409,407 @@ body:has(.home, .founderPage) {
   }
   .mono .contents-rail {
     position: static;
+  }
+}
+
+.mono .roots {
+  border-top: 1px solid var(--line);
+  margin-top: clamp(32px, 5vw, 90px);
+  padding-top: 1.4em;
+  color: var(--silver);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.mono .roots a {
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  font-size: var(--action);
+}
+.mono .roots a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.mono .sample {
+  display: block;
+  color: var(--silver);
+  font:
+    400 var(--label)/1.5 Publication,
+    sans-serif;
+  letter-spacing: 0.015em;
+  margin-bottom: 0.55em;
+}
+
+.playStory svg {
+  width: 30px;
+  height: 30px;
+  fill: currentColor;
+}
+.playStory circle {
+  stroke: #666;
+  fill: none;
+}
+.playStory .elapsed {
+  stroke: currentColor;
+  stroke-dasharray: 1;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  animation: chapter-time linear;
+}
+@keyframes chapter-time {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Keep both ends of the chapter change in the same grid cell. The longest
+   chapter sets the height, even with enlarged type or a font fallback. */
+.reflection,
+#nextStep {
+  display: grid;
+  align-items: center;
+}
+.storyPage,
+.journeyNote {
+  grid-area: 1/1;
+  min-width: 0;
+  transform: translateY(0);
+  transition:
+    opacity 375ms ease-out 90ms,
+    transform 430ms cubic-bezier(0.22, 0.78, 0.18, 1) 75ms;
+}
+:is(.storyPage, .journeyNote)[aria-hidden="true"] {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(7px);
+  transition:
+    opacity 185ms ease-in,
+    transform 280ms ease-in,
+    visibility 0s 280ms;
+}
+/* Longer dissolves for the unattended loop. Manual changes stay responsive. */
+.chapter[data-playing="true"] #numeral g {
+  transition-duration: 760ms;
+}
+.chapter[data-playing="true"] .storyPage[aria-hidden="false"] {
+  transition:
+    opacity 530ms ease-out 205ms,
+    transform 600ms cubic-bezier(0.22, 0.78, 0.18, 1) 170ms;
+}
+.chapter[data-playing="true"] .storyPage[aria-hidden="true"] {
+  transition:
+    opacity 300ms ease-in,
+    transform 360ms ease-in,
+    visibility 0s 360ms;
+}
+.mono .timeline button {
+  transition: color 0.375s ease;
+}
+.mono .timeline button:last-child em {
+  font-family: var(--book);
+  font-style: italic;
+}
+@media (max-width: 760px) {
+  .story .reflection {
+    align-items: start;
+  }
+  .mono .timeline button {
+    flex: 1;
+  }
+  .mono .timeline:before {
+    left: 8.33%;
+    right: 8.33%;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .mono .timeline {
+    font-size: clamp(0.74rem, 1.45vw, 0.87rem);
+  }
+}
+
+.home .role a {
+  display: inline;
+  text-decoration: underline;
+  text-decoration-color: #666;
+  text-underline-offset: 0.14em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.3s ease;
+}
+.home .role a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+/* Two editorial interludes. Each horizon has one split disc that turns
+   with the native scroll position in browsers with view timelines. */
+.daylight {
+  position: relative;
+  background: var(--ivory);
+  color: #10100f;
+  --line: #c8c6bd;
+  --silver: #484744;
+}
+.mono .daylight .button {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mono .daylight .button:hover {
+  background: #343431;
+}
+.mono .daylight .button:focus-visible {
+  outline-color: var(--ink);
+}
+.mono .daylight .essays a:hover {
+  border-color: #222;
+}
+.daylight::before,
+.daylight::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: clamp(28px, 3.25vw, 58px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 0;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, var(--ivory) 50%, var(--ink) 50%);
+  rotate: -28deg;
+  pointer-events: none;
+}
+.daylight::after {
+  top: 100%;
+  rotate: 152deg;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .daylight {
+      animation: paper-light linear both;
+      animation-timeline: view();
+    }
+    .daylight::before,
+    .daylight::after {
+      animation: equinox linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .daylight::after {
+      transform: rotate(180deg);
+    }
+  }
+}
+@keyframes paper-light {
+  from,
+  to {
+    opacity: 0.8;
+  }
+  entry 45%,
+  exit 55% {
+    opacity: 1;
+  }
+}
+@keyframes equinox {
+  from {
+    rotate: -76deg;
+  }
+  to {
+    rotate: 76deg;
+  }
+}
+
+/* A single action for each point on the path. */
+.journey {
+  scroll-margin-top: clamp(20px, 3vw, 52px);
+}
+.journey [role="group"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.mono .journey button {
+  font-size: clamp(1rem, 1.6vw, 1.8rem);
+  letter-spacing: -0.035em;
+  min-height: 52px;
+  padding: 0.85em 0;
+  color: #aaa;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.25s,
+    border-color 0.35s;
+}
+.journey button small {
+  font-size: 0.65em;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.4em;
+  letter-spacing: 0;
+}
+.mono .journey button:is(:hover, [aria-pressed="true"]) {
+  color: white;
+  border-color: currentColor;
+}
+.journeyNote {
+  display: grid;
+  grid-template-columns: 44.5% minmax(0, 1fr);
+  overflow-wrap: anywhere;
+  padding-block: clamp(2rem, 4vw, 5rem);
+  line-height: 1.46;
+}
+.journeyNote h4 {
+  min-width: 0;
+  margin: 0;
+  font: italic 400 clamp(2.5rem, 4.1vw, 5.3rem)/1.04 var(--book);
+  letter-spacing: -0.052em;
+  max-width: 8.7em;
+  text-wrap: balance;
+}
+.journeyNote p {
+  max-width: 32em;
+}
+.journeyNote .button {
+  max-width: 100%;
+  margin-top: 1.55em;
+  font-size: var(--action);
+  min-height: 46px;
+}
+.journey .companies img {
+  opacity: 0.58;
+  transition:
+    opacity 0.5s,
+    transform 0.5s,
+    filter 0.5s;
+}
+.journey[data-stage="0"] .companies a:nth-child(-n + 2) img,
+.journey:is([data-stage="1"], [data-stage="2"]) .companies a:nth-child(3) img,
+.journey[data-stage="3"] .companies a:last-child img,
+.journey .companies a:is(:hover, :focus-visible) img {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  .journey [role="group"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: none;
+  }
+  .mono .journey button {
+    font-size: clamp(0.9rem, 3.88vw, 1.18rem);
+    border-bottom: 1px solid var(--line);
+    line-height: 1.2;
+  }
+  .journey button small {
+    margin-right: 0.18em;
+  }
+  .journeyNote {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .journeyNote h4 {
+    max-width: 12em;
+  }
+  #nextStep {
+    align-items: start;
+  }
+  .mono .intro .actions {
+    gap: 0.5em 4vw;
+  }
+  .mono .intro .actions a {
+    font-size: clamp(0.85rem, 3.78vw, 1.1rem);
+  }
+  .mono .intro .button {
+    padding-inline: 0.9em;
+  }
+}
+@media (max-width: 355px) {
+  .mono .intro .actions {
+    gap: 3vw;
+  }
+  .mono .intro .actions a {
+    font-size: 0.8rem;
+  }
+  .mono .intro .button {
+    padding-inline: 0.7em;
+  }
+}
+
+/* Keep the directory readable when a reader increases only the text size. */
+:is(.home, .business-main, .founderPage) {
+  container: publication / inline-size;
+}
+@media (min-width: 761px) {
+  .mono header nav {
+    font-size: min(1em, 2.55vw);
+  }
+  @container publication (width < 43rem) {
+    .mono .directory {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    .mono .directory > a {
+      border: 0;
+      padding: 0;
+    }
+    .mono .directory > div {
+      width: 100%;
+    }
+    .mono .directory > div a {
+      flex-direction: column;
+    }
+    .mono .companies,
+    .mono .journey [role="group"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1rem;
+    }
+    .mono .companies a:nth-child(odd) {
+      padding: 0;
+      border: 0;
+    }
+    .mono .letter,
+    .mono .promise,
+    .mono .origin,
+    .mono .journeyNote {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .mono .pathGrid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .paths .lesson {
+      width: 100%;
+      padding-block: 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .mono .journeyNote h4,
+    .mono .writing p {
+      max-width: none;
+    }
+    .mono .timeline button span {
+      font-size: min(1em, 1.75vw);
+    }
+  }
+}
+@container publication (width < 18rem) {
+  .mono .directory > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .mono .companies,
+  .mono .journey [role="group"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mono .companies a:nth-child(even) {
+    padding-left: 0;
+  }
+  .mono .companies a:nth-child(even)::before {
+    display: none;
+  }
+  .mono .timeline b {
+    font-size: min(0.71rem, 3.3vw);
   }
 }

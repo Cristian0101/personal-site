@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+  <title>Amphivia</title>
+  <defs>
+    <linearGradient id="tide" x1="5" y1="56" x2="85" y2="-1" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#199782"/>
+      <stop offset=".48" stop-color="#6debd3"/>
+      <stop offset="1" stop-color="#29bda6"/>
+    </linearGradient>
+    <linearGradient id="pearl" x1="19" y1="99" x2="90" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6eb9b3"/>
+      <stop offset=".48" stop-color="#e5fffa"/>
+      <stop offset="1" stop-color="#9edfd6"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".3" y1="1" x2=".68" y2="0">
+      <stop stop-color="#184f50"/>
+      <stop offset="1" stop-color="#1c9384"/>
+    </linearGradient>
+  </defs>
+  <path d="M3 55V51C3 23 26 3 61 3H95V39L75 29C56 20 25 43 25 60V66Z" fill="url(#tide)"/>
+  <path d="M44 34C63 17 78 22 95 39L75 29C67 25 56 27 44 34Z" fill="url(#shade)"/>
+  <path d="M97 45V49C97 77 74 97 39 97H5V61L25 71C44 80 75 57 75 40V34Z" fill="url(#pearl)"/>
+  <path d="M56 66C37 83 22 78 5 61L25 71C33 75 44 73 56 66Z" fill="url(#shade)"/>
+</svg>

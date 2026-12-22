@@ -21,6 +21,7 @@ const widths = [
   [1440, 900],
   [1280, 800],
   [1024, 768],
+  [991, 1200],
   [768, 1024],
   [430, 932],
   [390, 844],
@@ -90,7 +91,7 @@ try {
       );
     }
     const size = await at("#about").evaluate((e) => e.offsetHeight);
-    for (const i of [0, 1, 2, 3, 4]) {
+    for (const i of [0, 1, 2, 3, 4, 5]) {
       await at(".timeline button").nth(i).click();
       await active(i);
       check(
@@ -99,6 +100,13 @@ try {
       );
       check((await at('#numeral g[opacity="1"]').count()) === 1, "One active numeral");
     }
+    check((await at("#storyTitle").innerText()).includes("seven figures"), "Age 24 goal");
+    check(
+      (await at(".storyPage[aria-hidden=false] .eyebrow").innerText()).toLowerCase().includes("goal by 24"),
+      "Future, not achieved",
+    );
+    await at(".step button").last().click();
+    await active(0);
     await ready("/northmark#plans");
     await atChapter("plans");
     await noOverflow();
@@ -138,9 +146,9 @@ try {
   const point = at(".timeline button:focus");
   await at(".timeline button").nth(2).focus();
   for (const [key, i] of [
-    ["End", 4],
+    ["End", 5],
     ["ArrowRight", 0],
-    ["ArrowLeft", 4],
+    ["ArrowLeft", 5],
     ["Home", 0],
     ["ArrowDown", 1],
     ["ArrowUp", 0],
@@ -154,6 +162,15 @@ try {
   await at(".toTop").click();
   await jump("top");
   await at(".intro .button").click();
+  await jump("journey");
+  await at(".journey button").nth(1).click();
+  await at(".journeyNote[aria-hidden=false] a").click();
+  await guide("quota");
+  await page.keyboard.press("Escape");
+  await closed();
+  await at(".toTop").click();
+  await jump("top");
+  await at('.intro .role a[href="/northmark"]').click();
   await at(".cover").waitFor();
   const actual = await at(".prose").locator("h2,h3,p,dt,dd").allTextContents();
   const paragraphs = manuscript
@@ -187,7 +204,7 @@ try {
   await jump("resources");
   for (let i = 0; i < 4; i++) {
     await at(".paths button").nth(i).click();
-    const link = at("#lessonCopy a");
+    const link = at("#lessonCopy a.underline");
     await link.focus();
     const y = await page.evaluate(() => scrollY);
     await link.press("Enter");

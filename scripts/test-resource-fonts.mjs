@@ -17,6 +17,8 @@ try {
     const outsideFonts = [];
     page.on('request', request => { if (request.resourceType() === 'font' && new URL(request.url()).origin !== base) outsideFonts.push(request.url()); });
     await page.goto(`${base}/resources`);
+    // Let AppearanceProvider finish restoring the initial selection before switching fonts.
+    await page.waitForFunction(() => localStorage.getItem('csa-appearance') !== null);
     for (const [choice, family] of [['serif','Newsreader'],['inter','Inter'],['fraunces','Fraunces'],['plex','IBM Plex Sans']]) {
       const result = await page.evaluate(async ({choice,family}) => {
         document.documentElement.dataset.font = choice;

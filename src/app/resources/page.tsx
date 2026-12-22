@@ -17,15 +17,16 @@ export default function ResourcesPage() {
   return (
     <main id="main" className="blog-doc resource-doc resource-index">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <header className="resource-index__intro">
-        <p className="blog-doc__label">Resources</p>
+      <header className="resource-index__intro" id="free-tools">
+        <div className="resource-index__sections">
+          <p className="blog-doc__label">Free resources</p>
+          <a className="resource-index__note" href="#premium-heading">Playbooks ↓</a>
+        </div>
         <h1>Put the next step on paper.</h1>
-        <p className="blog-doc__lede">Practical tools for breaking into tech sales and doing the work. Pick one thing you want to get better at.</p>
-        <a className="resource-index__note" href="#free-tools">Browse the five free tools ↓</a>
+        <p className="blog-doc__lede">Five free tools to practice for an interview, plan your day or improve your outreach. No email required.</p>
       </header>
-      <PremiumCollection />
-      <div className="free-library-heading" id="free-tools"><p className="book-eyebrow">Open resources</p><h2>Start with something useful.</h2><p>Five practical tools. Free to use. No email required.</p></div>
       <ResourcesLibrary />
+      <PremiumCollection />
       <section className="resource-section" aria-labelledby="start-small">
         <h2 id="start-small">One useful tool at a time.</h2>
         <p>Choose the worksheet that fits your next interview, practice session, or workday. Keep the notes that help you, and come back when you need another.</p>

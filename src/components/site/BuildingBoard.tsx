@@ -13,7 +13,7 @@ function CompanyRow({ business: b }: { business: Business }) {
     <details className="company-row" id={b.slug}>
       <summary>
         <Image
-          src={product ? "/monochrome/logos/" + product.slug + ".webp" : b.logo}
+          src={b.logo}
           alt=""
           width={64}
           height={64}

@@ -41,7 +41,7 @@ export function Newsletter() {
   }
 
   return (
-    <form aria-busy={status === "loading"} className="origin-subscribe" onSubmit={onSubmit}>
+    <form id="subscribe" aria-busy={status === "loading"} className="origin-subscribe" onSubmit={onSubmit}>
       <label htmlFor="newsletter-email">Get Origin in your inbox</label>
       <div className="newsletter__row">
         <input

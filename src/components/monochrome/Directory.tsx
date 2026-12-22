@@ -5,7 +5,7 @@ import { Arrow } from "./Mark";
 function Emblem({ company }: { company: typeof northmark }) {
   return (
     <Image
-      src={"/monochrome/logos/" + company.slug + ".webp"}
+      src={company.logo}
       width={company.width}
       height={company.height}
       alt=""

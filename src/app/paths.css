@@ -1,0 +1,679 @@
+/* Publication navigation */
+@media (min-width: 761px) {
+  .mono header nav .menu-more {
+    display: none;
+  }
+  .library-heading #nav {
+    gap: min(2vw, 2.5rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .library-heading #nav {
+    gap: 1.7vw;
+    font-size: min(1em, 1.78vw);
+  }
+  .library-heading .customize__trigger span:last-child {
+    display: none;
+  }
+}
+.plan-links,
+.archive-links,
+.footer-paths {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem clamp(1rem, 2.2vw, 2.3rem);
+  font-size: var(--action);
+}
+.archive-links {
+  font-size: 1rem;
+  justify-content: end;
+}
+.promise .plan-links {
+  margin-top: 1.1em;
+  row-gap: 0;
+}
+.mono .promise .plan-links .underline {
+  margin-top: 0;
+}
+.writing .plan-links {
+  font-size: inherit;
+  gap: 0.2em 1.4em;
+}
+.footer-paths {
+  margin: -3.1vw 0 3.4vw;
+  gap: 0.25rem clamp(1rem, 3.4vw, 4rem);
+}
+.mono .footer-paths a,
+.mono .plan-links a,
+.archive-links a,
+#reader .guide-full {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.footer-paths a:hover,
+.plan-links a:first-child:hover,
+#reader .guide-full {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* The six stages use the same editorial grid as the home selector. */
+.start-page,
+.now-page,
+.guide-index,
+.guide-doc {
+  overflow-wrap: anywhere;
+}
+.start-page,
+.now-cover,
+.now-goal,
+.guide-index {
+  padding-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
+}
+body:has(.start-page, .now-page) {
+  background: var(--ink);
+}
+.site-heading:has(+ .page-stage .start-page) {
+  border-bottom: 1px solid var(--line);
+}
+.path-intro,
+.guide-intro {
+  padding-block: clamp(2.4rem, 4vw, 5rem);
+}
+.path-intro h1,
+.guide-intro h1,
+.now-goal h2 {
+  font: 700 clamp(3.4rem, 7.65vw, 9.2rem)/1.01 var(--font-sans);
+  letter-spacing: -0.068em;
+}
+.path-intro em,
+.guide-intro em,
+.now-goal em {
+  font: italic 400 1.03em/1 var(--book);
+  letter-spacing: -0.063em;
+  white-space: nowrap;
+}
+.path-intro p,
+.guide-intro p {
+  margin-top: 0.78em;
+  font: 400 clamp(1.18rem, 1.96vw, 2.25rem)/1.32 var(--font-sans);
+  letter-spacing: -0.034em;
+  text-wrap: pretty;
+}
+.roadmap {
+  padding-bottom: var(--space);
+}
+.map-heading,
+.stage-more,
+.stage-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem 2vw;
+}
+.map-heading,
+.stage-more {
+  justify-content: space-between;
+}
+.map-heading {
+  border-block: 1px solid #585858;
+  min-height: clamp(3.5rem, 4.25vw, 5.25rem);
+}
+.map-heading a,
+.stage-more,
+.stage-actions {
+  font-size: var(--action);
+}
+.roadmap a,
+.stage-more button {
+  min-height: 44px;
+  line-height: 1.3;
+}
+.roadmap .button {
+  min-height: 50px;
+  padding: 0.78em 1.1em;
+}
+.stage-more :is(button, a),
+.stage-actions a:not(.button) {
+  text-decoration: underline;
+  text-decoration-color: #888;
+  text-underline-offset: 0.32em;
+  text-decoration-thickness: 1px;
+}
+.stage-more :is(button, a):hover,
+.stage-actions a:hover,
+.map-heading a:hover {
+  text-decoration-color: currentColor;
+}
+.map-grid {
+  display: grid;
+  grid-template-columns: 41% minmax(0, 1fr);
+}
+.map-choices {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2vw, 2.5rem) 2.6vw 2vw 0;
+  border-right: 1px solid #505050;
+}
+.mono .map-choices button {
+  display: grid;
+  grid-template-columns: 1.7em minmax(0, 1fr) 1em;
+  align-items: center;
+  gap: 0.65em;
+  padding-block: 0.93em;
+  min-height: 56px;
+  line-height: 1.22;
+  font-size: clamp(1.1rem, 1.85vw, 2.25rem);
+  letter-spacing: -0.042em;
+  color: #b6b6b6;
+}
+.map-choices button + button {
+  border-top: 1px solid var(--line);
+}
+.map-choices small,
+.stage-count,
+.guide-no,
+.guide-time {
+  font-variant-numeric: tabular-nums;
+}
+.map-choices small {
+  font-size: 0.78em;
+  letter-spacing: 0;
+}
+.map-choices button[aria-pressed="true"] {
+  color: white;
+  -webkit-text-stroke: 0.022em;
+}
+.map-choices button[aria-pressed="false"] .icon {
+  opacity: 0;
+  transform: translateX(-5px);
+}
+.mono .map-choices button:hover {
+  color: white;
+}
+.map-picker {
+  display: none;
+}
+.stage-detail {
+  min-width: 0;
+  padding: clamp(1.5rem, 2.6vw, 3rem) 0 0 3.55vw;
+}
+.stage-count {
+  font-size: var(--label);
+  letter-spacing: 0.1em;
+  color: var(--silver);
+}
+.stage-detail h2 {
+  margin: 0.22em 0 0.33em;
+  font: italic 400 clamp(2.45rem, 4.45vw, 5.4rem)/1.02 var(--book);
+  letter-spacing: -0.05em;
+  scroll-margin-top: 2rem;
+}
+.stage-detail p {
+  max-width: 35em;
+  line-height: 1.44;
+  font-size: clamp(1.05rem, 1.55vw, 1.75rem);
+}
+.stage-more {
+  border-top: 1px solid var(--line);
+  padding-top: 1.1vw;
+  margin-top: clamp(1.4rem, 2.3vw, 2.8rem);
+}
+.practice {
+  padding: 0;
+  margin: 1.1em 0 0.25em;
+  min-width: 0;
+  font: 400 clamp(1.03rem, 1.42vw, 1.65rem)/1.45 var(--font-sans);
+  letter-spacing: -0.022em;
+}
+.practice label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  padding-block: 0.44em;
+  min-height: 44px;
+  cursor: pointer;
+}
+.practice input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid currentColor;
+  color: var(--text);
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  align-self: start;
+  margin: 0.23em 0 0 0.05em;
+  border-radius: 0;
+  cursor: pointer;
+}
+.practice input:checked {
+  background: var(--text);
+}
+.practice input:checked::after {
+  content: "";
+  width: .33em;
+  height: .62em;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.05em) rotate(45deg);
+}
+@media (forced-colors: active) {
+  .practice input { appearance: auto; }
+}
+.stage-detail .practice {
+  --bg: #000;
+  --text: #fcfcfc;
+  --muted: #bcbcbc;
+}
+.practice input:checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.practice-status {
+  min-height: 1.9em;
+  padding-block: 0.2em;
+  color: var(--muted);
+  font-size: 0.8em;
+  letter-spacing: -0.01em;
+}
+
+/* Now uses the cover and paper contrast of the founder's letter. */
+.now-cover {
+  padding-block: clamp(3rem, 6vw, 7.5rem) var(--space);
+}
+.now-cover .eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.7em;
+  border-bottom: 1px solid #555;
+  padding-bottom: 1.4em;
+}
+.now-mast,
+.now-goal {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: 5vw;
+  align-items: end;
+}
+.now-mast {
+  margin-top: clamp(3rem, 6vw, 7rem);
+}
+.now-mast h1 {
+  font-size: min(15.7vw, 18.8rem);
+  letter-spacing: -0.085em;
+  line-height: 0.88;
+}
+.now-mast p {
+  color: var(--paper);
+  font-size: clamp(2rem, 3.7vw, 4.45rem);
+  line-height: 1.09;
+  letter-spacing: -0.055em;
+  max-width: 12em;
+  text-wrap: balance;
+}
+.now-mast em {
+  font-family: var(--book);
+  font-size: 1.095em;
+}
+.now-paper {
+  padding: 1vw var(--edge);
+}
+.now-entry {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 6vw;
+  padding: clamp(3rem, 5.1vw, 6.3rem) 0;
+}
+.now-entry + .now-entry {
+  border-top: 1px solid var(--line);
+}
+.now-entry h2 {
+  font: italic 400 clamp(2.8rem, 4.5vw, 5.5rem)/1 var(--book);
+  letter-spacing: -0.055em;
+}
+.now-entry p,
+.now-goal p {
+  max-width: 34em;
+  font-size: clamp(1.15rem, 1.68vw, 1.95rem);
+  line-height: 1.49;
+}
+.now-entry p {
+  color: #22211f;
+}
+.now-entry a,
+.now-goal a {
+  font-size: var(--action);
+  min-height: 44px;
+  margin-top: 1.5em;
+}
+.now-entry a,
+.now-goal a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+  text-decoration-thickness: 1px;
+}
+.now-goal {
+  align-items: start;
+  padding-block: var(--space);
+}
+.now-goal h2 {
+  font-size: min(7.3vw, 8.8rem);
+}
+.now-goal .button {
+  margin-right: 1.6em;
+}
+
+/* Field guides inherit the reader's type, line length and color settings. */
+.guide-index {
+  padding-block: 2.5vw var(--space);
+  font-family: var(--font-sans);
+}
+.guide-intro {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  gap: 4vw;
+  padding-bottom: clamp(3.2rem, 6vw, 7rem);
+}
+.guide-intro h1 {
+  font-size: min(8.8vw, 10.6rem);
+}
+.guide-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 1.76vw, 2rem);
+  max-width: 24em;
+}
+.guide-index .icon,
+.guide-doc .icon {
+  display: inline-block;
+  width: 1.06em;
+  height: 1.06em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  transition: transform 0.28s;
+}
+.guide-doc .icon.left {rotate: 180deg}
+.guide-list a {
+  display: grid;
+  grid-template-columns: 4% 17% minmax(0, 1fr) auto 1.2em;
+  gap: 2.1vw;
+  align-items: center;
+  padding: clamp(1.9rem, 3.1vw, 3.8rem) 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.2;
+}
+.guide-list {
+  border-bottom: 1px solid var(--line);
+}
+.guide-no,
+.guide-topic,
+.guide-time {
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.28vw, 1.5rem);
+}
+.guide-time {
+  white-space: nowrap;
+}
+.guide-name {
+  font-size: clamp(1.5rem, 2.45vw, 3rem);
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+.guide-list a:hover .guide-name,
+.guide-links a:hover,
+.copy-guide button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.guide-list .icon {
+  font-size: clamp(1.2rem, 1.6vw, 1.65rem);
+  justify-self: end;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-list a:hover .icon,
+  .guide-next:hover .icon {
+    transform: translateX(4px);
+  }
+}
+.guide-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.4rem;
+  flex-wrap: wrap;
+  font: 1rem/1.35 var(--font-sans);
+}
+.guide-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+}
+.guide-index .guide-links {
+  margin-top: 2rem;
+  font-size: var(--action);
+}
+.guide-doc > .guide-links {
+  color: var(--muted);
+}
+.copy-guide input {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  width: 100%;
+  min-height: 44px;
+}
+.guide-top {
+  margin-top: clamp(2.8rem, 4.6vw, 5.4rem);
+}
+.guide-top h1 {
+  font-size: clamp(2.5rem, 5.1vw, 5.6rem);
+}
+.field-body,
+.field-exercise,
+.guide-next {
+  margin-top: clamp(2.4rem, 4vw, 4rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.9rem, 3.5vw, 3.6rem);
+}
+.field-body {
+  font-size: 1.15em;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.field-body > p {
+  font: italic 400 clamp(1.8rem, 2.55vw, 3.05rem)/1.22 var(--book);
+  letter-spacing: -0.034em;
+}
+.field-body h2,
+.field-exercise h2 {
+  font: 700 clamp(1.65rem, 2.1vw, 2.7rem)/1.12 var(--font-sans);
+  letter-spacing: -0.047em;
+  margin: 1.6em 0 0.52em;
+  text-wrap: balance;
+}
+.field-exercise h2 {
+  margin-top: 0.45em;
+  font: italic 400 clamp(2.1rem, 3.65vw, 4.2rem)/1.04 var(--book);
+}
+.field-exercise .guide-links {
+  margin-top: 0.5rem;
+}
+.field-exercise .practice {
+  font-size: 1em;
+}
+.guide-next {
+  display: grid;
+  gap: 0.55em;
+  font: 400 clamp(1.65rem, 2.7vw, 3rem)/1.12 var(--font-sans);
+  letter-spacing: -0.044em;
+}
+.guide-next .icon {
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: middle;
+}
+
+@media (max-width: 760px) {
+  .path-intro {
+    padding-block: 2rem 1.8rem;
+  }
+  .path-intro h1,
+  .guide-intro h1 {
+    font-size: clamp(2.6rem, 12vw, 5.2rem);
+  }
+  .path-intro h1 {
+    font-size: clamp(2.6rem, 13.4vw, 5.2rem);
+    text-wrap: balance;
+    max-width: 8.5em;
+  }
+  .guide-intro {
+    display: block;
+  }
+  .guide-intro p {
+    margin-top: 1em;
+  }
+  .map-grid {
+    display: block;
+  }
+  .map-choices {
+    display: none;
+  }
+  .map-picker {
+    display: block;
+    position: relative;
+  }
+  .map-picker select {
+    appearance: none;
+    background: var(--ink);
+    font: 400 clamp(1rem, 4.15vw, 1.25rem)/1.3 var(--font-sans);
+    letter-spacing: -0.035em;
+    width: 100%;
+    min-height: 58px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+    padding-right: 1.5rem;
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .map-picker .icon {
+    position: absolute;
+    right: 0;
+    top: calc(50% - 0.5em);
+    pointer-events: none;
+  }
+  .stage-detail {
+    padding: 1.6rem 0 0;
+  }
+  .stage-detail h2 {
+    font-size: clamp(2.1rem, 9vw, 3.6rem);
+    margin-top: 0;
+  }
+  .stage-count {
+    display: none;
+  }
+  .stage-actions {
+    gap: 0.45rem 1.2rem;
+  }
+  .stage-more {
+    gap: 0 1rem;
+    padding-top: 0.6rem;
+    margin-top: 1rem;
+  }
+  .footer-paths {
+    gap: 0.2rem 1.25rem;
+    margin-bottom: 1.9rem;
+    font-size: 1rem;
+  }
+  .plan-links {
+    font-size: 0.92rem;
+    gap: 0.8rem;
+  }
+  .plan-links .underline {
+    font-size: inherit;
+  }
+  .now-cover {
+    padding-top: 2.3rem;
+  }
+  .now-mast,
+  .now-entry,
+  .now-goal {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+  .now-mast {
+    margin-top: 2.6rem;
+  }
+  .now-mast h1 {
+    font-size: 29vw;
+  }
+  .now-mast p {
+    font-size: clamp(1.86rem, 7.4vw, 2.75rem);
+  }
+  .now-goal h2 {
+    font-size: 13.4vw;
+  }
+  .now-entry h2 {
+    font-size: clamp(2.4rem, 10.2vw, 3.7rem);
+  }
+  .now-entry p,
+  .now-goal p {
+    font-size: var(--base);
+  }
+  .now-goal .button {
+    margin-right: 1.2em;
+  }
+  .guide-list a {
+    grid-template-columns: auto minmax(0, 1fr) auto 1.25rem;
+    gap: 0.85rem 0.75rem;
+    padding-block: 1.65rem;
+  }
+  .guide-no,
+  .guide-time,
+  .guide-topic {
+    font-size: 0.87rem;
+  }
+  .guide-time {
+    grid-row: 1;
+    grid-column: 3/-1;
+  }
+  .guide-name {
+    grid-column: 1/4;
+    font-size: clamp(1.45rem, 5.85vw, 2rem);
+  }
+  .guide-list .icon {
+    grid-row: 2;
+    grid-column: 4;
+  }
+  .guide-top .reading-meta {
+    font-size: 0.9rem;
+  }
+  .archive-links {
+    gap: 0 0.8rem;
+  }
+}
+@media (max-width: 370px) {
+  .map-picker select {
+    font-size: 1rem;
+  }
+  .footer-paths {
+    gap: 0.2rem 0.72rem;
+    font-size: 0.91rem;
+  }
+  .stage-more {
+    font-size: 0.93rem;
+  }
+  .guide-links {
+    gap: 0 0.55rem;
+    font-size: 0.92rem;
+  }
+}

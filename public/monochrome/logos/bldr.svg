@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none">
+  <title>BLDR</title>
+  <defs>
+    <linearGradient id="frame" x1="14" y1="7" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e6d7ff"/>
+      <stop offset=".35" stop-color="#b08aeb"/>
+      <stop offset=".68" stop-color="#8d5bdb"/>
+      <stop offset="1" stop-color="#cfa5ff"/>
+    </linearGradient>
+    <linearGradient id="prompt" x1="23" y1="30" x2="63" y2="69" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f2e3ff"/>
+      <stop offset="1" stop-color="#b07aff"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 34Q8 12 29 11L70 8Q92 6 92 29V71Q92 92 71 92H29Q8 92 8 71Z" stroke="url(#frame)" stroke-width="11"/>
+  <path d="M27 34L45 49L27 64M54 64H73" stroke="url(#prompt)" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

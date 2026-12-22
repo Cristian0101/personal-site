@@ -27,6 +27,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { LiveClock } from "@/components/portfolio/LiveClock";
 import { IntoDeck } from "@/components/site/IntoDeck";
 import { StoryFold } from "@/components/site/StoryFold";
+import { bldr, outflow, syntri } from "@/lib/platforms";
 
 const journey = [
   {
@@ -76,7 +77,7 @@ const journey = [
     label: "Founder · product + go-to-market",
     detail:
       "Turned the problems I lived as a seller into an AI-native BDR operating system, then took it into discovery calls, demos, pricing, onboarding, and paid use.",
-    logo: "/brands/syntri-original-blue.png",
+    logo: syntri.logo,
     climax: true,
   },
 ];
@@ -89,7 +90,7 @@ const glance = [
   {
     what: "Syntri crossed $580 MRR",
     note: "$6,960 proj ARR",
-    logos: [{ src: "/brands/syntri-original-blue.png", alt: "Syntri" }],
+    logos: [{ src: syntri.logo, alt: "Syntri" }],
   },
   {
     what: "Fractional SDR work",
@@ -100,8 +101,8 @@ const glance = [
     what: "Two memberships",
     note: "Outflow + BLDR",
     logos: [
-      { src: "/brands/outflow-original-gold.png", alt: "Outflow" },
-      { src: "/brands/bldr-original-purple.png", alt: "BLDR" },
+      { src: outflow.logo, alt: "Outflow" },
+      { src: bldr.logo, alt: "BLDR" },
     ],
   },
 ];
