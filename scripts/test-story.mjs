@@ -25,7 +25,7 @@ async function testStory(width, height) {
   const chapters = at(".timeline button");
   const current = async (index) =>
     assert.equal(await chapters.nth(index).getAttribute("aria-pressed"), "true", "chapter " + index);
-  const advance = (ms = 6010) => page.clock.fastForward(ms);
+  const advance = (ms = 5010) => page.clock.fastForward(ms);
   const remainsStopped = async (index) => {
     await advance();
     await running(false);
@@ -52,7 +52,7 @@ async function testStory(width, height) {
   if (width >= 600) await page.mouse.move(200, 360);
   await scroll("#about");
   await running(true);
-  assert.equal(await at(".elapsed").evaluate((el) => getComputedStyle(el).animationDuration), "6s");
+  assert.equal(await at(".elapsed").evaluate((el) => getComputedStyle(el).animationDuration), "5s");
   const size = await at("#about").evaluate((el) => el.offsetHeight);
   for (const index of [3, 4, 5, 0, 1, 2]) {
     await advance();
@@ -82,8 +82,8 @@ async function testStory(width, height) {
     await page.mouse.move(box.x + box.width * 0.24, y);
     assert.ok(await at("#about").evaluate((element) => element.matches(":hover")));
     await checkResume(3);
-    // After an incidental hover, only the remaining four seconds are due.
-    await advance(4100);
+    // After an incidental hover, only the remaining three seconds are due.
+    await advance(3100);
     await current(4);
     await page.mouse.down();
     await remainsStopped(4);
@@ -106,7 +106,7 @@ async function testStory(width, height) {
   await chapters.nth(1).tap();
   assert.equal(await at("#storyText").getAttribute("aria-live"), "polite");
   await checkResume(1);
-  await advance(5200);
+  await advance(4200);
   await current(1);
   await advance(850);
   await current(2);
@@ -147,11 +147,11 @@ async function testStory(width, height) {
   await current(2);
   assert.deepEqual(errors, []);
   await page.close();
-  console.log("Passed 6s loop, 3s idle resume, manual pause, selection, visibility and reduced motion at", width);
+  console.log("Passed 5s loop, 3s idle resume, manual pause, selection, visibility and reduced motion at", width);
 }
 
 try {
-  await Promise.all([testStory(1440, 900), testStory(390, 844), testStory(320, 568)]);
+  await Promise.all([testStory(1440, 900), testStory(547, 1200), testStory(390, 844), testStory(320, 568)]);
 } finally {
   await browser.close();
 }

@@ -39,7 +39,7 @@ try {
             imgs.length === 10 &&
             imgs.every(
               (img) =>
-                img.src.endsWith(".svg") &&
+                /\/monochrome\/logos\/(northmark\.svg|amphivia\.svg|outflow\.svg|syntri-bird\.png|bldr\.svg)$/.test(img.src) &&
                 img.naturalWidth > 0 &&
                 getComputedStyle(img).filter.includes("drop-shadow"),
             ) &&

@@ -361,7 +361,7 @@
 .light .career-row__side img.is-inverted {
   filter: grayscale(1) invert(1);
 }
-/* A diffuse reflection follows each transparent vector, including at strip size. */
+/* A diffuse reflection follows each brand mark, including at strip size. */
 img[src="/monochrome/logos/northmark.svg"] {
   --hue: 255 163 83;
 }
@@ -371,22 +371,23 @@ img[src="/monochrome/logos/outflow.svg"] {
 img[src="/monochrome/logos/amphivia.svg"] {
   --hue: 48 226 190;
 }
-img[src="/monochrome/logos/syntri.svg"] {
+img[src="/monochrome/logos/syntri-bird.png"] {
   --hue: 61 143 255;
+  --mark-light: 1.28;
 }
 img[src="/monochrome/logos/bldr.svg"] {
   --hue: 173 96 255;
 }
 img[src^="/monochrome/logos/"] {
   --spread: clamp(6px, 0.8vw, 14px);
-  filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.25));
+  filter: brightness(var(--mark-light, 1)) drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.08));
 }
 .companies img, .workHead img {
   --spread: clamp(12px, 1.5vw, 26px);
 }
 .mono :is(.workHead, .companies, .directory) a:is(:focus-visible, :active) img,
 .company-row summary:is(:focus-visible, :hover) img[src^="/monochrome/logos/"] {
-  filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.5)) brightness(1.1);
+  filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.24)) brightness(calc(var(--mark-light, 1) * 1.1));
 }
 /* A chapter can be opened with a tap, a swipe or the keyboard. */
 :where(.mono) .story {
@@ -878,7 +879,7 @@ body:has(#reader[open]) {
   }
   :where(.mono) :is(.directory, .companies, .workHead) a:hover img {
     transform: translateY(-3px);
-    filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.5)) brightness(1.1);
+    filter: drop-shadow(0 1px var(--spread) rgb(var(--hue) / 0.24)) brightness(calc(var(--mark-light, 1) * 1.1));
   }
   :where(.mono) .timeline button:hover:before {
     background: white;

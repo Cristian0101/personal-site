@@ -90,7 +90,7 @@ function choices(count: number, active: number, select: (index: number) => void)
   };
 }
 
-const chapterTime = 6000;
+const chapterTime = 5000;
 const resumeDelay = 3000;
 
 function useStoryPlayback() {
