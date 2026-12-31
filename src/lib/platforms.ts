@@ -3,11 +3,12 @@ export const northmark = {
   slug: "northmark",
   href: "https://northmarkcompany.com/",
   logo: "/monochrome/logos/northmark.svg",
-  width: 116,
-  height: 100,
+  width: 100,
+  height: 110,
 };
 export const consulting = "https://northmarkcompany.com/consulting";
 export const academy = "https://outflow.academy/academy";
+
 export const platforms = [
   {
     name: "Outflow",
@@ -16,7 +17,20 @@ export const platforms = [
     logo: "/monochrome/logos/outflow.svg",
     width: 260,
     height: 230,
+    stage: "01 · Break in",
+    category: "Career-entry education",
+    headline: "Build proof. Break into tech sales.",
     description: "Learn how to get hired in tech sales.",
+    overview:
+      "Replaces passive job applications with positioning, proof packs, targeted hiring-manager outreach, and real cold-call and interview reps.",
+    highlights: ["Candidate Proof Pack", "Target Company List", "Hiring-manager outreach", "Interview reps"],
+    loop: ["Position", "Prove", "Reach out", "Close offer"],
+    cta: "Start Outflow free",
+    domain: "outflow.academy",
+    accent: "#D99428",
+    accentInk: "#8F5309",
+    accentRgb: "217 148 40",
+    journeyStage: 0,
   },
   {
     name: "Amphivia",
@@ -25,7 +39,20 @@ export const platforms = [
     logo: "/monochrome/logos/amphivia.svg",
     width: 281,
     height: 288,
+    stage: "02 · Career OS",
+    category: "Career Mobility OS",
+    headline: "Choose the right next move—then earn it.",
     description: "Keep applications, interview notes and follow-ups together.",
+    overview:
+      "Turns verified career evidence into ranked paths, a single active mission, tailored résumés, and calm daily job-search execution.",
+    highlights: ["Career Vault", "Path ranking", "Resume Studio", "Daily Motion"],
+    loop: ["Evidence", "Paths", "Mission", "Motion"],
+    cta: "Explore Amphivia",
+    domain: "amphivia.app",
+    accent: "#10B29A",
+    accentInk: "#0C6E5F",
+    accentRgb: "16 178 154",
+    journeyStage: 0,
   },
   {
     name: "Syntri",
@@ -34,7 +61,20 @@ export const platforms = [
     logo: "/monochrome/logos/syntri-bird.png",
     width: 104,
     height: 128,
+    stage: "03 · Perform",
+    category: "Sales Execution OS",
+    headline: "Turn account signals into pipeline.",
     description: "Decide who to call, why today and what to say.",
+    overview:
+      "Brings fragmented account intelligence into one ranked operating system so BDRs, AEs, and founders prioritize before dialing.",
+    highlights: ["Daily Attack Plan", "Signal Arena", "Outbound Architect", "Voice Practice"],
+    loop: ["Signal", "Rank", "Execute", "Pipeline"],
+    cta: "Open Syntri",
+    domain: "syntriai.com",
+    accent: "#1584FF",
+    accentInk: "#0D57B8",
+    accentRgb: "21 132 255",
+    journeyStage: 1,
   },
   {
     name: "BLDR",
@@ -43,7 +83,44 @@ export const platforms = [
     logo: "/monochrome/logos/bldr.svg",
     width: 100,
     height: 100,
+    stage: "04 · Build",
+    category: "Builder education",
+    headline: "Go from scoped problem to shipped software.",
     description: "Turn one customer’s problem into a paid offer.",
+    overview:
+      "Teaches operators how to spot real pain, direct AI coding agents, ship production software, and land their first paying customers.",
+    highlights: ["Find the Pain", "Build With Agents", "SaaS Spine", "Ship & Sell"],
+    loop: ["Pain", "Blueprint", "Ship", "Sell"],
+    cta: "Explore BLDR",
+    domain: "bldr.academy",
+    accent: "#7C3AED",
+    accentInk: "#5B21B6",
+    accentRgb: "124 58 237",
+    journeyStage: 3,
+  },
+  {
+    name: "Kovranta",
+    slug: "kovranta",
+    href: "https://app.kovranta.com/",
+    logo: "/monochrome/logos/kovranta.webp",
+    width: 256,
+    height: 248,
+    stage: "05 · Grow",
+    category: "Founder Motion OS",
+    headline: "Find the constraint. Run the next motion.",
+    description: "Diagnose the real growth bottleneck and execute a 7-day motion.",
+    overview:
+      "Replaces founder GTM drift with a repeatable loop: diagnose what actually blocks growth, execute a narrow 7-day motion, and log proof.",
+    highlights: ["Visible diagnosis", "7-day motion", "Proof Ledger", "Weekly GTM Review"],
+    loop: ["Diagnose", "Execute", "Learn", "Repeat"],
+    cta: "Open app.kovranta.com",
+    domain: "app.kovranta.com",
+    accent: "#6E7F34",
+    accentInk: "#46531D",
+    accentRgb: "110 127 52",
+    journeyStage: 3,
   },
 ] as const;
-export const [outflow, amphivia, syntri, bldr] = platforms;
+
+export type Platform = (typeof platforms)[number];
+export const [outflow, amphivia, syntri, bldr, kovranta] = platforms;

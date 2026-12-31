@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: SITE_URL, siteName: "Cristian Sanchez-Aguilera" },
   twitter: { card: "summary", title, description, creator: "@CristianXIV" },
 };
-export const viewport: Viewport = { themeColor: "#030303", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#F6F3EC", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ))}
       </head>
       <body id="top">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <AppearanceProvider>
             <Header />
             <PageTransition>{children}</PageTransition>

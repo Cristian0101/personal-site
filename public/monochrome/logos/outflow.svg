@@ -1,18 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="38 80 260 230">
   <title>Outflow</title>
-  <!-- Isolated arrow, arc and trails from outflow.academy/brand/outflow-icon.webp. -->
   <defs>
-    <linearGradient id="gold" x2=".2" y2="1">
-      <stop stop-color="#ffe4a6"/>
-      <stop offset="1" stop-color="#d3903f"/>
+    <linearGradient id="outflow-gold" x2=".2" y2="1">
+      <stop stop-color="#E8A22B"/>
+      <stop offset="1" stop-color="#B86B14"/>
     </linearGradient>
-    <linearGradient id="trail" x1="0" y1="1" x2="1" y2="0">
-      <stop stop-color="#ea7519"/>
-      <stop offset="1" stop-color="#ffdc84"/>
+    <linearGradient id="outflow-trail" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#D96B14"/>
+      <stop offset="1" stop-color="#F2B84B"/>
     </linearGradient>
   </defs>
-  <path fill="url(#gold)" d="M110 209C80 114 181 49 253 107L233 120C175 83 105 133 119 203Z M282 145C314 233 229 314 148 263L155 256C215 292 282 230 268 170Z"/>
-  <path fill="#fff0cd" d="M174 165 291 89 225 220V161Z"/>
-  <path fill="url(#gold)" d="M41 280 128 214 193 179Z"/>
-  <path fill="url(#trail)" d="M55 305 137 231 209 186Z"/>
+  <path fill="url(#outflow-gold)" d="M110 209C80 114 181 49 253 107L233 120C175 83 105 133 119 203Z M282 145C314 233 229 314 148 263L155 256C215 292 282 230 268 170Z"/>
+  <path fill="#C97A16" d="M174 165 291 89 225 220V161Z"/>
+  <path fill="url(#outflow-gold)" d="M41 280 128 214 193 179Z"/>
+  <path fill="url(#outflow-trail)" d="M55 305 137 231 209 186Z"/>
 </svg>

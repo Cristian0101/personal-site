@@ -1,4 +1,4 @@
-import { amphivia, bldr, northmark, outflow, syntri } from "./platforms";
+import { amphivia, bldr, kovranta, northmark, outflow, syntri } from "./platforms";
 
 export type BusinessLane = "saas" | "membership" | "opensource" | "service";
 
@@ -167,9 +167,10 @@ export const businesses: Business[] = [
     price: "$50/month remains a hypothesis",
     outcome: "Diagnose → execute → learn → repeat",
     features: ["Visible diagnosis", "ICP and offer foundations", "7-day motion", "Proof Ledger", "Distribution execution", "Weekly GTM Review"],
-    logo: "/brands/kovranta-original-green.png",
-    accent: "#a3ad5d",
-    state: "Building",
+    logo: kovranta.logo,
+    accent: kovranta.accent,
+    state: "Live",
+    href: kovranta.href,
   },
   {
     name: "Project 160",

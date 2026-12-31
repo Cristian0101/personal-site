@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { consulting, northmark, platforms } from "@/lib/platforms";
+import type { CSSProperties } from "react";
+import { northmark, platforms } from "@/lib/platforms";
 import { Arrow } from "./Mark";
+import { EcosystemShowcase } from "./EcosystemShowcase";
 
-function Emblem({ company }: { company: typeof northmark }) {
+function Emblem({ company }: { company: { logo: string; width: number; height: number } }) {
   return (
     <Image
       src={company.logo}
@@ -14,6 +16,7 @@ function Emblem({ company }: { company: typeof northmark }) {
     />
   );
 }
+
 export function Directory() {
   return (
     <nav className="directory" aria-label="Northmark and its platforms">
@@ -23,7 +26,11 @@ export function Directory() {
       </a>
       <div>
         {platforms.map((p) => (
-          <a href={p.href} key={p.slug}>
+          <a
+            href={p.href}
+            key={p.slug}
+            style={{ "--brand-accent": p.accent, "--brand-rgb": p.accentRgb } as CSSProperties}
+          >
             <Emblem company={p} />
             {p.name}
           </a>
@@ -32,6 +39,7 @@ export function Directory() {
     </nav>
   );
 }
+
 export function CompanyHeading({ as: Title = "h2" }: { as?: "h1" | "h2" }) {
   return (
     <div className="workHead">
@@ -47,26 +55,7 @@ export function CompanyHeading({ as: Title = "h2" }: { as?: "h1" | "h2" }) {
     </div>
   );
 }
+
 export function Companies() {
-  return (
-    <>
-      <div className="companies">
-        {platforms.map((p) => (
-          <a href={p.href} key={p.slug}>
-            <Emblem company={p} />
-            <strong>
-              {p.name} <Arrow dir="ext" />
-            </strong>
-            <span>{p.description}</span>
-          </a>
-        ))}
-      </div>
-      <div className="consult">
-        <p>Already have customers? Find out where sales fall through.</p>
-        <a href={consulting} className="underline">
-          Northmark Consulting <Arrow dir="ext" />
-        </a>
-      </div>
-    </>
-  );
+  return <EcosystemShowcase />;
 }

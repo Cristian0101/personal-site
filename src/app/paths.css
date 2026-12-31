@@ -183,7 +183,7 @@ body:has(.start-page, .now-page) {
   letter-spacing: 0;
 }
 .map-choices button[aria-pressed="true"] {
-  color: white;
+  color: var(--charcoal, #121211);
   -webkit-text-stroke: 0.022em;
 }
 .map-choices button[aria-pressed="false"] .icon {
@@ -191,7 +191,7 @@ body:has(.start-page, .now-page) {
   transform: translateX(-5px);
 }
 .mono .map-choices button:hover {
-  color: white;
+  color: var(--charcoal, #121211);
 }
 .map-picker {
   display: none;
@@ -265,9 +265,9 @@ body:has(.start-page, .now-page) {
   .practice input { appearance: auto; }
 }
 .stage-detail .practice {
-  --bg: #000;
-  --text: #fcfcfc;
-  --muted: #bcbcbc;
+  --bg: var(--bone, #f6f3ec);
+  --text: var(--charcoal, #121211);
+  --muted: var(--silver, #52504a);
 }
 .practice input:checked + span {
   color: var(--muted);
