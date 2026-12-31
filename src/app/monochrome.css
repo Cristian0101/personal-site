@@ -914,7 +914,10 @@ body:has(#reader[open]) {
   :where(.mono) .portrait {
     right: calc(50% - 935px);
     width: 956px;
-    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 89%, transparent);
+    mask-image:
+      linear-gradient(90deg, transparent, #000 9%, #000 89%, transparent),
+      linear-gradient(to bottom, transparent, #000 2%, #000 86%, transparent);
+    mask-composite: intersect;
   }
   :where(.mono) .directory {
     gap: 65px;
@@ -1060,7 +1063,7 @@ body:has(#reader[open]) {
     width: min(91vw, 49svh);
     max-width: none;
     margin: 0 auto;
-    right: 7.2vw;
+    right: 2.5vw;
     mask-image:
       linear-gradient(#000 68%, transparent),
       linear-gradient(90deg, transparent, #000 10%, #000 86%, transparent);

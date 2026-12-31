@@ -35,8 +35,8 @@ export default function Home() {
           unoptimized
           preload
           alt="Black and white portrait of Cristian Sanchez-Aguilera"
-          width={1254}
-          height={1254}
+          width={1024}
+          height={1024}
         />
         <div className="introText">
           <h1 id="title">
