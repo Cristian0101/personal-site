@@ -18,18 +18,31 @@ export function PageTransition({ children }: { children: ReactNode }) {
       ? pane.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 240, easing })
       : null;
     if (!("IntersectionObserver" in window)) return;
+    // Replay the illustrated sections on re-entry. Ordinary reading blocks
+    // keep their one-time reveal so they stay still when scrolling back up.
+    const illustrated =
+      ".origin-logo,.home .letterBody,.home .paths,.ecosystem-rail,.home .horizonRows > div,.home .essays";
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          if (entry.target.matches(illustrated)) {
+            entry.target.toggleAttribute("data-in-view", entry.isIntersecting);
+            continue;
+          }
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches && fade?.playState !== "running")
             entry.target.animate(
               [
-                { opacity: 0.58, transform: "translateY(16px)" },
+                { opacity: 0.28, transform: "translateY(24px)" },
                 { opacity: 1, transform: "none" },
               ],
-              { duration: 660, easing },
+              {
+                duration: 670,
+                easing,
+                delay: Number(entry.target.getAttribute("data-reveal")) * 1000,
+                fill: "backwards",
+              },
             );
         }
       },
@@ -37,7 +50,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
     );
     pane
       .querySelectorAll(
-        ".chapter,.timeline,.roots,.letterBody,.workHead,.companies,.promise,.journey [role=group],#nextStep,.horizonRows>div,.writing,.essays,.pathGrid,.prose section+section,.book-section,.resource-section,.writing-index,.now-entry,.now-goal,.field-body section,.field-exercise,.guide-list li",
+        illustrated +
+          ",[data-reveal],.timeline,.roots,.prose section+section,.book-section,.resource-section,.writing-index,.now-entry,.now-goal,.field-body section,.field-exercise,.guide-list li",
       )
       .forEach((el) => observer.observe(el));
     return () => {

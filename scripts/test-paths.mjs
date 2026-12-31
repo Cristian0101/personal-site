@@ -114,8 +114,8 @@ async function review(width, height) {
     await go("/start?stage=first-job");
     assert.equal(await check(1).isChecked(), false);
     await go("/");
-    await at(".paths button").nth(1).click();
-    await at('.promise a[href="/start"]').click();
+    await at(".paths button").nth(2).click();
+    await at('.intro a[href="/start"]').click();
     await stage(2);
     if (phone) {
       await at(".toggle").click();

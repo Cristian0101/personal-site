@@ -49,9 +49,11 @@ export function CompanyHeading({ as: Title = "h2" }: { as?: "h1" | "h2" }) {
           Northmark
         </a>
       </Title>
-      <a className="underline" href={northmark.href}>
-        northmarkcompany.com <Arrow dir="ext" />
-      </a>
+      {Title === "h1" && (
+        <a className="underline" href={northmark.href}>
+          northmarkcompany.com <Arrow dir="ext" />
+        </a>
+      )}
     </div>
   );
 }

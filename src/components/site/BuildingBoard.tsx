@@ -12,13 +12,7 @@ function CompanyRow({ business: b }: { business: Business }) {
   return (
     <details className="company-row" id={b.slug}>
       <summary>
-        <Image
-          src={b.logo}
-          alt=""
-          width={64}
-          height={64}
-          unoptimized={!!product}
-        />
+        {!product && <Image src={b.logo} alt="" width={64} height={64} />}
         <strong>{b.name}</strong>
         <span>{archived ? "Archive" : (b.stateLabel ?? b.state)}</span>
         <Arrow dir="down" />

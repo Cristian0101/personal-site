@@ -39,7 +39,7 @@ export default function Businesses() {
         </div>
         <Companies />
       </section>
-      <section className="project-index">
+      <section className="project-index" id="projects">
         <p className="blog-doc__label">Project archive</p>
         <h2>What I’ve worked on.</h2>
         <BuildingBoard />

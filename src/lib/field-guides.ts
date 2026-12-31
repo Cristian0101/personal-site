@@ -1,5 +1,5 @@
 import type { library } from "./reading";
-import { amphivia, bldr, consulting, outflow, syntri } from "./platforms";
+import { amphivia, bldr, consulting, kovranta, outflow, syntri } from "./platforms";
 
 export type GuideId = keyof typeof library;
 
@@ -38,6 +38,8 @@ export function guidePath(id: GuideId) {
 export const stages = [
   {
     id: "first-job",
+    product: outflow.slug,
+    exercise: "Try the interview exercise",
     career: 0,
     guide: "role",
     title: "Break into tech sales",
@@ -48,11 +50,13 @@ export const stages = [
       "Write down what the company sells.",
       "Practice a 30-second story about earning someone’s trust.",
     ],
-    action: "Start Outflow free",
+    action: "Start the free 5-day challenge",
     href: outflow.href,
   },
   {
     id: "interviews",
+    product: amphivia.slug,
+    exercise: "Practice your answer",
     career: 0,
     guide: "role",
     title: "Turn interviews into an offer",
@@ -68,6 +72,8 @@ export const stages = [
   },
   {
     id: "bdr",
+    product: syntri.slug,
+    exercise: "Plan your week",
     career: 1,
     guide: "quota",
     title: "Become a top BDR",
@@ -83,6 +89,8 @@ export const stages = [
   },
   {
     id: "ae",
+    product: syntri.slug,
+    exercise: "Read the SDR to AE guide",
     career: 2,
     guide: "ae",
     title: "Become an Account Executive",
@@ -98,6 +106,8 @@ export const stages = [
   },
   {
     id: "business",
+    product: bldr.slug,
+    exercise: "Test a business idea",
     career: 3,
     guide: "business",
     title: "Start a business",
@@ -113,6 +123,8 @@ export const stages = [
   },
   {
     id: "growth",
+    product: kovranta.slug,
+    exercise: "Explore Northmark Consulting",
     career: 4,
     guide: "future",
     title: "Grow an existing business",

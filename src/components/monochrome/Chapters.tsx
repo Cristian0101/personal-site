@@ -1,19 +1,10 @@
 "use client";
 import Link from "next/link";
-import {
-  createContext,
-  Fragment,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type KeyboardEvent,
-} from "react";
-import { lessons, stories } from "@/lib/reading";
-import { recommendations, useSavedStage, saveStage } from "@/lib/career";
-import { bldr, outflow } from "@/lib/platforms";
+import { motion } from "framer-motion";
+import { Fragment, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { stories } from "@/lib/reading";
+import { recommendations, useSavedPath, saveStage } from "@/lib/career";
+import { stages } from "@/lib/field-guides";
 import { Arrow } from "./Mark";
 import { Numeral } from "./Numeral";
 
@@ -25,46 +16,6 @@ const milestones = [
   ["Account Executive", "AE"],
   ["My goal", "Goal"],
 ];
-const labels = [
-  "Break into tech sales",
-  "Become a top BDR",
-  "Become an Account Executive",
-  "Start a business",
-  "Grow an existing business",
-];
-
-type StageSource = "journey" | "resources";
-const CareerStage = createContext<{
-  stage: number;
-  source?: StageSource;
-  choose: (index: number, source: StageSource) => void;
-} | null>(null);
-
-// The path and the detailed exercises share one preference, even if storage is blocked.
-export function CareerProvider({ children }: { children: ReactNode }) {
-  const saved = useSavedStage();
-  const [selection, setSelection] = useState<{ stage: number; source: StageSource }>();
-  function choose(stage: number, source: StageSource) {
-    setSelection({ stage, source });
-    saveStage(stage);
-  }
-  return (
-    <CareerStage.Provider
-      value={{ stage: selection?.stage ?? saved ?? 0, source: selection?.source, choose }}
-    >
-      {children}
-    </CareerStage.Provider>
-  );
-}
-
-function useStage(source: StageSource, count: number) {
-  const context = useContext(CareerStage);
-  if (!context) throw new Error("CareerProvider is missing");
-  // The resource library also has a fifth option for established owners.
-  const active = Math.min(context.stage, count - 1);
-  const choice = choices(count, active, (index) => context.choose(index, source));
-  return { active, choice, announce: context.source === source };
-}
 
 function choices(count: number, active: number, select: (index: number) => void) {
   return function choice(index: number) {
@@ -90,8 +41,8 @@ function choices(count: number, active: number, select: (index: number) => void)
   };
 }
 
-const chapterTime = 5000;
-const resumeDelay = 3000;
+const chapterTime = 3200;
+const resumeDelay = 650;
 
 function useStoryPlayback() {
   const chapter = useRef<HTMLDivElement>(null);
@@ -168,6 +119,8 @@ function useStoryPlayback() {
   const ready = visible && enabled;
   return {
     chapter,
+    visible,
+    automatic,
     ready,
     playing: ready && !interacting,
     enabled,
@@ -186,7 +139,8 @@ function useStoryPlayback() {
 
 export function Story() {
   const [active, setActive] = useState(2);
-  const { chapter, ready, playing, enabled, toggle, interrupt, hold } = useStoryPlayback();
+  const { chapter, visible, automatic, ready, playing, enabled, toggle, interrupt, hold } =
+    useStoryPlayback();
   function select(index: number) {
     interrupt();
     setActive(index);
@@ -215,23 +169,25 @@ export function Story() {
   }, [active, playing]);
   const touch = useRef<{ clientX: number; clientY: number } | null>(null);
   const [age] = stories[active];
+  const progress = {
+    animationDuration: chapterTime + "ms",
+    animationPlayState: playing ? "running" : "paused",
+  };
   return (
     <section
       className="section story"
       id="about"
       aria-label="My story"
       onPointerDown={hold}
-      onPointerMove={(event) => {
-        if (ready && event.pointerType === "mouse" && (event.movementX || event.movementY)) {
-          interrupt();
-        }
-      }}
       onFocus={(event) => {
         if (event.target.matches("a, button:not(.playStory)")) interrupt();
       }}
     >
       <div className="rule">
         <span className="eyebrow">My story</span>
+        <span className="story-track" aria-hidden="true">
+          {ready && <span key={active} style={progress} />}
+        </span>
         <div className="step">
           <button onClick={() => step(-1)} aria-label="Previous chapter">
             <Arrow dir="left" />
@@ -252,10 +208,7 @@ export function Story() {
                   cx="16"
                   cy="16"
                   pathLength="1"
-                  style={{
-                    animationDuration: chapterTime + "ms",
-                    animationPlayState: playing ? "running" : "paused",
-                  }}
+                  style={progress}
                 />
               )}
               <path d={enabled ? "M12 11h2.5v10H12zM17.5 11H20v10h-2.5z" : "M13 10.5 22 16 13 21.5Z"} />
@@ -269,6 +222,7 @@ export function Story() {
       <div
         ref={chapter}
         className="chapter"
+        data-visible={visible}
         data-playing={playing}
         onTouchStart={(e) => {
           const t = e.touches[0];
@@ -287,12 +241,15 @@ export function Story() {
           if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
         }}
       >
-        <Numeral age={age} />
+        {/* Two milestones are at 19. A new chapter always redraws both digits. */}
+        <Numeral key={active} age={age} />
         <div className="reflection" aria-live={playing ? "off" : "polite"} aria-atomic="true" id="storyText">
           {stories.map(([year, title, copy], i) => (
-            <div className="storyPage" key={title} aria-hidden={active !== i}>
+            <div className="storyPage" key={title[0]} aria-hidden={active !== i}>
               <div className="eyebrow">{year === "24" ? "My goal by 24" : "Age " + year}</div>
-              <h2 id={active === i ? "storyTitle" : undefined}>{title}</h2>
+              <h2 id={active === i ? "storyTitle" : undefined}>
+                {title[0]} <em>{title[1]}</em>
+              </h2>
               <p>{copy}</p>
             </div>
           ))}
@@ -301,6 +258,15 @@ export function Story() {
       <div className="timeline" role="group" aria-label="Choose a chapter">
         {milestones.map(([label, compact], i) => (
           <button key={label} {...choice(i)}>
+            <span className="story-stop" aria-hidden="true">
+              {active === i && (
+                <motion.span
+                  className="story-marker"
+                  layoutId="story-marker"
+                  transition={{ duration: automatic ? 0.43 : 0, ease: [0.22, 1, 0.36, 1] }}
+                />
+              )}
+            </span>
             <span>
               {stories[i][0]} <em>{label}</em>
               <b aria-hidden="true">{compact}</b>
@@ -319,15 +285,23 @@ export function Story() {
   );
 }
 export function CareerPath() {
-  const { active, choice, announce } = useStage("resources", lessons.length);
-  const [title, copy, cta, href] = lessons[active];
-  const { tool, slug, reading, url } = recommendations[active];
+  const active = useSavedPath();
+  const [announce, setAnnounce] = useState(false);
+  const choice = choices(stages.length, active, (index) => {
+    setAnnounce(true);
+    saveStage(stages[index].career, stages[index].id === "interviews");
+  });
+  const stage = stages[active];
+  const { heading: title, lead: copy, exercise: cta } = stage;
+  const external = stage.id === "growth";
+  const href = external ? stage.href : "#guide-" + stage.guide;
+  const { tool, slug, reading, url } = recommendations[stage.career];
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const lesson = panel.current;
     const button = lesson?.previousElementSibling;
     // Only move after an explicit choice in the stacked layout. Restoring a
-    // saved preference or using the journey higher up must never move the page.
+    // saved preference must never move the page.
     if (!announce || !lesson || !button) return;
     const top = button.getBoundingClientRect().top;
     const bounds = lesson.getBoundingClientRect();
@@ -338,7 +312,7 @@ export function CareerPath() {
   }, [active, announce]);
   return (
     <div className="pathGrid paths" role="group" aria-label="Choose a career stage">
-      {labels.map((label, i) => (
+      {stages.map(({ title: label }, i) => (
         <Fragment key={label}>
           <button
             {...choice(i)}
@@ -361,13 +335,11 @@ export function CareerPath() {
               <p>{copy}</p>
               <div className="lessonActions">
                 <a className="underline" href={href}>
-                  {cta} <Arrow dir={active === 4 ? "ext" : "right"} />
+                  {cta} <Arrow dir={external ? "ext" : "right"} />
                 </a>
-                {active === 3 && (
-                  <a href={bldr.href}>
-                    Explore BLDR <Arrow dir="ext" />
-                  </a>
-                )}
+                <Link href={"/start?stage=" + stage.id}>
+                  My checklist <Arrow />
+                </Link>
               </div>
               <div className="lessonLinks">
                 <Link href={"/resources/" + slug}>
@@ -384,67 +356,6 @@ export function CareerPath() {
       <span className="sr-only" aria-live={announce ? "polite" : "off"}>
         {title} {cta}
       </span>
-    </div>
-  );
-}
-
-const steps = [
-  {
-    label: "Get hired",
-    title: "Land your first sales job.",
-    copy: "Look for Business Development Representative (BDR) roles. Outflow’s free course helps you pick a company, write to the hiring manager and practice your interview. Keep track of applications in Amphivia.",
-    action: "Start Outflow free",
-    href: outflow.href,
-  },
-  {
-    label: "Become a top BDR",
-    title: "Book meetings that lead to deals.",
-    copy: "Ask your Account Executive which meetings turned into deals and why. Use Syntri to find similar buyers with a reason to talk today. Work back from your quota to plan how many calls to make.",
-    action: "Plan my week",
-    href: "#guide-quota",
-  },
-  {
-    label: "Become an AE",
-    title: "Run the deal yourself.",
-    copy: "An Account Executive (AE) guides a buyer from the first meeting to a signed agreement. Sit in on a call you booked. Listen for what the problem costs and who can approve the purchase.",
-    action: "Read the SDR to AE guide",
-    href: "#guide-ae",
-  },
-  {
-    label: "Start a business",
-    title: "Find your first paying customer.",
-    copy: "At 20, I sold a restaurant a voice agent for $400 a month to answer its phones. With BLDR, start with a problem you know. Find out what someone would pay for before you build it with AI.",
-    action: "Test my business idea",
-    href: "#guide-business",
-  },
-];
-
-export function Journey({ children }: { children: ReactNode }) {
-  const { active, choice, announce } = useStage("journey", steps.length);
-  return (
-    <div className="journey" id="journey" data-stage={active}>
-      <div role="group" aria-label="Choose your next step">
-        {steps.map(({ label }, index) => (
-          <button key={label} {...choice(index)} aria-controls="nextStep">
-            <small aria-hidden="true">0{index + 1}</small>
-            {label}
-          </button>
-        ))}
-      </div>
-      <div id="nextStep" aria-live={announce ? "polite" : "off"} aria-atomic="true">
-        {steps.map(({ title, copy, action, href }, index) => (
-          <div key={title} className="journeyNote" aria-hidden={index !== active} inert={index !== active}>
-            <h4>{title}</h4>
-            <div>
-              <p>{copy}</p>
-              <a href={href} className="button">
-                {action} <Arrow dir={href.startsWith("#") ? "right" : "ext"} />
-              </a>
-            </div>
-          </div>
-        ))}
-      </div>
-      {children}
     </div>
   );
 }

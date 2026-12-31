@@ -66,7 +66,7 @@ I started Copy Cristian - a freelance copywriting business targeting fitness inf
 
 Read the books: *Rich Dad Poor Dad*, *The 4-Hour Work Week*, Marcus Aurelius' *Meditations*, *How to Win Friends and Influence People*.
 
-My first paying client ended up being a woman on Upwork who needed ad scripts for her cannabis business on TikTok. Not the fitness influencer ICP I had in mind, but $50 earned while I was visiting Mexico. I did it. First real profit.
+My first paying client ended up being a woman on Upwork who needed ad scripts for her cannabis business on TikTok. I’d set out to write website copy for fitness coaches. Instead, I earned my first $45 writing TikTok scripts while I was visiting Mexico.
 
 Started watching Iman Gadzhi, Alex Hormozi, everyone in the business space. Everyone's making money and I'm afraid to take more risk?
 

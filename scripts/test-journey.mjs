@@ -3,6 +3,29 @@ import { chromium } from "playwright";
 import { base } from "./test-origin.mjs";
 
 assert.equal(new URL(base).hostname, "127.0.0.1");
+const brandFiles = [
+  "northmark.svg",
+  "outflow.svg",
+  "amphivia.svg",
+  "syntri-bird.png",
+  "bldr.svg",
+  "kovranta.webp",
+];
+async function checkBrands(page) {
+  const logos = page.locator("main img[src^='/monochrome/logos/']");
+  assert.deepEqual(
+    await logos.evaluateAll((imgs) => imgs.map((image) => image.src.split("/").pop())),
+    brandFiles,
+  );
+  await logos.first().scrollIntoViewIfNeeded();
+  await logos.evaluateAll((imgs) => Promise.all(imgs.map((img) => img.decode())));
+  assert.ok(
+    await logos.evaluateAll((imgs) =>
+      imgs.every((image) => image.naturalWidth > 0 && getComputedStyle(image).filter === "none"),
+    ),
+  );
+}
+
 const browser = await chromium.launch();
 try {
   for (const width of [1440, 390, 320, 375, 430, 768, 991, 1024, 1280, 1586]) {
@@ -24,44 +47,26 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     };
     assert.equal(await at(".paths button").first().getAttribute("aria-pressed"), "true");
-    for (let i = 0; i < 4; i++) {
-      await select(".journey", i);
-      assert.equal(await at(".paths button").nth(i).getAttribute("aria-pressed"), "true");
-      const action = at(".journeyNote[aria-hidden=false] a");
-      assert.equal(
-        await action.getAttribute("href"),
-        ["https://outflow.academy/free", "#guide-quota", "#guide-ae", "#guide-business"][i],
-      );
-      assert.equal(await at(".journeyNote:visible").count(), 1);
-      assert.ok(
-        await at(".directory img, .companies img, .workHead img").evaluateAll(
-          (imgs) =>
-            imgs.length === 10 &&
-            imgs.every(
-              (img) =>
-                /\/monochrome\/logos\/(northmark\.svg|amphivia\.svg|outflow\.svg|syntri-bird\.png|bldr\.svg)$/.test(img.src) &&
-                img.naturalWidth > 0 &&
-                getComputedStyle(img).filter.includes("drop-shadow"),
-            ) &&
-            new Set(imgs.map((img) => getComputedStyle(img).getPropertyValue("--hue"))).size === 5,
-        ),
-      );
-      assert.equal(
-        await at(".journey .companies img").evaluateAll((imgs) =>
-          imgs.map((img) => Number(getComputedStyle(img).opacity)).join(","),
-        ),
-        ["1,1,0.58,0.58", "0.58,0.58,1,0.58", "0.58,0.58,1,0.58", "0.58,0.58,0.58,1"][i],
-      );
-    }
-    await at(".journey button").last().press("Home");
-    assert.equal(await at(".journey").getAttribute("data-stage"), "0");
-    for (let i = 0; i < 5; i++) {
+    assert.equal(await at(".paths button").count(), 6);
+    await checkBrands(page);
+    assert.equal(await at(".business-play").isVisible(), false);
+    assert.equal(await at(".intro h1 span").evaluate((el) => getComputedStyle(el).animationName), "none");
+    const stages = ["first-job", "interviews", "bdr", "ae", "business", "growth"];
+    for (const [i, id] of stages.entries()) {
       await select(".paths", i);
-      assert.equal(await at(".journey").getAttribute("data-stage"), String(Math.min(i, 3)));
+      const product = ["outflow", "amphivia", "syntri", "syntri", "bldr", "kovranta"][i];
+      assert.equal(await at(".ecosystem-rail [aria-selected=true]").getAttribute("id"), "eco-tab-" + product);
+      assert.equal(await at(".ecosystem-panel[aria-hidden=false]").count(), 1);
+      assert.equal(await at("#ecosystem-stage").getAttribute("aria-labelledby"), "eco-tab-" + product);
+      if (product === "syntri") {
+        const heading = await at(".ecosystem-panel[aria-hidden=false] h3").textContent();
+        assert.equal(heading, id === "ae" ? "What changed for this buyer?" : "Who should I call today?");
+      }
       const links = await at("#lessonCopy a").evaluateAll((items) =>
         items.map((a) => a.getAttribute("href")),
       );
       const tool = [
+        "interview-prep-scorecard",
         "interview-prep-scorecard",
         "sdr-bdr-daily-checklist",
         "cold-call-practice-scorecard",
@@ -70,15 +75,32 @@ try {
       ][i];
       const reading = [
         "/blog/take-a-walk-with-me",
+        "/blog/take-a-walk-with-me",
         "#guide-ae",
-        "#guide-business",
+        "/now#on-the-job",
         "/northmark#path",
         "#guide-future",
       ][i];
       assert.ok(links.includes("/resources/" + tool));
       assert.ok(links.includes(reading));
-      if (i === 3) assert.ok(links.some((link) => link.includes("bldr.academy")));
-      if (i === 4) assert.ok(links.some((link) => link.includes("northmarkcompany.com/consulting")));
+      assert.ok(links.includes("/start?stage=" + id));
+      assert.equal(
+        await at("#lessonCopy .underline").getAttribute("href"),
+        [
+          "#guide-role",
+          "#guide-role",
+          "#guide-quota",
+          "#guide-ae",
+          "#guide-business",
+          "https://northmarkcompany.com/consulting",
+        ][i],
+      );
+      if (i === 4)
+        assert.equal(
+          await at(".ecosystem-panel[aria-hidden=false] a").getAttribute("href"),
+          "https://bldr.academy/",
+        );
+      if (i === 5) assert.ok(links.some((link) => link.includes("northmarkcompany.com/consulting")));
       const button = await at(".paths button").nth(i).boundingBox();
       const lesson = await at("#lessonCopy").boundingBox();
       if (width < 761) {
@@ -94,23 +116,25 @@ try {
     }
     await page.reload();
     await at(".paths button[aria-pressed=true]").last().waitFor();
-    await page.waitForSelector(".paths button:nth-of-type(5)[aria-pressed=true]");
+    await page.waitForSelector(".paths button:nth-of-type(6)[aria-pressed=true]");
+    await at("#eco-tab-kovranta").press("ArrowRight");
+    assert.equal(await at("#eco-tab-outflow").getAttribute("aria-selected"), "true");
+    await at("#eco-tab-outflow").press("End");
+    assert.equal(await at("#eco-tab-kovranta").getAttribute("aria-selected"), "true");
     await select(".paths", 0);
     if (width === 320 || width === 390) {
       const zoom = await page.addStyleTag({ content: "html{font-size:200%!important}" });
-      for (const stage of [1, 2, 3, 4, 0]) await select(".paths", stage);
+      for (const stage of [1, 2, 3, 4, 5, 0]) await select(".paths", stage);
       await zoom.evaluate((el) => el.remove());
     }
     if (process.env.SHOTS && [1440, 390].includes(width)) {
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.evaluate(() => document.fonts.ready);
-      for (const selector of [".journey", "#plan", "#origin", "#resources", "#about"]) {
-        const box = await at(selector).boundingBox();
-        await page.screenshot({
-          fullPage: true,
-          clip: { x: 0, y: box.y, width, height: box.height },
-          path: process.env.SHOTS + "/" + width + "-" + selector.slice(1) + ".png",
-        });
+      const prefix = process.env.SHOTS + "/" + width + "-";
+      await page.screenshot({ path: prefix + "home.png" });
+      await select(".paths", 3);
+      for (const selector of ["#work", "#plan", "#origin", "#resources", "#about", "#outflow"]) {
+        await at(selector).screenshot({ path: prefix + selector.slice(1) + ".png" });
       }
     }
     await at("#path a").click();
@@ -123,10 +147,91 @@ try {
         console.log(await at("#free-tools").boundingBox(), page.url());
         throw error;
       });
+    if ([320, 390, 1440].includes(width)) {
+      for (const url of ["/businesses", "/northmark"]) {
+        await page.goto(base + url);
+        await page.evaluate(() => document.fonts.ready);
+        await checkBrands(page);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+        if (url === "/businesses") {
+          await at("#projects").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+          assert.ok(await at(".skip").evaluate((el) => el.getBoundingClientRect().bottom <= 0));
+          if (process.env.SHOTS) {
+            await page.screenshot({ path: process.env.SHOTS + "/" + width + "-archive.png" });
+          }
+        }
+      }
+    }
     assert.deepEqual(errors, []);
     await page.close();
     console.log("Passed", width);
   }
+
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: "no-preference",
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const at = (selector) => page.locator(selector);
+  const selected = (slug) => at("#eco-tab-" + slug + "[aria-selected=true]").waitFor();
+  const progress = (visible) =>
+    at(".business-progress").waitFor({ state: visible ? "attached" : "detached" });
+  page.setDefaultTimeout(5000);
+  await page.clock.install();
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready);
+  for (const [selector, animation] of [
+    [".intro h1 span", "unfold-name"],
+    [".hero-portrait-card", "uncover"],
+  ]) {
+    assert.equal(await at(selector).evaluate((el) => getComputedStyle(el).animationName), animation);
+  }
+  await page.clock.fastForward(9000);
+  await selected("outflow");
+  await at("#work").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await progress(true);
+  if (process.env.SHOTS) {
+    await at("#work").screenshot({
+      path: process.env.SHOTS + "/1440-first-visit.png",
+      animations: "disabled",
+    });
+  }
+  await page.clock.fastForward(8600);
+  await selected("amphivia");
+  await at(".business-play").click();
+  await progress(false);
+  await page.clock.fastForward(9000);
+  await selected("amphivia");
+  await at(".business-play").click();
+  await progress(true);
+  await page.clock.fastForward(8600);
+  await selected("syntri");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await progress(false);
+  await page.clock.fastForward(9000);
+  await selected("syntri");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await progress(true);
+  await at(".paths button").nth(4).click();
+  await at("#work").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await progress(false);
+  await page.clock.fastForward(9000);
+  await selected("bldr");
+  await page.setViewportSize({ width: 390, height: 900 });
+  await at("#work").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await at('[aria-label="Next business"]').click();
+  await selected("kovranta");
+  await at('[aria-label="Previous business"]').click();
+  await selected("bldr");
+  if (process.env.SHOTS) {
+    await at("#work").screenshot({ path: process.env.SHOTS + "/390-pinned.png", animations: "disabled" });
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+  console.log(
+    "Passed intro motion, automatic rotation, pause, resume, reduced motion and pinned recommendations",
+  );
 } finally {
   await browser.close();
 }

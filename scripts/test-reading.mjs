@@ -79,6 +79,7 @@ async function checkReading(width, height) {
   assert.equal(samples.length, 4);
   assert.ok(samples.every((t) => /\d+ min read/.test(t)));
   await at(".paths button").first().press("ArrowDown");
+  await at(".paths button").nth(1).press("ArrowDown");
   await at('#lessonCopy a[href="#guide-ae"]').click();
   await at("#reader[open]").waitFor();
   assert.match(await at("#reader .reading-meta").innerText(), /min read/);

@@ -1,67 +1,35 @@
-import { consulting, outflow, syntri, bldr } from "./platforms";
+import { outflow, syntri, bldr } from "./platforms";
 import { readTime } from "./read-time";
 export const stories = [
   [
     "16",
-    "My first sale was $45.",
+    ["My first sale was", "$45."],
     "I was visiting Mexico when my first client paid me to write scripts for TikTok.",
   ],
   [
     "18",
-    "I worked nights at Home Depot.",
+    ["I worked nights at", "Home Depot."],
     "I left college after one semester. I unloaded freight at night and sold roofs and windows by day.",
   ],
   [
     "19",
-    "One door changed my plans.",
-    "I knocked on 120 doors a day. One guy told me I could get into tech sales without a degree.",
+    ["One door changed", "my plans."],
+    "Some days I knocked on 120 doors. One guy told me I could get into tech sales without a degree.",
   ],
   [
     "19",
-    "I got my first offer in tech.",
+    ["I got my first offer", "in tech."],
     "I was still knocking doors when the interview email came. By fall, I could help my parents with rent.",
   ],
   [
     "21",
-    "I became an Account Executive.",
+    ["I became an", "Account Executive."],
     "At Swap, I learned who to call. Now I ask business owners what a problem costs them.",
   ],
   [
     "24",
-    "Northmark at seven figures.",
+    ["Northmark at", "seven figures."],
     "I want someone who came to Northmark looking for a job to come back and offer one.",
-  ],
-] as const;
-export const lessons = [
-  [
-    "Turn experience into evidence.",
-    "Search for “sales development representative” or “business development representative.” Pick one opening. Practice a 30-second story about a time you earned someone’s trust.",
-    "Try the interview exercise",
-    "#guide-role",
-  ],
-  [
-    "Work back from your target.",
-    "Start with your monthly quota. How many conversations did it take to book your last five qualified meetings? Use that number to plan your week.",
-    "Plan your next week",
-    "#guide-quota",
-  ],
-  [
-    "Learn to close.",
-    "Sit in on a discovery call. Write down what the buyer wants to change, why it matters and who makes the decision.",
-    "Read the SDR to AE guide",
-    "#guide-ae",
-  ],
-  [
-    "Find your first customer.",
-    "Ask three owners about a problem they paid to fix recently. Find out what still goes wrong before you offer to help.",
-    "Test a business idea",
-    "#guide-business",
-  ],
-  [
-    "Follow the last inquiry.",
-    "Pick a quote that went quiet. Who spoke to the customer, what did you promise and who was supposed to call back?",
-    "Explore Northmark Consulting",
-    consulting,
   ],
 ] as const;
 export const library = {
@@ -84,7 +52,7 @@ export const library = {
       "Connect it to the role",
       "A sales development representative starts conversations and decides when a meeting makes sense. Which part of your story shows curiosity, follow-through or judgment? Record your answer, listen once and cut anything that sounds rehearsed.",
     ],
-    ["Start Outflow free", outflow.href],
+    ["Start the free 5-day challenge", outflow.href],
   ],
   quota: [
     "A week built around your quota",

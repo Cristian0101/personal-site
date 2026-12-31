@@ -167,7 +167,7 @@ body:has(.start-page, .now-page) {
   line-height: 1.22;
   font-size: clamp(1.1rem, 1.85vw, 2.25rem);
   letter-spacing: -0.042em;
-  color: #b6b6b6;
+  color: #66645e;
 }
 .map-choices button + button {
   border-top: 1px solid var(--line);

@@ -98,7 +98,8 @@ try {
         Math.abs((await at("#about").evaluate((e) => e.offsetHeight)) - size) <= 1,
         "Story height " + width,
       );
-      check((await at('#numeral g[opacity="1"]').count()) === 1, "One active numeral");
+      check((await at("#numeral .digit-ink").count()) === 2, "Two strokes for the active age");
+      check((await at('.timeline [aria-pressed="true"] .story-marker').count()) === 1, "Active marker");
     }
     check((await at("#storyTitle").innerText()).includes("seven figures"), "Age 24 goal");
     check(
@@ -162,9 +163,12 @@ try {
   await at(".toTop").click();
   await jump("top");
   await at(".intro .button").click();
+  await page.waitForURL(base + "/start");
+  await at(".roadmap").waitFor();
+  await ready("/#journey");
   await jump("journey");
-  await at(".journey button").nth(1).click();
-  await at(".journeyNote[aria-hidden=false] a").click();
+  await at(".paths button").nth(2).click();
+  await at("#lessonCopy .underline").click();
   await guide("quota");
   await page.keyboard.press("Escape");
   await closed();
@@ -202,13 +206,13 @@ try {
   check((await page.evaluate(() => history.length)) === length, "Passive scroll history");
   await at('.nextSteps a[href="/#resources"]').click();
   await jump("resources");
-  for (let i = 0; i < 4; i++) {
+  for (const [i, id] of ["role", "role", "quota", "ae", "business"].entries()) {
     await at(".paths button").nth(i).click();
     const link = at("#lessonCopy a.underline");
     await link.focus();
     const y = await page.evaluate(() => scrollY);
     await link.press("Enter");
-    await guide(guides[i]);
+    await guide(id);
     await page.keyboard.press("Tab");
     check(await at("#reader").evaluate((d) => d.contains(document.activeElement)), "Trapped focus");
     // A native dialog queues its close event after hiding and restoring focus.
@@ -270,8 +274,15 @@ try {
   }
   await at('#nav a[href="/#origin"]').click();
   await jump("origin");
+  const originMark = async () => {
+    const image = page.getByRole("heading", { name: "Origin", exact: true }).getByRole("img");
+    await image.evaluate((el) => el.decode());
+    check((await image.getAttribute("src")) === "/origin/banner.jpg", "Original Origin artwork");
+  };
+  await originMark();
   await at('.writing a[href="/blog"]').click();
   await at(".writing-index").waitFor();
+  await originMark();
   await page.route("**/api/newsletter", (route) => route.fulfill({ status: 200, json: { ok: true } }));
   await at("#newsletter-email").fill("fixture@example.invalid");
   await at(".newsletter__row button").click();

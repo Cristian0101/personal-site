@@ -52,7 +52,7 @@ function savedPath() {
   }
 }
 
-// The roadmap separates job research and interviewing. The homepage groups them.
+// Keep the existing five saved career IDs and the separate interview flag.
 export function useSavedPath() {
   return useSyncExternalStore(subscribe, savedPath, () => 0);
 }

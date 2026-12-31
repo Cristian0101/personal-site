@@ -36,15 +36,15 @@ export default function Now() {
               the morning.
             </p>
             <p>
-              That’s what I’m building the free Outflow course around. Five assignments, a starter kit you can
+              That’s the idea behind Outflow’s free five-day challenge. Five assignments, a starter kit you can
               use the next day, and one question I want to ask afterward. Which message actually got a reply?
             </p>
             <a href={outflow.href}>
-              Start Outflow free <Arrow dir="ext" />
+              Start the free 5-day challenge <Arrow dir="ext" />
             </a>
           </div>
         </section>
-        <section className="now-entry">
+        <section className="now-entry" id="on-the-job">
           <h2>On the job</h2>
           <div>
             <p>

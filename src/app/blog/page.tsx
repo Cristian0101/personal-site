@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import Link from "next/link";
+import { OriginLogo } from "@/components/monochrome/OriginLogo";
 import { Newsletter } from "@/components/site/Newsletter";
 import { fetchBeehiivIssues, newsletterConfig } from "@/lib/newsletter";
 import { mergeWritings } from "@/lib/writings";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     title: "Writing — Origin",
     description: "Notes on founder life, tech sales, systems, and building.",
     url: "/blog",
+    images: [{ url: "/origin/banner.jpg", width: 1024, height: 576, alt: "Origin" }],
   },
 };
 
@@ -29,7 +31,9 @@ export default async function BlogPage() {
       <header className="archive-heading">
         <div>
           <p className="blog-doc__label">Selected writing</p>
-          <h1>Origin.</h1>
+          <h1>
+            <OriginLogo />
+          </h1>
           <p className="blog-doc__lede">My notes from the sales floor and behind the scenes at Northmark.</p>
         </div>
         <Newsletter />
@@ -39,7 +43,9 @@ export default async function BlogPage() {
           <h2 id="writing-index-title">Writing</h2>
           <div className="archive-links">
             <Link href="/guides">Field guides →</Link>
-            <a href={archiveUrl} target="_blank" rel="noreferrer">Origin archive ↗</a>
+            <a href={archiveUrl} target="_blank" rel="noreferrer">
+              Origin archive ↗
+            </a>
           </div>
         </div>
 

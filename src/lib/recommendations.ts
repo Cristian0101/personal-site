@@ -16,8 +16,8 @@ export const recommendations = [
   {
     tool: "Cold Call Practice Scorecard",
     slug: "cold-call-practice-scorecard",
-    reading: library.business[0],
-    url: "#guide-business",
+    reading: "What I’m learning as an Account Executive",
+    url: "/now#on-the-job",
   },
   {
     tool: "TAM Segmentation Worksheet",
