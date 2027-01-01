@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
-  ArrowUpRight, EnvelopeSimple, GraduationCap, InstagramLogo, LinkedinLogo,
+  ArrowUpRight, EnvelopeSimple, FacebookLogo, GraduationCap, LinkedinLogo,
   ThreadsLogo, TiktokLogo, XLogo, YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { academy, amphivia, bldr, kovranta, northmark, outflow, syntri, type Platform } from "@/lib/platforms";
@@ -41,6 +41,26 @@ function Business({ brand, detail }: { brand: Platform; detail: string }) {
     icon={<Image alt="" src={brand.logo} width={26} height={26} unoptimized />} />;
 }
 
+function InstagramLogo({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <defs>
+        <linearGradient id="instagram" x1="0" y1="1" x2=".75" y2="0">
+          <stop stopColor="#d95300" />
+          <stop offset=".5" stopColor="#dc1764" />
+          <stop offset="1" stopColor="#7934d4" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#instagram)" />
+      <g stroke="white" strokeWidth="1.5">
+        <rect x="5" y="5" width="14" height="14" rx="4" />
+        <circle cx="12" cy="12" r="3.4" />
+      </g>
+      <circle cx="16.4" cy="7.7" r="1" fill="white" />
+    </svg>
+  );
+}
+
 function SubstackLogo({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -54,6 +74,7 @@ const socials = [
   { label: "Instagram", href: "https://www.instagram.com/cristianvxi/", Icon: InstagramLogo },
   { label: "YouTube", href: "https://www.youtube.com/@cristianxvi", Icon: YoutubeLogo },
   { label: "LinkedIn", href: profileLinks.LinkedIn, Icon: LinkedinLogo },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61566382385218", Icon: FacebookLogo },
   { label: "Substack", href: "https://cristiansanchezxvi.substack.com/", Icon: SubstackLogo },
   { label: "Threads", href: "https://www.threads.com/@cristianvxi", Icon: ThreadsLogo },
   { label: "X", href: profileLinks.X, Icon: XLogo },
@@ -66,7 +87,7 @@ function Socials() {
       <div>
         {socials.map(({ label, href, Icon }) => (
           <a key={label} href={href} referrerPolicy="no-referrer" aria-label={label} title={label}>
-            <Icon size={24} aria-hidden />
+            <Icon size={26} weight={label === "X" || label === "Threads" ? "regular" : "fill"} aria-hidden />
           </a>
         ))}
       </div>
