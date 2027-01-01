@@ -539,10 +539,7 @@
 }
 
 /* Worksheet and library templates */
-.resource-doc h1 {
-  font-family: var(--font-body);
-}
-html[data-font="inter"] .resource-doc h1 {
+html[data-font="inter"] .resource-doc {
   font-family: var(--font-inter), var(--font-sans);
 }
 .resource-index h1 {
@@ -755,13 +752,7 @@ html[data-font="inter"] .resource-doc h1 {
   font: 700 clamp(4rem, 8vw, 9rem) var(--font-sans);
   letter-spacing: -0.062em;
 }
-.notebook h1 span {
-  display: block;
-}
 @media (max-width: 760px) {
-  .notebook h1 {
-    font-size: 10.44vw;
-  }
   .archive-heading {
     grid-template-columns: minmax(0, 1fr);
   }

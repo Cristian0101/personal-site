@@ -1,0 +1,332 @@
+/* The cover, the reading pages and the library use the same masthead type.
+   Body copy inherits the reader's typeface, size and width preferences. */
+.page-stage main:not(.home) h1,
+.now-page .now-goal h2,
+.founderPage .nextSteps h2,
+.project-index h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -.043em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.page-stage main:not(.home, .notebook) h1 em,
+.now-mast p em,
+.project-index h2 em,
+.now-goal h2 em {
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.027em;
+  line-height: 1;
+}
+
+.notebook {
+  container-type: inline-size;
+}
+.page-stage .notebook h1 {
+  font-size: 20cqi;
+  line-height: .9;
+  letter-spacing: -.048em;
+  margin: .21em 0 .26em;
+}
+.notebook-info,
+.stage-count,
+.guide-no,
+.rules-list li span,
+.book-section .book-number,
+.project-total,
+.map-choices small {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.notebook-info {
+  font-size: clamp(.8rem, 1.1vw, 1rem);
+}
+
+.page-stage :is(.blog-doc__label, .book-eyebrow, .resource-kicker, .resource-card__category),
+.mono:not(.home) .eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: .135em;
+  line-height: 1.45;
+}
+.page-stage :is(.blog-doc__label, .book-eyebrow, .resource-kicker, .resource-card__category) {
+  font-size: clamp(.75rem, .98vw, 1rem);
+}
+
+/* The accent belongs to the interface. Company marks keep their own colors. */
+.page-stage {
+  --marker: var(--olive);
+}
+.dark .page-stage {
+  --marker: #baca8b;
+}
+.page-stage .mono:not(.home) {
+  --marker: var(--olive);
+  --line: #dfdacd;
+}
+.page-stage :is(.blog-doc__label, .book-hero .book-eyebrow, .commerce-page > .book-eyebrow,
+  .map-heading .eyebrow, .coverByline > span, .now-cover .eyebrow > span)::before {
+  content: "";
+  display: inline-block;
+  vertical-align: .055em;
+  width: .72em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--marker);
+  margin-right: .8em;
+}
+.page-stage :is(.guide-no, .stage-count, .rules-list li span, .book-section .book-number),
+.mono .map-choices button[aria-pressed="true"] :is(small, .icon),
+.now-mast h1 span {
+  color: var(--marker);
+}
+.page-stage .reading-meter {
+  background: var(--marker);
+}
+
+.page-stage :is(.writing-card__title, .guide-name, .field-body h2, .company-row summary strong, .into-group h3,
+  .resource-card h2, .premium-listing__copy h3, .book-section h3, .resource-contents h3) {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.guide-name {
+  font-size: clamp(1.6rem, 2.7vw, 3.3rem);
+}
+.field-body h2 {
+  font-size: clamp(1.9rem, 2.55vw, 3.05rem);
+  margin: 1.3em 0 .4em;
+}
+.project-index h2 em,
+.resource-index__intro h1 em {
+  white-space: nowrap;
+}
+.resource-index__intro h1 {
+  max-width: 10em;
+}
+@media (min-width: 761px) {
+  .resource-index__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36%;
+    column-gap: 4vw;
+    align-items: end;
+  }
+  .resource-index__sections { grid-column: 1 / -1; }
+  .resource-index__intro h1 { margin-bottom: 0; }
+  .resource-index__intro .blog-doc__lede {
+    font-size: clamp(1.15rem, 1.76vw, 2rem);
+    padding-bottom: .4em;
+    text-wrap: pretty;
+  }
+}
+.notebook h1 em::after { background: var(--marker); }
+.founderPage #chapters [aria-current] {
+  color: var(--marker);
+  border-color: var(--marker);
+}
+.founderPage .jump .icon { color: var(--marker); }
+.mono .customize__kicker {
+  font: 600 1.65rem/1.1 var(--display);
+  letter-spacing: -.04em;
+}
+.mono .customize__panel {
+  border-radius: .7rem;
+  box-shadow: 0 14px 34px rgb(18 18 17 / 12%);
+}
+.mono .customize :is(.font-slider, .size-slider, .width-slider, .theme-slider) {
+  border-color: var(--line-strong);
+}
+.mono .customize__row small {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+}
+
+/* Keep the reading theme through navigation, including the open mobile menu. */
+.dark:has(.library-heading) {
+  --bg: #141517;
+  --text: #f6f3ec;
+  --surface: #202124;
+  --muted: #c8c4ba;
+  --line: #383a3d;
+  color-scheme: dark;
+  background: var(--bg);
+}
+.dark :is(.library-heading, .library-heading ~ .site-end) {
+  --bone: var(--bg);
+  --charcoal: var(--text);
+  --silver: var(--muted);
+  --surface-card: var(--surface);
+  --line-strong: #494b4e;
+}
+.dark :is(.library-heading, .library-heading ~ .site-end) .brand img {
+  filter: none;
+}
+.mono .cover p.opening,
+.now-mast p {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -.034em;
+}
+.now-cover .eyebrow {
+  border-color: var(--line-strong);
+}
+.now-page .now-mast h1 {
+  line-height: .78;
+}
+.now-mast p {
+  font-size: clamp(2rem, 4.1vw, 4.8rem);
+}
+@media (max-width: 760px) {
+  .now-mast p { font-size: clamp(1.9rem, 8vw, 2.8rem); }
+  .mono .cover h1 em { font-size: 1.16em; }
+  .page-stage .guide-name { line-height: 1.14; }
+}
+
+/* Six stops on the path. The indicator is separate from the saved task count. */
+.stage-count {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.stage-track {
+  display: flex;
+  width: min(43%, 10rem);
+  gap: .32em;
+}
+.stage-track span {
+  flex: 1;
+  height: 3px;
+  background: var(--line-strong);
+}
+.stage-track [data-current="true"] {
+  flex-grow: 2.4;
+  background: var(--marker);
+}
+.map-choices button[aria-pressed="true"] small {
+  -webkit-text-stroke: 0;
+}
+.practice input:checked {
+  background: var(--marker);
+  border-color: var(--marker);
+}
+.resource-card__paper,
+.book-hero__artwork img {
+  box-shadow: 0 14px 32px -14px rgb(32 27 17 / 30%), 0 3px 9px rgb(32 27 17 / 6%);
+}
+
+/* Intro choreography uses the same easing and keyframes as the homepage.
+   Only the motion layer depends on JS. Unobserved content is always readable. */
+@keyframes turn-cover {
+  from {
+    opacity: .1;
+    transform: perspective(900px) rotateY(-14deg) translateY(2rem) scale(.94);
+    clip-path: inset(0 0 85%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-12%);
+  }
+}
+@keyframes check-task {
+  0% { scale: .4; }
+  65% { scale: 1.2; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .page-stage main:not(.home, .notebook, .writing-doc) h1 {
+    animation: unfold-name .78s var(--rise) backwards;
+  }
+  .now-mast h1 span {
+    display: inline-block;
+    animation: lift-mark .64s var(--rise) .33s backwards;
+  }
+  .page-stage :is(.blog-doc__label, .book-hero .book-eyebrow, .commerce-page > .book-eyebrow,
+    .map-heading .eyebrow, .coverByline > span, .now-cover .eyebrow > span)::before {
+    animation: accent-pulse 1.35s ease-out .4s 2;
+  }
+  :is(.coverByline, .now-cover .eyebrow, .blog-doc__label, .book-hero .book-eyebrow, .book-breadcrumb) {
+    animation: slide-line .56s var(--rise) backwards;
+  }
+  :is(.cover .opening, .now-mast p, .path-intro p, .guide-intro p, .directory-intro p,
+    .notebook-info, .blog-doc__lede, .book-subtitle, .commerce-page h1 + p, .status-page .actions) {
+    animation: rise-in .64s var(--rise) .15s backwards;
+  }
+  :is(.cover .opening + p, .archive-heading .origin-subscribe, .book-description,
+    .field-body > p, .resource-downloads, .map-heading) {
+    animation: rise-in .65s var(--rise) .24s backwards;
+  }
+  .book-hero__artwork, .resource-card[data-entered] .resource-card__paper,
+  .premium-listing[data-entered] .premium-listing__image {
+    animation: turn-cover .85s var(--rise) var(--entry-delay, 0s) backwards;
+  }
+  .map-choices button span, .map-picker, .change-copy .practice label span {
+    animation: slide-line .55s var(--rise) calc(.12s + var(--step, 0) * 55ms) backwards;
+  }
+  :is(.map-choices, .practice) > :nth-of-type(2) { --step: 1; }
+  :is(.map-choices, .practice) > :nth-of-type(3) { --step: 2; }
+  .map-choices button:nth-of-type(4) { --step: 3; }
+  .map-choices button:nth-of-type(5) { --step: 4; }
+  .map-choices button:nth-of-type(6) { --step: 5; }
+  .stage-detail .change-copy { animation: none; }
+  .stage-detail .change-copy h2 { animation: chapter-enter .52s var(--rise) backwards; }
+  .stage-detail .change-copy > p { animation: rise-in .46s var(--rise) .07s backwards; }
+  .stage-track span { transition: flex-grow .42s var(--rise), background .28s; }
+  .practice input:checked { animation: check-task .32s var(--rise); }
+  .stage-actions { animation: rise-in .5s var(--rise) .23s backwards; }
+
+  /* Stagger visible rows only. Reading sections animate their titles, never the whole article. */
+  :is(.writing-card, .guide-list li, .rules-list li, .blog-body blockquote, .blog-body .motif,
+    .guide-next)[data-entered],
+  .resource-card[data-entered] .resource-card__body {
+    animation: slide-line .6s var(--rise) var(--entry-delay) backwards;
+  }
+  [data-entered] > h2,
+  .book-section[data-entered] .book-section__heading h2 {
+    animation: chapter-enter .66s var(--rise) var(--entry-delay) backwards;
+  }
+  .now-goal[data-entered] > div, .now-entry[data-entered] > div,
+  .nextSteps[data-entered] > div, .premium-listing[data-entered] .premium-listing__copy {
+    animation: rise-in .65s var(--rise) calc(.1s + var(--entry-delay)) backwards;
+  }
+  .story-fold details[open] > :not(summary),
+  :is(.resource-sheet-preview, .resource-image-saves)[open] > :not(summary),
+  .into-group[aria-hidden="false"] h3 {
+    animation: settle-copy .38s var(--rise);
+  }
+  .founderPage #chapters [aria-current],
+  :is(.filters, .resource-filters) button[aria-pressed="true"] {
+    border-bottom-color: transparent;
+    position: relative;
+  }
+  .founderPage #chapters [aria-current]::after,
+  :is(.filters, .resource-filters) button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--marker);
+    transform-origin: left;
+    animation: extend-rule .4s var(--rise);
+  }
+  .guide-name, .writing-card__copy, .company-row strong, .map-choices button span,
+  .resource-card__paper, .resource-card__action span, .guide-next .icon {
+    transition: translate .32s var(--rise), rotate .38s var(--rise);
+  }
+  .guide-list a:is(:hover, :focus-visible) .guide-name,
+  .writing-card:is(:hover, :focus-visible) .writing-card__copy,
+  .company-row summary:is(:hover, :focus-visible) strong,
+  .map-choices button:is(:hover, :focus-visible) span {
+    translate: .28em 0;
+  }
+  .resource-card:is(:hover, :focus-within) .resource-card__paper {
+    translate: 0 -.45rem;
+    rotate: -2deg;
+  }
+  .resource-card__action:is(:hover, :focus-visible) span { translate: .14em -.14em; }
+}

@@ -116,6 +116,10 @@ async function testStory(width, height) {
   await chapters.nth(2).tap();
   await advance(420);
   await chapters.nth(1).tap();
+  // A locator tap can scroll the timeline to the top, moving the story offscreen.
+  // Check the idle delay with the chapter visible, as in the keyboard test below.
+  await scroll("#about");
+  await at('.chapter[data-visible="true"]').waitFor({ state: "attached" });
   assert.equal(await at("#storyText").getAttribute("aria-live"), "polite");
   await checkResume(1);
   await advance(2700);

@@ -17,7 +17,7 @@ export default function About() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
       <p className="blog-doc__label">Personal notebook</p>
       <h1>
-        Cristian <span>Sanchez-Aguilera</span>
+        <span>Cristian</span> <em>Sanchez-Aguilera</em>
       </h1>
       <Notebook />
       <div className="blog-footer">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TitleEnding } from "@/components/site/TitleEnding";
 import { notFound } from "next/navigation";
 import { Arrow } from "@/components/monochrome/Mark";
 import { Newsletter } from "@/components/site/Newsletter";
@@ -58,7 +59,9 @@ export default async function FieldGuide({ params }: GuidePageProps) {
         <p className="blog-doc__label">
           Field guide {numberLabel(index)} · {guide.topic}
         </p>
-        <h1>{guide.title}</h1>
+        <h1>
+          <TitleEnding title={guide.title} ending={guide.ending} />
+        </h1>
         <ReadingProgress key={guide.id} id={"field-" + guide.id}>
           Cristian Sanchez-Aguilera · {time}
         </ReadingProgress>

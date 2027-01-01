@@ -41,7 +41,7 @@ export default function Businesses() {
       </section>
       <section className="project-index" id="projects">
         <p className="blog-doc__label">Project archive</p>
-        <h2>What I’ve worked on.</h2>
+        <h2>What I’ve <em>worked on.</em></h2>
         <BuildingBoard />
         <div className="blog-footer">
           <Link href="/about">How I build →</Link>

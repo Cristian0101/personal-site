@@ -3,6 +3,30 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
+// Keep reading text still. Animate headings, illustrations and lists as they arrive.
+const editorial = [
+  ".writing-card",
+  ".guide-list li",
+  ".rules-list li",
+  ".notebook .doc-section",
+  ".project-index",
+  ".resource-card",
+  ".premium-listing",
+  ".resource-next",
+  ".blog-body blockquote",
+  ".blog-body .motif",
+  ".field-body section",
+  ".field-exercise",
+  ".book-section",
+  ".book-final",
+  ".resource-section",
+  ".now-entry",
+  ".now-goal",
+  ".prose section",
+  ".founderPage .nextSteps",
+  ".guide-next",
+].join(",");
+
 // The router owns scrolling and history. Horizontal gestures belong to local controls.
 export function PageTransition({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -24,6 +48,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       ".origin-logo,.home .letterBody,.home .paths,.ecosystem-rail,.home .horizonRows > div,.home .essays";
     const observer = new IntersectionObserver(
       (entries) => {
+        let position = 0;
         for (const entry of entries) {
           if (entry.target.matches(illustrated)) {
             entry.target.toggleAttribute("data-in-view", entry.isIntersecting);
@@ -31,6 +56,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
           }
           if (!entry.isIntersecting) continue;
           observer.unobserve(entry.target);
+          if (entry.target.matches(editorial)) {
+            const item = entry.target as HTMLElement;
+            item.style.setProperty("--entry-delay", Math.min(position++, 4) * 65 + "ms");
+            item.setAttribute("data-entered", "");
+            continue;
+          }
           if (!matchMedia("(prefers-reduced-motion: reduce)").matches && fade?.playState !== "running")
             entry.target.animate(
               [
@@ -49,10 +80,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
       { rootMargin: "0px 0px -3% 0px" },
     );
     pane
-      .querySelectorAll(
-        illustrated +
-          ",[data-reveal],.timeline,.roots,.prose section+section,.book-section,.resource-section,.writing-index,.now-entry,.now-goal,.field-body section,.field-exercise,.guide-list li",
-      )
+      .querySelectorAll([illustrated, editorial, "[data-reveal]", ".timeline", ".roots"].join(","))
       .forEach((el) => observer.observe(el));
     return () => {
       observer.disconnect();

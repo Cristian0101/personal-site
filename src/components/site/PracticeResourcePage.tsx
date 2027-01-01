@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TitleEnding } from "@/components/site/TitleEnding";
 import Image from "next/image";
 import { ResourceDownloads } from "@/components/site/ResourceDownloads";
 import type { Resource } from "@/lib/resources";
@@ -36,7 +37,10 @@ export function PracticeResourcePage({ content }: { content: PracticePageContent
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Link href="/resources" className="blog-back">← All resources</Link>
       <p className="blog-doc__label">{content.label}</p>
-      <h1>{resource.title}</h1><p className="blog-doc__lede">{content.lede}</p>
+      <h1>
+        <TitleEnding title={resource.title} />
+      </h1>
+      <p className="blog-doc__lede">{content.lede}</p>
       <ResourceDownloads title={resource.title} pdf={resource.pdf} html={resource.html} images={resource.images} />
       <details className="resource-sheet-preview">
         <summary>Preview page 1 of the {resource.images.length}-page worksheet</summary>

@@ -22,7 +22,7 @@ export default function ResourcesPage() {
           <p className="blog-doc__label">Free resources</p>
           <a className="resource-index__note" href="#premium-heading">Playbooks ↓</a>
         </div>
-        <h1>Put the next step on paper.</h1>
+        <h1>Put the next step <em>on paper.</em></h1>
         <p className="blog-doc__lede">Five free tools to practice for an interview, plan your day or improve your outreach. No email required.</p>
       </header>
       <ResourcesLibrary />

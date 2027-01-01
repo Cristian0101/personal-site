@@ -106,10 +106,15 @@ export function Roadmap() {
           <Arrow dir="down" />
         </div>
         <div id="stage-detail" className="stage-detail">
+          <div className="stage-count" aria-hidden="true">
+            {numberLabel(active)} / {numberLabel(stages.length - 1)}
+            <span className="stage-track">
+              {stages.map(({ id }, index) => (
+                <span key={id} data-current={index === active} />
+              ))}
+            </span>
+          </div>
           <div key={stage.id} className="change-copy">
-            <div className="stage-count" aria-hidden="true">
-              {numberLabel(active)} &nbsp;/&nbsp; 06
-            </div>
             <h2 tabIndex={-1} ref={heading} aria-live="polite">
               {stage.heading}
             </h2>

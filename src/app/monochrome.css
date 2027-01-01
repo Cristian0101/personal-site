@@ -1740,7 +1740,7 @@ body:has(#reader[open]) {
   }
   :where(.mono) .contents-rail {
     top: 0;
-    background: var(--ivory);
+    background: var(--surface-card);
     margin: 0 calc(-1 * var(--edge));
     padding: 0 var(--edge);
     border-bottom: 1px solid #c8c6bf;
@@ -1772,7 +1772,7 @@ body:has(#reader[open]) {
     right: 0;
     max-height: 65svh;
     overflow: auto;
-    background: var(--ivory);
+    background: var(--surface-card);
     padding: 0.1rem var(--edge) 1.5rem;
     border-bottom: 1px solid #c8c6bf;
     gap: 0.1rem;
@@ -1934,7 +1934,7 @@ body:has(#reader[open]) {
 }
 .mono header nav a:is([aria-current], :hover, :focus-visible) {
   text-decoration: none;
-  color: #fcfcfc;
+  color: var(--charcoal);
 }
 .mono header nav a:is([aria-current], :hover, :focus-visible)::after {
   transform: scaleX(1);
@@ -2134,9 +2134,6 @@ body:has(.home, .founderPage) {
   .directory-intro {
     margin-block: 2rem;
   }
-}
-.mono.library-heading header {
-  border-bottom: 1px solid var(--line);
 }
 .mono.library-heading .preferences {
   margin-left: auto;
@@ -2696,7 +2693,7 @@ body:has(.home, .founderPage) {
   font-style: italic;
   font-display: swap;
 }
-.home-heading header::before,
+.site-heading header::before,
 .home .intro::after {
   content: "";
   position: absolute;
@@ -2741,16 +2738,16 @@ body:has(.home, .founderPage) {
   margin-left: -0.035em;
   color: var(--charcoal);
 }
-.intro h1 :is(span, em) {
+:is(.intro, .notebook) h1 :is(span, em) {
   display: block;
   width: fit-content;
 }
-.intro h1 em {
+:is(.intro, .notebook) h1 em {
   font: italic 400 15.95cqi/1 "Instrument Serif", "Times New Roman", serif;
   letter-spacing: -0.027em;
   margin-top: -0.16em;
 }
-.intro h1 em::after {
+:is(.intro, .notebook) h1 em::after {
   content: "";
   display: inline-block;
   width: .125em;
@@ -3068,7 +3065,7 @@ img[src^="/monochrome/logos/"] {
 .mono .customize :is([role="tab"], .theme-slider span) {
   color: var(--silver);
 }
-.mono .customize .is-active,
+.mono .customize [role="tab"][aria-selected="true"],
 .mono .customize .theme-slider .is-active {
   background: var(--charcoal);
   color: var(--bone);
@@ -3325,8 +3322,8 @@ img[src^="/monochrome/logos/"] {
 }
 @keyframes extend-rule { from { transform: scaleX(0); } }
 @media (prefers-reduced-motion: no-preference) {
-  .intro h1 span, .intro h1 em { animation: unfold-name .88s var(--rise) backwards; }
-  .intro h1 em { animation-delay: .11s; }
+  :is(.intro, .notebook) h1 :is(span, em) { animation: unfold-name .88s var(--rise) backwards; }
+  :is(.intro, .notebook) h1 em { animation-delay: .11s; }
   .hero-portrait-card { animation: uncover 1.04s var(--rise) .08s backwards; }
   .intro :is(.role, .bio, .actions), .ecosystem-panel[aria-hidden="false"] > * {
     animation: rise-in .64s var(--rise) backwards;
@@ -3334,7 +3331,7 @@ img[src^="/monochrome/logos/"] {
   .intro .role { animation-delay: .22s; }
   .intro .bio { animation-delay: .3s; }
   .intro .actions { animation-delay: .38s; }
-  .home-heading header::before, .home .intro::after { animation: extend-rule 1.1s var(--rise); }
+  .site-heading header::before, .home .intro::after { animation: extend-rule 1.1s var(--rise); }
   .ecosystem-rail button:is(:hover, :focus-visible) img { transform: translateY(-4px) rotate(-5deg); }
   .ecosystem-panel[aria-hidden="false"] > div { animation-delay: .08s; }
   .business-progress { animation: extend-rule var(--duration) linear backwards; }

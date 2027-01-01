@@ -1,6 +1,7 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  ending?: string;
   subtitle: string;
   date: string;
   readTime: string;
@@ -11,6 +12,7 @@ export const posts: BlogPost[] = [
   {
     slug: "take-a-walk-with-me",
     title: "I dropped out. Then I broke into tech at 19.",
+    ending: "at 19.",
     subtitle: "The unconventional path from overnight freight and direct sales to enterprise SaaS, founding GTM, and building Syntri.",
     date: "February 2026",
     readTime: "10 min read",

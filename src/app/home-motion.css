@@ -388,7 +388,7 @@
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
     }
-    body:has(.home) .site-end .name {
+    .site-end .name {
       animation: chapter-enter linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 85%;

@@ -22,7 +22,7 @@ export default function DailyChecklistPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Link href="/resources" className="blog-back">← All resources</Link>
       <p className="blog-doc__label">Free checklist / SDR &amp; BDR workday</p>
-      <h1>SDR/BDR Daily Operating Checklist</h1>
+      <h1>SDR/BDR Daily Operating <em>Checklist</em></h1>
       <p className="blog-doc__lede">Start with the right priorities. Do the outreach with context. Leave a clear next step.</p>
       <ResourceDownloads title={resource.title} pdf={resource.pdf} html={resource.html} images={resource.images} />
       <details className="resource-sheet-preview">

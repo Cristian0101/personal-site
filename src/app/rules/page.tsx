@@ -41,7 +41,7 @@ export default function RulesPage() {
       </Link>
 
       <p className="blog-doc__label">Rules</p>
-      <h1>29 Things I Know So Far</h1>
+      <h1>29 Things I Know <em>So Far</em></h1>
       <p className="blog-doc__lede">
         Principles collected from doing, failing, and paying attention. Updated as I learn.
       </p>

@@ -20,7 +20,7 @@ export default function Now() {
           <time dateTime="2026-12">December 2026</time>
         </div>
         <div className="now-mast">
-          <h1 id="now-title">Now.</h1>
+          <h1 id="now-title">Now<span>.</span></h1>
           <p>
             I want to know what happens <em>after you get hired.</em>
           </p>

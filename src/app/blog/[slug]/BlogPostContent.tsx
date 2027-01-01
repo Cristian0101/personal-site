@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TitleEnding } from "@/components/site/TitleEnding";
 import type { BlogPost } from "@/lib/posts";
 import { Newsletter } from "@/components/site/Newsletter";
 import { ReadingNext } from "@/components/site/ReadingNext";
@@ -71,7 +72,9 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
 
       <header>
         <p className="blog-doc__label">Origin</p>
-        <h1>{post.title}</h1>
+        <h1>
+          <TitleEnding title={post.title} ending={post.ending} />
+        </h1>
         <ReadingProgress id={post.slug}>
           {post.date} · {post.readTime}
         </ReadingProgress>

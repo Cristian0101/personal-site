@@ -22,7 +22,7 @@ export default function InterviewPrepScorecardPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <Link href="/resources" className="blog-back">← All resources</Link>
       <p className="blog-doc__label">Free worksheet / SDR &amp; BDR interviews</p>
-      <h1>Interview Prep Scorecard</h1>
+      <h1>Interview Prep <em>Scorecard</em></h1>
       <p className="blog-doc__lede">Know the role. Use your real experience. Leave your next practice session knowing what to work on.</p>
       <ResourceDownloads title={resource.title} pdf={resource.pdf} html={resource.html} images={resource.images} />
       <details className="resource-sheet-preview">

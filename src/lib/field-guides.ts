@@ -9,25 +9,35 @@ export const guides = [
     slug: "break-into-tech-sales",
     topic: "Getting hired",
     title: "How to break into tech sales without a degree",
+    ending: "without a degree",
   },
   {
     id: "quota",
     slug: "become-a-top-bdr",
     topic: "Prospecting",
     title: "How to become a top BDR",
+    ending: "a top BDR",
   },
-  { id: "ae", slug: "from-sdr-to-ae", topic: "Closing", title: "How to move from SDR to AE" },
+  {
+    id: "ae",
+    slug: "from-sdr-to-ae",
+    topic: "Closing",
+    title: "How to move from SDR to AE",
+    ending: "SDR to AE",
+  },
   {
     id: "business",
     slug: "first-paying-customer",
     topic: "Ownership",
     title: "How to find your first paying customer",
+    ending: "first paying customer",
   },
   {
     id: "future",
     slug: "beyond-2030",
     topic: "Working with AI",
     title: "Skills I’m betting on beyond 2030",
+    ending: "beyond 2030",
   },
 ] as const;
 

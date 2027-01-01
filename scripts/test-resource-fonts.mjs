@@ -24,9 +24,17 @@ try {
         document.documentElement.dataset.font = choice;
         await document.fonts.load(`400 20px "${family}"`);
         await document.fonts.ready;
-        return {overflow:document.documentElement.scrollWidth > innerWidth, family:getComputedStyle(document.querySelector('h1')).fontFamily, loaded:[...document.fonts].some(font => font.family.replaceAll('"','') === family && font.status === 'loaded')};
+        return {
+          overflow: document.documentElement.scrollWidth > innerWidth,
+          family: getComputedStyle(document.querySelector('.blog-doc__lede')).fontFamily,
+          headline: getComputedStyle(document.querySelector('h1')).fontFamily,
+          accent: getComputedStyle(document.querySelector('h1 em')).fontFamily,
+          loaded:[...document.fonts].some(font => font.family.replaceAll('"','') === family && font.status === 'loaded')
+        };
       }, {choice,family});
       assert.ok(result.family.includes(family) && result.loaded, `${choice}: actual font loaded`); checks++;
+      assert.match(result.headline, /^"?Newsreader"?[, ]/); checks++;
+      assert.match(result.accent, /^"?Instrument Serif"?[, ]/); checks++;
       assert.equal(result.overflow, false); checks++;
     }
     assert.deepEqual(outsideFonts, []); checks++;

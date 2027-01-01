@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Link from "next/link";
+import { TitleEnding } from "@/components/site/TitleEnding";
 import type { Metadata } from "next";
 import { Directory } from "@/components/monochrome/Directory";
 import { Arrow } from "@/components/monochrome/Mark";
@@ -106,7 +107,7 @@ export default function Letter() {
           <time dateTime="2026-12">{date}</time>
         </div>
         <h1 id="title">
-          {title.slice(0, title.lastIndexOf(" "))} <em>{title.slice(title.lastIndexOf(" ") + 1)}</em>
+          <TitleEnding title={title} />
         </h1>
         <p className="opening">{opening}</p>
         <p>{reflection}</p>

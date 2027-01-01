@@ -75,9 +75,6 @@
 body:has(.start-page, .now-page) {
   background: var(--ink);
 }
-.site-heading:has(+ .page-stage .start-page) {
-  border-bottom: 1px solid var(--line);
-}
 .path-intro,
 .guide-intro {
   padding-block: clamp(2.4rem, 4vw, 5rem);
@@ -118,7 +115,7 @@ body:has(.start-page, .now-page) {
   justify-content: space-between;
 }
 .map-heading {
-  border-block: 1px solid #585858;
+  border-block: 1px solid var(--line-strong);
   min-height: clamp(3.5rem, 4.25vw, 5.25rem);
 }
 .map-heading a,
@@ -155,7 +152,7 @@ body:has(.start-page, .now-page) {
   display: flex;
   flex-direction: column;
   padding: clamp(1rem, 2vw, 2.5rem) 2.6vw 2vw 0;
-  border-right: 1px solid #505050;
+  border-right: 1px solid var(--line-strong);
 }
 .mono .map-choices button {
   display: grid;
@@ -579,7 +576,7 @@ body:has(.start-page, .now-page) {
     margin-top: 0;
   }
   .stage-count {
-    display: none;
+    margin-bottom: 1rem;
   }
   .stage-actions {
     gap: 0.45rem 1.2rem;
