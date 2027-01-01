@@ -80,7 +80,7 @@
 .primary { position: relative; overflow: hidden; }
 .socials { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .page .socials h2 { font-size: 22px; margin: 0; }
-.socials div { display: flex; flex-wrap: wrap; gap: 6px; }
+.socials div { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .socials a {
   display: grid;
   place-items: center;
@@ -88,6 +88,14 @@
   height: 46px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
+}
+@media (max-width: 959px) {
+  .socials { flex-direction: column; margin-top: 28px; gap: 14px; }
+  .socials div { gap: 5px; }
+  .socials a { width: 44px; height: 44px; }
+}
+@media (max-width: 369px) {
+  .socials div { max-width: 202px; gap: 8px; }
 }
 @keyframes arrive { from { translate: 0 6px; } to { translate: 0; } }
 @media (min-width: 960px) {

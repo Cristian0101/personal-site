@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, EnvelopeSimple, GraduationCap, LinkedinLogo, TiktokLogo, XLogo, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowUpRight, EnvelopeSimple, GraduationCap, InstagramLogo, LinkedinLogo,
+  ThreadsLogo, TiktokLogo, XLogo, YoutubeLogo,
+} from "@phosphor-icons/react/dist/ssr";
 import { academy, amphivia, bldr, kovranta, northmark, outflow, syntri, type Platform } from "@/lib/platforms";
 import { profileLinks } from "@/lib/nav";
 import { Source } from "./source";
@@ -38,10 +41,21 @@ function Business({ brand, detail }: { brand: Platform; detail: string }) {
     icon={<Image alt="" src={brand.logo} width={26} height={26} unoptimized />} />;
 }
 
+function SubstackLogo({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M3 2h18v2H3zm0 4h18v2H3zm0 4h18v12l-9-5-9 5z" />
+    </svg>
+  );
+}
+
 const socials = [
   { label: "TikTok", href: "https://www.tiktok.com/@cristianvxi", Icon: TiktokLogo },
+  { label: "Instagram", href: "https://www.instagram.com/cristianvxi/", Icon: InstagramLogo },
   { label: "YouTube", href: "https://www.youtube.com/@cristianxvi", Icon: YoutubeLogo },
   { label: "LinkedIn", href: profileLinks.LinkedIn, Icon: LinkedinLogo },
+  { label: "Substack", href: "https://cristiansanchezxvi.substack.com/", Icon: SubstackLogo },
+  { label: "Threads", href: "https://www.threads.com/@cristianvxi", Icon: ThreadsLogo },
   { label: "X", href: profileLinks.X, Icon: XLogo },
 ];
 

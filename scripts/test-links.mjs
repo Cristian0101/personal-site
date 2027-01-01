@@ -13,8 +13,11 @@ const destinations = [
   "https://amphivia.app/",
   "https://app.kovranta.com/",
   "https://www.tiktok.com/@cristianvxi",
+  "https://www.instagram.com/cristianvxi/",
   "https://www.youtube.com/@cristianxvi",
   "https://linkedin.com/in/cristian-sanchez-aguilera",
+  "https://cristiansanchezxvi.substack.com/",
+  "https://www.threads.com/@cristianvxi",
   "https://x.com/CristianXIV",
   "/",
 ];
@@ -40,6 +43,11 @@ try {
     await page.waitForSelector('main[data-source="' + source + '"]');
     await page.evaluate(() => document.fonts.ready);
     const links = page.locator("main a");
+    const social = page.getByRole("navigation", { name: "Follow Cristian" }).getByRole("link");
+    assert.deepEqual(await social.evaluateAll((items) => items.map((item) => item.ariaLabel)),
+      ["TikTok", "Instagram", "YouTube", "LinkedIn", "Substack", "Threads", "X"]);
+    const rows = await social.evaluateAll((items) => new Set(items.map((item) => item.offsetTop)).size);
+    assert.equal(rows, width < 370 ? 2 : 1);
     assert.deepEqual(await links.evaluateAll((items) => items.map((a) => a.getAttribute("href"))), destinations);
     assert.ok(await links.evaluateAll((items) => items.every((a) =>
       a.offsetHeight >= 44 && a.offsetWidth >= 44 && a.referrerPolicy === "no-referrer"
