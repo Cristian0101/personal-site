@@ -12,6 +12,10 @@ const destinations = [
   "https://syntriai.com/",
   "https://amphivia.app/",
   "https://app.kovranta.com/",
+  "https://www.tiktok.com/@cristianvxi",
+  "https://www.youtube.com/@cristianxvi",
+  "https://linkedin.com/in/cristian-sanchez-aguilera",
+  "https://x.com/CristianXIV",
   "/",
 ];
 try {

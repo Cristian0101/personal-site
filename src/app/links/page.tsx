@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, EnvelopeSimple, GraduationCap } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, EnvelopeSimple, GraduationCap, LinkedinLogo, TiktokLogo, XLogo, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
 import { academy, amphivia, bldr, kovranta, northmark, outflow, syntri, type Platform } from "@/lib/platforms";
+import { profileLinks } from "@/lib/nav";
 import { Source } from "./source";
 import s from "./links.module.css";
 
@@ -37,6 +38,28 @@ function Business({ brand, detail }: { brand: Platform; detail: string }) {
     icon={<Image alt="" src={brand.logo} width={26} height={26} unoptimized />} />;
 }
 
+const socials = [
+  { label: "TikTok", href: "https://www.tiktok.com/@cristianvxi", Icon: TiktokLogo },
+  { label: "YouTube", href: "https://www.youtube.com/@cristianxvi", Icon: YoutubeLogo },
+  { label: "LinkedIn", href: profileLinks.LinkedIn, Icon: LinkedinLogo },
+  { label: "X", href: profileLinks.X, Icon: XLogo },
+];
+
+function Socials() {
+  return (
+    <nav aria-label="Follow Cristian" className={s.socials}>
+      <h2>Follow along</h2>
+      <div>
+        {socials.map(({ label, href, Icon }) => (
+          <a key={label} href={href} referrerPolicy="no-referrer" aria-label={label} title={label}>
+            <Icon size={24} aria-hidden />
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export default function Links() {
   return (
     <main id="main" className={s.page}>
@@ -48,24 +71,25 @@ export default function Links() {
           <Image className={s.photo} src="/monochrome/cristian-hero.webp" width={370} height={370}
             alt="" sizes="(max-width: 959px) 94px, 404px" loading="eager" />
           <h1>Cristian<br /><em>Sanchez-Aguilera</em></h1>
-          <p>Account executive and founder of Northmark.</p>
+          <p>Break into tech sales. Learn to win customers. Build a business of your own.</p>
         </div>
         <div>
           <nav className={s.offers} aria-label="Outflow">
-            <Card primary href={outflow.href} label="Start Outflow Free" detail="Five days to a tech sales starter kit."
+            <Card primary href={outflow.href} label="Start Outflow Free" detail="In five days, turn your experience into three résumé bullets, a recruiter message and an interview answer."
               icon={<Image src={outflow.logo} alt="" width={38} height={36} />} />
-            <Card href={academy} label="Explore Outflow Academy" detail="Paid training and live coaching"
+            <Card href={academy} label="Explore Outflow Academy" detail="Build your SDR profile and practice interviews with weekly group coaching. Paid program."
               icon={<GraduationCap size={26} aria-hidden />} />
-            <Card href="https://outflow.academy/#field-notes" label="Field Notes" detail="Free tech sales newsletter"
+            <Card href="https://outflow.academy/#field-notes" label="Get Field Notes" detail="Get hiring leads and interview tips for your first tech sales role. Free by email."
               icon={<EnvelopeSimple size={25} aria-hidden />} />
           </nav>
           <h2><Image src={northmark.logo} alt="" width={21} height={23} />Northmark businesses</h2>
           <nav className={s.businesses} aria-label="Northmark businesses">
-            <Business brand={bldr} detail="Turn sales insights into a business" />
-            <Business brand={syntri} detail="Plan your daily outreach" />
-            <Business brand={amphivia} detail="Find your next career move" />
-            <Business brand={kovranta} detail="Draft posts by voice · Early access" />
+            <Business brand={bldr} detail="Turn problems you hear on sales calls into an offer you can sell." />
+            <Business brand={syntri} detail="Know who to call today and what to say based on what changed." />
+            <Business brand={amphivia} detail="Match your experience to a role and see what your résumé needs to prove." />
+            <Business brand={kovranta} detail="Talk through your week and get draft posts in your own voice. Early access." />
           </nav>
+          <Socials />
           <Link prefetch={false} href="/" className={s.home} referrerPolicy="no-referrer">
             <Image src="/monochrome/cs.svg" width={27} height={18} alt="" /> My website
           </Link>
