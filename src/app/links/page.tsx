@@ -1,0 +1,76 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { ArrowUpRight, EnvelopeSimple, GraduationCap } from "@phosphor-icons/react/dist/ssr";
+import { academy, amphivia, bldr, kovranta, northmark, outflow, syntri, type Platform } from "@/lib/platforms";
+import { Source } from "./source";
+import s from "./links.module.css";
+
+const title = "Cristian Sanchez-Aguilera | Outflow and Northmark";
+const description = "Start Outflow Free, explore Academy, read Field Notes and see what I’m building at Northmark.";
+export const metadata: Metadata = {
+  title, description,
+  alternates: { canonical: "/links" },
+  openGraph: { title, description, url: "/links" },
+  twitter: { card: "summary", title, description },
+  referrer: "no-referrer",
+};
+
+function Card({ href, label, detail, icon, primary = false }: {
+  href: string;
+  label: string;
+  detail: string;
+  icon: React.ReactNode;
+  primary?: boolean;
+}) {
+  return (
+    <a className={primary ? s.primary : s.card} href={href} referrerPolicy="no-referrer">
+      {icon}
+      <span>{label}<small>{detail}</small></span>
+      <ArrowUpRight size={19} aria-hidden />
+    </a>
+  );
+}
+
+function Business({ brand, detail }: { brand: Platform; detail: string }) {
+  return <Card href={brand.href} label={brand.name} detail={detail}
+    icon={<Image alt="" src={brand.logo} width={26} height={26} unoptimized />} />;
+}
+
+export default function Links() {
+  return (
+    <main id="main" className={s.page}>
+      <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/newsreader-5611c55482296524-s.p.woff2" />
+      <link rel="preload" as="font" type="font/woff2" crossOrigin="anonymous" href="/fonts/newsreader-4b9bb515ce6d026f-s.p.woff2" />
+      <Source />
+      <div className={s.spread}>
+        <div className={s.profile}>
+          <Image className={s.photo} src="/monochrome/cristian-hero.webp" width={370} height={370}
+            alt="" sizes="(max-width: 959px) 94px, 404px" loading="eager" />
+          <h1>Cristian<br /><em>Sanchez-Aguilera</em></h1>
+          <p>Account executive and founder of Northmark.</p>
+        </div>
+        <div>
+          <nav className={s.offers} aria-label="Outflow">
+            <Card primary href={outflow.href} label="Start Outflow Free" detail="Five days to a tech sales starter kit."
+              icon={<Image src={outflow.logo} alt="" width={38} height={36} />} />
+            <Card href={academy} label="Explore Outflow Academy" detail="Paid training and live coaching"
+              icon={<GraduationCap size={26} aria-hidden />} />
+            <Card href="https://outflow.academy/#field-notes" label="Field Notes" detail="Free tech sales newsletter"
+              icon={<EnvelopeSimple size={25} aria-hidden />} />
+          </nav>
+          <h2><Image src={northmark.logo} alt="" width={21} height={23} />Northmark businesses</h2>
+          <nav className={s.businesses} aria-label="Northmark businesses">
+            <Business brand={bldr} detail="Turn sales insights into a business" />
+            <Business brand={syntri} detail="Plan your daily outreach" />
+            <Business brand={amphivia} detail="Find your next career move" />
+            <Business brand={kovranta} detail="Draft posts by voice · Early access" />
+          </nav>
+          <Link prefetch={false} href="/" className={s.home} referrerPolicy="no-referrer">
+            <Image src="/monochrome/cs.svg" width={27} height={18} alt="" /> My website
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
+}
