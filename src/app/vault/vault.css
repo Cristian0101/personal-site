@@ -384,7 +384,14 @@ body:has(.vault) {
     letter-spacing: -0.01em;
     padding-block: 11px;
   }
-  .nm-bar nav a:last-child,
+  .nm-bar nav {
+    gap: 14px;
+    white-space: nowrap;
+  }
+  .nm-bar nav a[href="/links"] {
+    min-width: 44px;
+    justify-content: center;
+  }
   .nm-bar nav a:first-child {
     display: none;
   }
@@ -1207,6 +1214,11 @@ body:has(.nm-modal[open]) {
   .nm-query [role="status"] {
     font-size: 12px;
     padding-inline: 7px;
+  }
+}
+@media (max-width: 480px) {
+  .nm-bar .nm-surname {
+    display: none;
   }
 }
 @media (max-width: 365px) {

@@ -1,11 +1,14 @@
 /* Publication navigation */
 .mono header nav a[href="/vault"] {
-  --vault-halo: #4587ff47;
   justify-content: center;
   gap: 0.48em;
   padding: 0.55em 1.05em;
-  border: 1px solid #192844;
   border-radius: 999px;
+  white-space: nowrap;
+}
+:is(.mono header nav a[href="/vault"], a.vault-launch) {
+  --vault-halo: #4587ff47;
+  border: 1px solid #192844;
   background: #0c1018;
   color: #f4f8ff;
   box-shadow:
@@ -13,23 +16,23 @@
     inset 0 -5px 13px #4587ff2b,
     0 2px 6px #05060924,
     0 3px 20px var(--vault-halo);
-  white-space: nowrap;
 }
-.mono header nav a[href="/vault"] svg {
+:is(.mono header nav a[href="/vault"], a.vault-launch) svg {
   color: #a9ceff;
   filter: drop-shadow(0 0 5px #4587ff88);
 }
 .mono header nav a[href="/vault"]::after {
   display: none;
 }
-.mono header nav a[href="/vault"]:is(:hover, :focus-visible) {
+:is(.mono header nav a[href="/vault"], a.vault-launch):is(:hover, :focus-visible) {
   --vault-halo: #4587ff73;
   background: #121e34;
+  border-color: #355482;
   outline-color: #215aa8;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .mono header nav a[href="/vault"] {
-    transition: box-shadow 220ms ease, background-color 220ms ease;
+  :is(.mono header nav a[href="/vault"], a.vault-launch) {
+    transition: box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
   }
 }
 @media (max-width: 760px) {
@@ -41,23 +44,33 @@
   }
 }
 @media (max-width: 760px) and (scripting: enabled) {
-  /* Keep the same Vault link reachable while the rest of the menu is closed. */
+  /* Keep Links and The Vault reachable while the rest of the menu is closed. */
   :is(.home-heading, .letter-heading) .toggle {
     order: 1;
   }
   :is(.home-heading, .letter-heading) .toggle[aria-expanded="false"] + nav {
     display: flex;
+    flex-direction: row;
+    gap: clamp(8px, 4vw, 20px);
     position: static;
-    margin: 0 12px 0 auto;
+    margin: 0 8px 0 auto;
     padding: 0;
     box-shadow: none;
   }
-  :is(.home-heading, .letter-heading) .toggle[aria-expanded="false"] + nav a:not([href="/vault"]) {
+  :is(.home-heading, .letter-heading) .toggle[aria-expanded="false"] + nav a:not([href="/vault"], [href="/links"]) {
     display: none;
   }
-  :is(.home-heading, .letter-heading) .toggle[aria-expanded="false"] + nav a[href="/vault"] {
+  :is(.home-heading, .letter-heading) .toggle[aria-expanded="false"] + nav a {
     min-height: 44px;
     font-size: 1rem;
+  }
+  .mono .toggle[aria-expanded="false"] + nav a[href="/links"] {
+    min-width: 44px;
+    justify-content: center;
+    border: 0;
+  }
+  .mono .toggle[aria-expanded="false"] + nav a[href="/vault"] {
+    padding-inline: clamp(10px, 4vw, 17px);
   }
 }
 @media (min-width: 761px) {
@@ -69,6 +82,10 @@
   }
 }
 @media (min-width: 761px) and (max-width: 1040px) {
+  :is(.home-heading, .letter-heading) #nav {
+    gap: 1.75vw;
+    font-size: min(1em, 1.9vw);
+  }
   .library-heading #nav {
     gap: 1.7vw;
     font-size: min(1em, 1.78vw);

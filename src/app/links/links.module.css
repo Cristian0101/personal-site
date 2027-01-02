@@ -42,6 +42,11 @@
 .card > svg:first-child { color: var(--olive); }
 .page small { display: block; font: 400 14px/1.4 var(--font-inter); letter-spacing: -.015em; margin-top: 4px; color: var(--silver); }
 .primary small { color: #ecece1; }
+.offers .card[href="/vault"] {
+  font: 600 clamp(20px, 5.5vw, 25px)/1.15 var(--display);
+  padding-block: 20px;
+}
+.offers .card[href="/vault"] small { color: #c5d4ec; }
 .page h2 { display: flex; gap: 10px; align-items: center; margin: 32px 0 16px; font: 600 25px/1 var(--display); letter-spacing: -.035em; }
 .businesses .card { padding-block: 13px; }
 .home { display: flex; align-items: center; gap: 10px; margin: 18px auto 0; width: fit-content; min-height: 46px; font-size: 14px; }

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import {
   ArrowUpRight, EnvelopeSimple, FacebookLogo, GraduationCap, LinkedinLogo,
-  ThreadsLogo, TiktokLogo, XLogo, YoutubeLogo,
+  SquaresFour, ThreadsLogo, TiktokLogo, XLogo, YoutubeLogo,
 } from "@phosphor-icons/react/dist/ssr";
 import { academy, amphivia, bldr, kovranta, northmark, outflow, syntri, type Platform } from "@/lib/platforms";
 import { profileLinks } from "@/lib/nav";
@@ -28,7 +28,8 @@ function Card({ href, label, detail, icon, primary = false }: {
   primary?: boolean;
 }) {
   return (
-    <a className={primary ? s.primary : s.card} href={href} referrerPolicy="no-referrer">
+    <a className={primary ? s.primary : href === "/vault" ? `${s.card} vault-launch` : s.card}
+      href={href} referrerPolicy="no-referrer">
       {icon}
       <span>{label}<small>{detail}</small></span>
       <ArrowUpRight size={19} aria-hidden />
@@ -112,7 +113,8 @@ export default function Links() {
           <nav className={s.offers} aria-label="Outflow">
             <Card primary href={outflow.href} label="Start Outflow Free" detail="In five days, turn your experience into three résumé bullets, a recruiter message and an interview answer."
               icon={<Image src={outflow.logo} alt="" width={38} height={36} />} />
-            <Card href="/vault" label="Free Resources" detail="Browse visual guides, scripts and tools for tech sales and AI." icon={<Image src={northmark.logo} alt="" width={24} height={26} />} />
+            <Card href="/vault" label="The Vault" detail="Free visual guides and practice for tech sales and AI."
+              icon={<SquaresFour size={27} weight="bold" aria-hidden />} />
             <Card href={academy} label="Explore Outflow Academy" detail="Build your SDR profile and practice interviews with weekly group coaching. Paid program."
               icon={<GraduationCap size={26} aria-hidden />} />
             <Card href="https://outflow.academy/#field-notes" label="Get Field Notes" detail="Get hiring leads and interview tips for your first tech sales role. Free by email."

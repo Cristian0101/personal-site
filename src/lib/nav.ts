@@ -11,6 +11,7 @@ export const primarySections = [
   { label: "Northmark", href: "/northmark" },
   { label: "Origin", href: "/#origin" },
   { label: "Resources", href: "/#resources" },
+  { label: "Links", href: "/links" },
   { label: "The Vault", href: "/vault" },
 ];
 
@@ -21,6 +22,7 @@ export const librarySections = [
   { label: "Businesses", href: "/businesses" },
   { label: "Origin", href: "/blog" },
   { label: "Resources", href: "/resources" },
+  { label: "Links", href: "/links" },
 ];
 
 export const moreSections = [

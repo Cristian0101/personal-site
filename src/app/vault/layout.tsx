@@ -9,7 +9,7 @@ export default function Vault({ children }: { children: React.ReactNode }) {
   return (
     <main className="vault" id="main">
       <header className="nm-bar">
-        <Link href="/" className="nm-brand">
+        <Link href="/" className="nm-brand" aria-label="Cristian Sanchez-Aguilera, home">
           <Image
             src="/vault/cristian-office.webp"
             alt="Cristian Sanchez-Aguilera in New York"
@@ -17,7 +17,7 @@ export default function Vault({ children }: { children: React.ReactNode }) {
             height={52}
             unoptimized
           />
-          <span>Cristian Sanchez-Aguilera</span>
+          <span>Cristian<span className="nm-surname"> Sanchez-Aguilera</span></span>
         </Link>
         <nav aria-label="Vault">
           <Link href="/vault">The Vault</Link>
@@ -27,7 +27,7 @@ export default function Vault({ children }: { children: React.ReactNode }) {
           <Link href="/vault#packs">
             Free packs <span aria-hidden>↗</span>
           </Link>
-          <Link href="/links">All links</Link>
+          <Link href="/links">Links</Link>
         </nav>
       </header>
       <Filters>{children}</Filters>

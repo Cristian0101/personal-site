@@ -6,6 +6,7 @@ assert.equal(new URL(base).hostname, "127.0.0.1");
 const browser = await chromium.launch();
 const destinations = [
   "https://outflow.academy/free",
+  "/vault",
   "https://outflow.academy/academy",
   "https://outflow.academy/#field-notes",
   "https://bldr.academy/",
@@ -61,6 +62,21 @@ try {
       assert.ok(await link.evaluate((a) => a === document.activeElement && getComputedStyle(a).outlineStyle !== "none"));
     }
     assert.deepEqual(errors, []);
+    const vault = page.getByRole("link", { name: /^The Vault/ });
+    assert.equal(await vault.getAttribute("href"), "/vault");
+    if (width === 390 || width === 1440) {
+      await page.goto(base + "/");
+      const top = page.getByRole("navigation", { name: "Primary" });
+      await top.getByRole("link", { name: "Links", exact: true }).click();
+      await page.waitForURL(base + "/links");
+      await vault.click();
+      await page.waitForURL(base + "/vault");
+      await page.getByRole("navigation", { name: "Vault" })
+        .getByRole("link", { name: "Links", exact: true }).click();
+      await page.waitForURL(base + "/links");
+      await vault.waitFor();
+      assert.deepEqual(errors, []);
+    }
     await page.close();
     console.log("Passed links at", width);
   }
