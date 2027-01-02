@@ -169,6 +169,7 @@
   }
   .library-heading #nav {
     gap: min(2vw, 2.5rem);
+    font-size: min(1em, 1.78vw);
   }
 }
 @media (min-width: 761px) and (max-width: 1040px) {
@@ -178,10 +179,6 @@
   }
   .library-heading #nav {
     gap: 1.7vw;
-    font-size: min(1em, 1.78vw);
-  }
-  .library-heading .customize__trigger span:last-child {
-    display: none;
   }
 }
 .plan-links,

@@ -2135,6 +2135,9 @@ body:has(.home, .founderPage) {
     margin-block: 2rem;
   }
 }
+.library-heading {
+  container: library-bar / inline-size;
+}
 .mono.library-heading .preferences {
   margin-left: auto;
   position: relative;
@@ -2148,7 +2151,8 @@ body:has(.home, .founderPage) {
   gap: 0.55em;
 }
 .customize__mark {
-  font: italic 1.5rem var(--book);
+  font: italic min(1.5rem, 34px) var(--book);
+  white-space: nowrap;
 }
 .customize__panel {
   position: absolute;
@@ -2223,7 +2227,7 @@ body:has(.home, .founderPage) {
   background: #fcfcfc;
   color: #030303;
 }
-@media (max-width: 1040px) {
+@container library-bar (width <= 1040px) or (width < 65rem) {
   .mono .customize__trigger span:last-child {
     display: none;
   }
@@ -2259,7 +2263,7 @@ body:has(.home, .founderPage) {
   }
   .library-heading .toggle[aria-expanded="false"] + nav [aria-current] {
     display: flex;
-    font-size: 1rem;
+    font-size: min(1rem, 5.5vw);
     border: 0;
   }
 }
@@ -3205,6 +3209,11 @@ img[src^="/monochrome/logos/"] {
   background-color: var(--olive);
   height: 2px;
 }
+/* Keep the line below wrapped link text, even in a tall tap target. */
+.mono :is(.work-note, .ecosystem, .workHead, .directory-intro) .underline { padding-block: .18em; }
+.mono :is(.work-note, .ecosystem, .workHead, .directory-intro) .underline::after {
+  bottom: max(0px, 22px - .82em);
+}
 .ecosystem-rail {
   display: grid;
   grid-template-columns: repeat(5, minmax(0,1fr));
@@ -3283,14 +3292,19 @@ img[src^="/monochrome/logos/"] {
   .mono .intro .actions a { font-size: clamp(.89rem, 4vw, 1.12rem); }
   .mono.home .intro .role { font-size: clamp(1.1rem, 4.8vw, 1.4rem); }
   .hero-eyebrow { letter-spacing: .10em; }
+  .mono.home .lesson h3 { font-size: clamp(1.95rem, 7vw, 2.7rem); }
+}
+
+/* The five logo/name pairs need room relative to the reader's text size. */
+@container publication (width <= 760px) or (width < 42rem) {
   .work-intro, .ecosystem-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .work-note, .ecosystem-panel > div { padding: 0; border: 0; }
-  .mono .work-intro h2 { font-size: clamp(2.55rem, 11.5vw, 4rem); }
+  .mono .work-intro h2 { font-size: min(14.5cqi, clamp(2.55rem, 11.5cqi, 4rem)); }
   .mono .ecosystem-rail button {
     flex-direction: column;
     gap: .64em;
     padding: .5rem 0 .85rem;
-    font-size: clamp(.7rem, 3.08vw, 1rem);
+    font-size: clamp(.7rem, 3.08cqi, 1rem);
     letter-spacing: -.03em;
   }
   .ecosystem-rail button + button::before { display: none; }
@@ -3299,12 +3313,13 @@ img[src^="/monochrome/logos/"] {
   .mono .business-buttons { gap: 0; }
   .mono .ecosystem-panel h3 { text-wrap: pretty; }
   .mono .ecosystem-panel { padding-block: 1.6rem; align-self: start; align-content: start; }
-  .mono.home .lesson h3 { font-size: clamp(1.95rem, 7vw, 2.7rem); }
   .mono .consult { flex-wrap: wrap; gap: .35rem; }
+  .mono .consult p { max-width: 35em; }
 }
 @container publication (width < 19rem) {
   .ecosystem-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mono .ecosystem-rail button { flex-direction: row; font-size: .84rem; }
+  .mono .ecosystem-rail button { gap: .35em; font-size: .84rem; }
+  .ecosystem-rail img { width: 1.7em; height: 1.7em; }
   .ecosystem-rail button:last-child { grid-column: 1 / -1; }
 }
 

@@ -26,6 +26,33 @@ async function checkBrands(page) {
   );
 }
 
+// An enlarged label can overlap its neighbor even before the page starts scrolling.
+async function checkWorkFit(page, width, selector) {
+  for (const scale of [100, 150, 200]) {
+    const zoom = await page.addStyleTag({ content: `html{font-size:${scale}%!important}` });
+    const context = `${selector} at ${width}px and ${scale}% text`;
+    const result = await page.locator(selector).evaluate((work) => {
+      const tabs = [...work.querySelectorAll('[role="tab"]')];
+      const clipped = tabs.filter((tab) => {
+        const bounds = tab.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(tab);
+        return [...range.getClientRects()].some(
+          (rect) => rect.left < bounds.left - 0.5 || rect.right > bounds.right + 0.5,
+        );
+      });
+      return {
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        workOverflow: work.scrollWidth - work.clientWidth,
+        count: tabs.length,
+        clipped: clipped.map((tab) => tab.textContent),
+      };
+    });
+    assert.deepEqual(result, { overflow: 0, workOverflow: 0, count: 5, clipped: [] }, context);
+    await zoom.evaluate((style) => style.remove());
+  }
+}
+
 const browser = await chromium.launch();
 try {
   for (const width of [1440, 390, 320, 375, 430, 768, 991, 1024, 1280, 1586]) {
@@ -49,6 +76,7 @@ try {
     assert.equal(await at(".paths button").first().getAttribute("aria-pressed"), "true");
     assert.equal(await at(".paths button").count(), 6);
     await checkBrands(page);
+    await checkWorkFit(page, width, "#work");
     assert.equal(await at(".business-play").isVisible(), false);
     assert.equal(await at(".intro h1 span").evaluate((el) => getComputedStyle(el).animationName), "none");
     const stages = ["first-job", "interviews", "bdr", "ae", "business", "growth"];
@@ -147,13 +175,14 @@ try {
         console.log(await at("#free-tools").boundingBox(), page.url());
         throw error;
       });
-    if ([320, 390, 1440].includes(width)) {
+    if ([320, 390, 768, 1440].includes(width)) {
       for (const url of ["/businesses", "/northmark"]) {
         await page.goto(base + url);
         await page.evaluate(() => document.fonts.ready);
         await checkBrands(page);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         if (url === "/businesses") {
+          await checkWorkFit(page, width, ".business-main");
           await at("#projects").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
           assert.ok(await at(".skip").evaluate((el) => el.getBoundingClientRect().bottom <= 0));
           if (process.env.SHOTS) {
