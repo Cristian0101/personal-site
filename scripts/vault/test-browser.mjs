@@ -109,7 +109,7 @@ try {
       assert.equal(await cards.count(), 1);
       await query.fill("deadend-fixture");
       await p.getByText("Nothing matched.", { exact: false }).waitFor();
-      await btn("Clear filters ×").click();
+      await btn("Reset filters").click();
       assert.equal(await cards.count(), editions.length);
       await p.getByLabel("Format", { exact: true }).selectOption("Carousel");
       assert.equal(
@@ -129,6 +129,58 @@ try {
         "keyboard, search, filters, Back, recovery, focus",
       );
     }
+  // Option labels and Reset should never move the filters or the first row.
+  for (const w of [320, 1081]) {
+    await width(w);
+    await go("/vault");
+    const positions = () =>
+      p
+        .locator(".nm-search, .nm-picker, .nm-grid")
+        .evaluateAll((nodes) =>
+          nodes.map((node) => [
+            node.offsetLeft,
+            node.offsetTop,
+            node.offsetWidth,
+          ]),
+        );
+    const before = await positions();
+    for (const [name, motion] of [
+      ["Tech Sales", "no-preference"],
+      ["Self Improvement", "reduce"],
+    ]) {
+      await p.emulateMedia({ reducedMotion: motion });
+      const moving = await btn(name).evaluate(async (button) => {
+        button.click();
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        return [".nm-indicator", ".nm-card"].map(
+          (selector) =>
+            document.querySelector(selector).getAnimations().length > 0,
+        );
+      });
+      assert.deepEqual(moving, [motion !== "reduce", motion !== "reduce"]);
+      assert.deepEqual(await positions(), before);
+    }
+    await btn("Reset filters").click();
+    await p.getByLabel("Objective", { exact: true }).click();
+    await p.keyboard.press("ArrowDown");
+    await p.keyboard.press("Enter");
+    assert.equal(
+      await p.getByLabel("Objective", { exact: true }).inputValue(),
+      "Book meetings",
+    );
+    await p.getByLabel("Format", { exact: true }).click();
+    await p.keyboard.press("Escape");
+    assert.equal(
+      await p.getByLabel("Format", { exact: true }).inputValue(),
+      "",
+    );
+    await size();
+    console.log(
+      "PASS stable controls, menu keyboard and motion preferences",
+      w,
+    );
+  }
   for (const w of [320, 390, 430, 768]) {
     const page = await browser.newPage({
       hasTouch: true,
