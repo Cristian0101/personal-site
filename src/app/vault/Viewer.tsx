@@ -7,6 +7,8 @@ import {
   ArrowRight,
   ArrowsOutSimple,
   DownloadSimple,
+  MagnifyingGlassMinus,
+  MagnifyingGlassPlus,
   X,
 } from "@phosphor-icons/react";
 import { LibraryLink } from "./Filters";
@@ -47,6 +49,7 @@ export function Viewer({
     }
   }
   const [failed, setFailed] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<[number, number] | null>(null);
   const current = slides[index],
@@ -153,9 +156,28 @@ export function Viewer({
             ref={dialog}
             aria-label="Full-size artwork"
             className="nm-modal"
+            data-zoomed={zoomed}
+            onClose={() => {
+              setZoomed(false);
+              dialog.current?.scrollTo(0, 0);
+            }}
           >
             <div className="nm-modalbar">
               {nav}
+              <button
+                className="nm-zoom"
+                aria-label={zoomed ? "Fit to screen" : "Zoom to original size"}
+                onClick={() => {
+                  setZoomed(!zoomed);
+                  dialog.current?.scrollTo(0, 0);
+                }}
+              >
+                {zoomed ? (
+                  <MagnifyingGlassMinus size={22} aria-hidden />
+                ) : (
+                  <MagnifyingGlassPlus size={22} aria-hidden />
+                )}
+              </button>
               <button
                 aria-label="Close full size"
                 onClick={() => dialog.current?.close()}

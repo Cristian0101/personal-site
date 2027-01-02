@@ -304,10 +304,15 @@ try {
     assert.equal(await p.evaluate(() => window.lastShare.url), live + path);
     await p.locator(".nm-slide").click();
     assert(await p.getByRole("dialog").isVisible());
+    const modal = p.getByRole("dialog");
+    assert(await modal.evaluate((el) => el.scrollWidth === el.clientWidth));
+    await btn("Zoom to original size").click();
     assert.equal(
       await p.locator("dialog img").evaluate((x) => x.offsetWidth),
       1080,
     );
+    await btn("Fit to screen").click();
+    assert(await modal.evaluate((el) => el.scrollWidth === el.clientWidth));
     await p.keyboard.press("Escape");
 
     const brandColour =

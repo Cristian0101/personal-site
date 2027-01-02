@@ -31,7 +31,8 @@ body:has(.vault) {
   color-scheme: dark;
   max-width: 1900px;
   margin: auto;
-  padding: 0 var(--edge);
+  padding: env(safe-area-inset-top) max(var(--edge), env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(var(--edge), env(safe-area-inset-left));
   overflow-wrap: anywhere;
   isolation: isolate;
   position: relative;
@@ -664,11 +665,13 @@ body:has(.nm-modal[open]) {
   overflow: hidden;
 }
 .nm-modal {
+  --viewer-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
   margin: auto;
-  max-height: 100dvh;
-  max-width: 100vw;
-  width: fit-content;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  width: min(1080px, var(--viewer-width));
+  max-width: 100%;
   overflow: auto;
+  overscroll-behavior: contain;
   background: #080b12;
   padding: 0;
   border: none;
@@ -676,21 +679,31 @@ body:has(.nm-modal[open]) {
 }
 .nm-modal img {
   max-width: none;
-  width: 1080px;
+  width: 100%;
+  height: auto;
   display: block;
+}
+.nm-modal[data-zoomed="true"] img {
+  width: 1080px;
 }
 .nm-modalbar {
   position: sticky;
   top: 0;
   left: 0;
-  max-width: 100vw;
-  justify-content: space-between;
-  padding: 8px 15px;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px clamp(7px, 2.5vw, 15px);
   background: #05070df5;
 }
 .nm-modalbar .nm-pager {
+  margin-right: auto;
   padding: 0;
-  gap: 9px;
+  gap: clamp(5px, 2vw, 9px);
+}
+@media (min-width: 1080px) {
+  .nm-modalbar .nm-zoom {
+    display: none;
+  }
 }
 .nm-modal::backdrop {
   background: #010307ec;
@@ -1022,6 +1035,9 @@ body:has(.nm-modal[open]) {
   background: transparent;
   border: 0;
   font-size: 16px;
+}
+/* The search field and its icon share the focus ring on .nm-query. */
+.nm-query input:focus-visible {
   outline: 0;
 }
 .nm-query input::placeholder {
@@ -1078,7 +1094,7 @@ body:has(.nm-modal[open]) {
   border: 0;
   border-radius: 10px;
   padding: 0 42px 0 50px;
-  font: 500 15px/1.4 var(--display);
+  font: 500 16px/1.4 var(--display);
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
@@ -1189,9 +1205,6 @@ body:has(.nm-modal[open]) {
   .nm-picker:nth-child(2)::before {
     display: none;
   }
-  .nm-picker select {
-    font-size: 16px;
-  }
   .nm-clear span {
     display: none;
   }
@@ -1202,8 +1215,7 @@ body:has(.nm-modal[open]) {
 }
 @media (max-width: 525px) {
   .nm-picker select {
-    padding-inline: 11px 28px;
-    font-size: 14px;
+    padding-inline: 8px 26px;
   }
   .nm-picker svg:first-child {
     display: none;
