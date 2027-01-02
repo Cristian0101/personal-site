@@ -112,6 +112,7 @@ export default function Links() {
           <nav className={s.offers} aria-label="Outflow">
             <Card primary href={outflow.href} label="Start Outflow Free" detail="In five days, turn your experience into three résumé bullets, a recruiter message and an interview answer."
               icon={<Image src={outflow.logo} alt="" width={38} height={36} />} />
+            <Card href="/vault" label="Free Resources" detail="Explore the Northmark Vault for tech sales and AI tools." icon={<Image src={northmark.logo} alt="" width={24} height={26} />} />
             <Card href={academy} label="Explore Outflow Academy" detail="Build your SDR profile and practice interviews with weekly group coaching. Paid program."
               icon={<GraduationCap size={26} aria-hidden />} />
             <Card href="https://outflow.academy/#field-notes" label="Get Field Notes" detail="Get hiring leads and interview tips for your first tech sales role. Free by email."

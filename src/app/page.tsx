@@ -29,6 +29,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
       />
       <HeroShowcase />
+      <Link href="/vault" className="section rule"
+        style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBlock: "1.25rem", gap: "1rem" }}>
+        <span>Northmark Vault</span>
+        <span className="underline">Free Resources <Arrow dir="right" /></span>
+      </Link>
       <Story />
       <section className="section letter daylight" id="outflow" aria-labelledby="outTitle">
         <div className="eyebrow">Why Outflow</div>
