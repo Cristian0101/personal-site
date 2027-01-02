@@ -1,4 +1,7 @@
 /* Publication navigation */
+:is(.home-heading, .letter-heading) {
+  container: masthead / inline-size;
+}
 .mono header nav a[href="/vault"] {
   justify-content: center;
   gap: 0.48em;
@@ -23,6 +26,66 @@
 }
 .mono header nav a[href="/vault"]::after {
   display: none;
+}
+.home .intro::after {
+  content: none;
+}
+.home .vault-launch {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: clamp(16px, 1.7vw, 30px);
+  margin-inline: max(var(--edge), env(safe-area-inset-left)) max(var(--edge), env(safe-area-inset-right));
+  border-radius: 18px;
+  padding: clamp(20px, 1.8vw, 32px) clamp(22px, 2.5vw, 44px);
+  font-size: clamp(1rem, 1.16vw, 1.25rem);
+  letter-spacing: -0.02em;
+}
+.home .vault-launch > span:first-of-type {
+  color: #c5d4ec;
+  line-height: 1.4;
+}
+.home .vault-launch strong {
+  display: block;
+  color: #f4f8ff;
+  font: 600 clamp(1.6rem, 2.35vw, 2.75rem)/1.1 var(--display);
+  letter-spacing: -0.035em;
+  margin-bottom: 5px;
+}
+.home .vault-action {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  color: #a9ceff;
+  font-size: 1.05em;
+}
+@container publication (width < 19rem) {
+  .home a.vault-launch {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+  }
+  .home .vault-launch > svg {
+    display: none;
+  }
+  .home .vault-launch .vault-action {
+    grid-column: 1;
+  }
+}
+@media (max-width: 760px) {
+  .home .vault-launch {
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    padding: 20px 16px;
+    font-size: 0.9375rem;
+  }
+  .home .vault-launch > svg {
+    width: 25px;
+    height: 25px;
+    align-self: start;
+    margin-top: 2px;
+  }
+  .home .vault-action {
+    grid-column: 2;
+  }
 }
 :is(.mono header nav a[href="/vault"], a.vault-launch):is(:hover, :focus-visible) {
   --vault-halo: #4587ff73;
@@ -71,6 +134,33 @@
   }
   .mono .toggle[aria-expanded="false"] + nav a[href="/vault"] {
     padding-inline: clamp(10px, 4vw, 17px);
+  }
+  /* At large text sizes, give the shortcuts their own row. */
+  @container masthead (width < 19rem) {
+    .mono header {
+      flex-wrap: wrap;
+      height: auto;
+      min-height: 66px;
+      padding-block: 12px;
+    }
+    .mono .toggle[aria-expanded="false"] + nav {
+      order: 2;
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 0;
+    }
+    .mono .toggle[aria-expanded="false"] + nav a[href="/vault"] {
+      padding: 0.35em 0.6em;
+    }
+    .mono .toggle[aria-expanded="false"] + nav a[href="/vault"] svg {
+      display: none;
+    }
+  }
+}
+@media (min-width: 1041px) {
+  :is(.home-heading, .letter-heading) #nav {
+    font-size: min(1em, 1.7vw);
   }
 }
 @media (min-width: 761px) {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SquaresFour } from "@phosphor-icons/react/dist/ssr";
 import { Arrow } from "@/components/monochrome/Mark";
 import { CompanyHeading, Companies } from "@/components/monochrome/Directory";
 import { Story, CareerPath } from "@/components/monochrome/Chapters";
@@ -29,10 +30,13 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
       />
       <HeroShowcase />
-      <Link href="/vault" className="section rule"
-        style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBlock: "1.25rem", gap: "1rem" }}>
-        <span>Northmark Vault</span>
-        <span className="underline">Free Resources <Arrow dir="right" /></span>
+      <Link href="/vault" className="vault-launch" prefetch={false}>
+        <SquaresFour size={32} weight="bold" aria-hidden />
+        <span>
+          <strong>Free Resources</strong>
+          Visual guides and hands-on practice for tech sales and AI.
+        </span>
+        <span className="vault-action">Open the Vault <Arrow /></span>
       </Link>
       <Story />
       <section className="section letter daylight" id="outflow" aria-labelledby="outTitle">
