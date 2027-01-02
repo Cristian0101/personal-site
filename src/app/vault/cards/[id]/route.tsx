@@ -13,6 +13,7 @@ export async function GET(
   const { id } = await params;
   const r = library.find((x) => x.slug === id);
   if (!r && id !== "index") return new Response(null, { status: 404 });
+  const accent = !r ? "#a9ceff" : r.brand === "BLDR" ? "#c59aff" : "#f8ca67";
   const logo = await readFile(
     "public/vault/" + (r?.brand.toLowerCase() ?? "northmark") + ".png",
   );
@@ -21,15 +22,22 @@ export async function GET(
       style={{
         width: "100%",
         height: "100%",
-        background: r?.brand === "BLDR" ? "#e2ebdf" : "#f7edda",
-        color: "#192f25",
+        background: !r ? "#080e1d" : r.brand === "BLDR" ? "#07040b" : "#090909",
+        color: "#ffffff",
         padding: 78,
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", fontSize: 35 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          fontSize: 35,
+          color: accent,
+        }}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={"data:image/png;base64," + logo.toString("base64")}
@@ -37,7 +45,7 @@ export async function GET(
           height={54}
           alt=""
         />
-        &nbsp; Northmark Vault · {r?.brand ?? "Free resources"}
+        &nbsp; The Vault · {r?.brand ?? "Free resources"}
       </div>
       <div style={{ fontSize: 82, letterSpacing: -4, lineHeight: 1 }}>
         {r?.title ?? "Everything I wish I had when I started."}

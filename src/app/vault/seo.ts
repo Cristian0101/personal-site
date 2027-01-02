@@ -1,21 +1,34 @@
 import type { Metadata } from "next";
 import type { Resource } from "./library";
-export function meta(r?: Resource): Metadata {
+import type { Edition } from "./editions";
+export function meta(r?: Resource | Edition): Metadata {
   const title = r
     ? r.title + " | Northmark Vault"
-    : "Northmark Vault | Free tools for tech sales and AI";
+    : "Northmark Vault | Free visual guides for tech sales and AI";
   const description = r
-    ? r.outcome
-    : "Free tools to build your career and business. Break into tech sales or build with AI.";
+    ? "slides" in r
+      ? r.use
+      : r.outcome
+    : "Save scripts, diagrams and printable guides for tech sales and building with AI. Browse free tools with no email required.";
   const url = "/vault" + (r ? "/" + r.slug : "");
-  const images = [
-    {
-      url: "/vault/cards/" + (r?.slug ?? "index"),
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
-  ];
+  const images =
+    r && "slides" in r
+      ? [
+          {
+            url: "/vault/media/" + r.slug + "/1.jpg",
+            width: 1080,
+            height: 1350,
+            alt: r.slides[0].heading,
+          },
+        ]
+      : [
+          {
+            url: "/vault/cards/" + (r?.slug ?? "index"),
+            width: 1200,
+            height: 630,
+            alt: title,
+          },
+        ];
   return {
     title,
     description,

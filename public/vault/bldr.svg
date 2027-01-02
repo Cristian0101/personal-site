@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#C59AFF">
+  <title>BLDR</title>
+  <rect x="3.5" y="3.5" width="41" height="41" rx="10" stroke-width="2.6"/>
+  <path d="m14 15.5 9.5 8.5-9.5 8.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 32.5h8" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,2 @@
+# Keep embedded image data and byte offsets intact on all platforms.
+public/vault/**/*.pdf binary

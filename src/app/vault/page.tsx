@@ -1,34 +1,73 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Gallery } from "./Gallery";
 import { meta } from "./seo";
+import { editions } from "./editions";
+import { library } from "./library";
+import { ArrowDown, StackSimple } from "@phosphor-icons/react/dist/ssr";
 export const metadata = meta();
 export default function Page() {
   return (
     <>
-      <section className="v-hero">
-        <div>
-          <div className="v-label">
-            Free resources by Cristian Sanchez-Aguilera
-          </div>
-          <h1>
-            Everything I wish
-            <br />I had <em>when I started.</em>
-          </h1>
-          <p>Free tools to build your career and business.</p>
-          <a className="v-primary" href="#library">
-            Browse the Vault ↓
-          </a>
-        </div>
+      <section className="nm-hero">
         <Image
-          src="/vault/cristian-office.webp"
-          width={960}
-          height={1139}
+          src="/vault/studio.webp"
+          alt="Cristian in headphones at a blue-lit workstation"
+          width={1350}
+          height={1617}
           unoptimized
           preload
-          alt="Cristian Sanchez-Aguilera in a New York office overlooking the skyline"
         />
+        <div>
+          <div className="nm-author">Free resource library</div>
+          <h1>
+            The Vault<span>.</span>
+          </h1>
+          <p>
+            Everything I wish I had when I started.
+            <br />
+            Break into tech sales or build with AI.
+          </p>
+          <Link className="v-primary" href="/vault#library">
+            Browse the Vault <ArrowDown size={20} aria-hidden />
+          </Link>
+        </div>
       </section>
       <Gallery />
+      <section id="packs" className="nm-packs">
+        <div className="nm-author">Free downloads</div>
+        <h2>Take it offline.</h2>
+        <p>
+          {editions.length} visuals and {library.length} tools, open to
+          everyone. These printable workbooks go deeper. No email needed.
+        </p>
+        <div>
+          {[
+            [
+              "interview",
+              "Interview prep kit",
+              "A question bank, answer worksheet, practice call and follow-up script.",
+            ],
+            [
+              "operator",
+              "AI operator kit",
+              "A workflow map, three role briefs, dry-run tests and a pilot planner.",
+            ],
+          ].map(([file, name, desc]) => (
+            <a
+              key={file}
+              data-brand={file === "interview" ? "Outflow" : "BLDR"}
+              href={"/vault/" + file + ".pdf"}
+              download
+            >
+              <StackSimple size={32} aria-hidden />
+              <h3>{name}</h3>
+              <p>{desc}</p>
+              <span>Download PDF ↓</span>
+            </a>
+          ))}
+        </div>
+      </section>
     </>
   );
 }

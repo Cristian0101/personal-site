@@ -1,22 +1,45 @@
 import { Filters } from "./Filters";
 import Image from "next/image";
 import Link from "next/link";
-import { northmark } from "@/lib/platforms";
 import "./vault.css";
+
+export const viewport = { themeColor: "#050609" };
+
 export default function Vault({ children }: { children: React.ReactNode }) {
   return (
     <main className="vault" id="main">
-      <header>
-        <Link href="/vault">
-          <Image src={northmark.logo} width={25} height={28} alt="" />
-          Northmark Vault
+      <header className="nm-bar">
+        <Link href="/" className="nm-brand">
+          <Image
+            src="/vault/cristian-office.webp"
+            alt="Cristian Sanchez-Aguilera in New York"
+            width={52}
+            height={52}
+            unoptimized
+          />
+          <span>Cristian Sanchez-Aguilera</span>
         </Link>
-        <Link href="/">Cristian Sanchez-Aguilera ↗</Link>
+        <nav aria-label="Vault">
+          <Link href="/vault">The Vault</Link>
+          <Link href="/vault#packs">
+            Free packs <span aria-hidden>↗</span>
+          </Link>
+          <Link href="/links">All links</Link>
+        </nav>
       </header>
       <Filters>{children}</Filters>
-      <footer>
-        <span>Get new resources</span> Email updates are off. Bookmark the Vault
-        for new additions. <Link href="/links">All links ↗</Link>
+      <footer className="nm-end">
+        <Link href="/vault">
+          <Image
+            src="/vault/northmark.png"
+            alt=""
+            width={26}
+            height={26}
+            unoptimized
+          />
+          Northmark Vault
+        </Link>
+        <Link href="#top">Back to top ↑</Link>
       </footer>
     </main>
   );

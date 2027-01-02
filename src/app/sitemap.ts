@@ -1,3 +1,4 @@
+import { editions } from "./vault/editions";
 import { library } from "./vault/library";
 import type { MetadataRoute } from "next";
 import { getAllSlugs } from "@/lib/posts";
@@ -20,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/rules",
     "/resources",
     "/vault",
-    ...library.map((r) => "/vault/" + r.slug),
+    ...[...editions, ...library].map((r) => "/vault/" + r.slug),
     ...allResources.map((resource) => resource.path),
     ...playbooks.map(playbookPath),
   ];
