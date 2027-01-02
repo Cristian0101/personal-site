@@ -983,3 +983,137 @@ body:has(.nm-modal[open]) {
     color: CanvasText;
   }
 }
+
+.vault-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 32px);
+  flex-wrap: wrap;
+}
+.vault .vault-actions .lab-jump {
+  font-weight: 520;
+  line-height: 1.2;
+  border-bottom: 1px solid #91b9f7;
+  padding: 10px 0;
+}
+.nm-bar .lab-jump {
+  color: var(--accent);
+}
+#library {
+  position: relative;
+}
+.v-anchor {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: 12px;
+}
+#library .nm-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 18px;
+  padding: 0 0 20px;
+  margin-bottom: 24px;
+}
+#library .nm-tabs {
+  grid-column: 1/-1;
+  align-items: stretch;
+  gap: clamp(18px, 2.2vw, 46px);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #5473ac transparent;
+}
+#library .nm-tabs button {
+  white-space: nowrap;
+  min-height: 69px;
+  flex-shrink: 0;
+  font-size: clamp(15px, 1.18vw, 20px);
+  scroll-snap-align: start;
+}
+#library .nm-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+#library .nm-tabs button[aria-pressed="true"]:after {
+  bottom: 0;
+}
+#library .nm-tabs button[aria-pressed="true"] {
+  color: var(--accent);
+}
+#library .nm-tabs img {
+  object-fit: contain;
+}
+#library .nm-search {
+  width: auto;
+  max-width: 830px;
+}
+#library .nm-search label {
+  flex: 1;
+  min-width: 0;
+}
+#library .nm-search input {
+  width: 100%;
+  min-width: 0;
+}
+#library .v-count {
+  min-height: 45px;
+  gap: 14px;
+}
+#library .nm-info {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.archive-list {
+  padding-block: 26px;
+}
+.archive-list h2 {
+  color: var(--accent);
+}
+.archive-list a {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 0;
+  gap: 20px;
+}
+.archive-list span {
+  color: var(--quiet);
+  font-size: 14px;
+}
+@media (max-width: 1060px) {
+  #library .nm-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 4px;
+  }
+  #library .v-count {
+    min-height: 36px;
+  }
+}
+@media (max-width: 700px) {
+  .nm-bar nav a[href="/vault#packs"] {
+    display: none;
+  }
+  #library .nm-tabs {
+    gap: 21px;
+  }
+  #library .nm-tabs button {
+    min-height: 57px;
+    font-size: 15px;
+  }
+  .vault-actions {
+    font-size: 14px;
+  }
+  .vault .vault-actions .v-primary {
+    gap: 10px;
+    padding: 11px 15px;
+  }
+  .nm-end {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 365px) {
+  .vault-actions .lab-jump {
+    display: none;
+  }
+}

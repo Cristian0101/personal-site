@@ -1,6 +1,6 @@
 /** Offline contract examples only. No app imports this file or accepts an address. */
 import assert from "node:assert/strict";
-import { editions } from "../../src/app/vault/editions.ts";
+import { editions } from "./catalog.mjs";
 
 const receipts = new Map();
 function receive(request, unavailable = false) {
@@ -8,6 +8,7 @@ function receive(request, unavailable = false) {
   const guide = editions.find((item) => item.slug === resource);
   if (
     !guide ||
+    guide.pillar === "Self Improvement" ||
     !["gallery", "detail"].includes(placement) ||
     !address.trim().toLowerCase().endsWith("@example.invalid") ||
     delivery !== true ||
@@ -42,6 +43,7 @@ const sample = {
 for (const patch of [
   { delivery: false },
   { resource: "missing" },
+  { resource: "hundred-day-map" },
   { placement: "unapproved" },
   { updates: "yes" },
 ])

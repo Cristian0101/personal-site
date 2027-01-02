@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { base } from "../test-origin.mjs";
 import { library } from "../../src/app/vault/library.ts";
-import { editions } from "../../src/app/vault/editions.ts";
+import { editions } from "./catalog.mjs";
 
 // Only synthetic interactions on the isolated local preview.
 assert.ok(["localhost", "127.0.0.1"].includes(new URL(base).hostname));
@@ -62,18 +62,24 @@ try {
       const isA = entry === "/";
       const [brand, term, objective, format, slug] = isA
         ? [
-            "Outflow",
+            "Tech Sales",
             "recent hire",
             "Land a role",
             "Question bank",
             "interview-questions",
           ]
-        : ["BLDR", "grok", "Use AI", "Workflow map", "grok-bot-team"];
+        : [
+            "AI Business Optimization",
+            "grok",
+            "Use AI",
+            "Workflow map",
+            "grok-bot-team",
+          ];
       await btn(brand).focus();
       await p.keyboard.press("Enter");
       assert.equal(
         await cards.count(),
-        editions.filter((e) => e.brand === brand).length,
+        editions.filter((e) => e.pillar === brand).length,
       );
       await query.fill(term);
       await p.getByLabel("Objective", { exact: true }).selectOption(objective);
@@ -110,13 +116,10 @@ try {
         await cards.count(),
         editions.filter((e) => e.slides.length > 1).length,
       );
-      await btn("Tools").focus();
-      await p.keyboard.press("Enter");
-      assert.equal(await cards.count(), library.length);
+      assert.equal(await btn("Tools").count(), 0);
+      await btn("Self Improvement").focus();
       await p.keyboard.press("Tab");
       assert(await query.evaluate((x) => x.matches(":focus-visible")));
-      await p.getByLabel("Level", { exact: true }).selectOption({ index: 1 });
-      assert((await cards.count()) < library.length);
       await size();
       console.log(
         "PASS",
@@ -134,7 +137,9 @@ try {
     });
     await page.goto(base + "/links");
     await page.locator('a[href="/vault"]').first().tap();
-    await page.getByRole("button", { name: "BLDR", exact: true }).tap();
+    await page
+      .getByRole("button", { name: "AI Business Optimization", exact: true })
+      .tap();
     await page.locator('a[href="/vault/grok-bot-team"]').tap();
     const slide = page.locator(".nm-slide");
     await slide.waitFor();
@@ -220,9 +225,11 @@ try {
     );
     assert.equal(
       await p.locator(".nm-action a").getAttribute("href"),
-      entry.brand === "Outflow"
-        ? "https://outflow.academy/free"
-        : "https://bldr.academy/lite",
+      entry.pillar === "Self Improvement"
+        ? "/vault/lab/reset"
+        : entry.brand === "Outflow"
+          ? "https://outflow.academy/free"
+          : "https://bldr.academy/lite",
     );
     assert.equal(
       await p.locator(".nm-transcript details").count(),
@@ -244,7 +251,11 @@ try {
     await p.keyboard.press("Escape");
 
     const brandColour =
-      entry.brand === "Outflow" ? "rgb(248, 202, 103)" : "rgb(197, 154, 255)";
+      entry.brand === "Northmark"
+        ? "rgb(169, 206, 255)"
+        : entry.brand === "Outflow"
+          ? "rgb(248, 202, 103)"
+          : "rgb(197, 154, 255)";
     assert.equal(
       await p
         .locator(".nm-action a")
@@ -279,7 +290,17 @@ try {
     }
     for (const loc of (await p.locator(".nm-save a").all()).slice(1))
       await download(loc);
-    await download(p.locator("a.nm-pack[download]"));
+    if (entry.pillar !== "Self Improvement") {
+      await download(p.locator("a.nm-pack[download]"));
+      const target = await p
+        .locator('a.nm-pack[href^="/vault/lab/"]')
+        .getAttribute("href");
+      assert(
+        manifest.exercises.some(({ id }) => target === "/vault/lab/" + id),
+      );
+    } else {
+      assert.equal(await p.locator("a.nm-pack[download]").count(), 0);
+    }
     assert.equal(await p.locator("nextjs-portal").count(), 0);
     console.log("PASS", entry.slug, entry.slides);
   }
@@ -287,9 +308,10 @@ try {
   // Tool fields, validation, copies, persistence and downloads.
   {
     await go("/vault");
-    await btn("Tools").click();
+    await p.locator('.nm-end a[href="/vault/archive"]').click();
+    await p.locator(".archive-list").first().waitFor();
     const paths = await p
-      .locator(".nm-card")
+      .locator(".archive-list a")
       .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
     assert.equal(paths.length, library.length);
     for (const path of paths) {

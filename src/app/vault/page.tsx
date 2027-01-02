@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Gallery } from "./Gallery";
 import { meta } from "./seo";
-import { editions } from "./editions";
-import { library } from "./library";
+import { editions } from "./catalog";
+
 import { ArrowDown, StackSimple } from "@phosphor-icons/react/dist/ssr";
 export const metadata = meta();
 export default function Page() {
@@ -28,9 +28,14 @@ export default function Page() {
             <br />
             Break into tech sales or build with AI.
           </p>
-          <Link className="v-primary" href="/vault#library">
-            Browse the Vault <ArrowDown size={20} aria-hidden />
-          </Link>
+          <div className="vault-actions">
+            <Link className="v-primary" href="/vault#library">
+              Browse the Vault <ArrowDown size={20} aria-hidden />
+            </Link>
+            <Link href="/vault/lab" className="lab-jump">
+              Practice Lab ↗
+            </Link>
+          </div>
         </div>
       </section>
       <Gallery />
@@ -38,8 +43,8 @@ export default function Page() {
         <div className="nm-author">Free downloads</div>
         <h2>Take it offline.</h2>
         <p>
-          {editions.length} visuals and {library.length} tools, open to
-          everyone. These printable workbooks go deeper. No email needed.
+          Explore {editions.length} visual guides. Practice offline with these
+          free workbooks. No email needed.
         </p>
         <div>
           {[

@@ -9,6 +9,8 @@ import {
   DownloadSimple,
   X,
 } from "@phosphor-icons/react";
+import { LibraryLink } from "./Filters";
+import { labFor } from "./lab/data";
 import { Copy } from "./Editor";
 import type { Edition, Slide } from "./editions";
 import { SITE_URL } from "@/lib/seo";
@@ -50,7 +52,9 @@ export function Viewer({
   const current = slides[index],
     count = slides.length,
     multi = count > 1,
-    sales = brand === "Outflow";
+    sales = brand === "Outflow",
+    personal = entry.pillar === "Self Improvement",
+    lab = labFor(entry);
   const base = "/vault/media/" + slug;
   const src = base + "/" + (index + 1) + ".jpg";
   const alt = current.heading + " · " + current.rows[0].join(" — ");
@@ -84,7 +88,7 @@ export function Viewer({
   return (
     <>
       <div className="v-count">
-        <Link href="/vault#library">← Back to library</Link>
+        <LibraryLink />
         <div className="nm-share">
           {canShare && <button onClick={share}>Share</button>}
           <Copy label="Copy link" text={canonical} />
@@ -171,7 +175,7 @@ export function Viewer({
               alt=""
               unoptimized
             />
-            {brand} / {entry.format}
+            {entry.pillar} / {entry.format}
           </div>
           <h1>{title}</h1>
           <p>{entry.use}</p>
@@ -201,36 +205,52 @@ export function Viewer({
             <a
               className="v-primary"
               href={
-                sales
-                  ? "https://outflow.academy/free"
-                  : "https://bldr.academy/lite"
+                personal
+                  ? "/vault/lab/reset"
+                  : sales
+                    ? "https://outflow.academy/free"
+                    : "https://bldr.academy/lite"
               }
               referrerPolicy="no-referrer"
             >
-              {sales ? "Start Outflow Free" : "Explore BLDR Lite"} ↗
+              {personal
+                ? "Plan your 100 days"
+                : sales
+                  ? "Start Outflow Free"
+                  : "Explore BLDR Lite"}{" "}
+              ↗
             </a>
             <small>
-              {sales
-                ? "Free five-day tech sales challenge."
-                : "Preview the assignments and build a free plan. No email needed."}
+              {personal
+                ? "A free, adjustable practice calendar. No sign-in."
+                : sales
+                  ? "Free five-day tech sales challenge."
+                  : "Preview the assignments and build a free plan. No email needed."}
             </small>
           </section>
-          <a
-            className="nm-pack"
-            href={sales ? "/vault/interview.pdf" : "/vault/operator.pdf"}
-            download
-          >
-            {sales ? "Get the interview prep kit" : "Get the AI operator kit"} ·
-            Free PDF ↓
-          </a>
+          {!personal && (
+            <Link className="nm-pack" href={"/vault/lab/" + lab.id}>
+              Practice Lab · {lab.title} →
+            </Link>
+          )}
+          {!personal && (
+            <a
+              className="nm-pack"
+              href={sales ? "/vault/interview.pdf" : "/vault/operator.pdf"}
+              download
+            >
+              {sales ? "Get the interview prep kit" : "Get the AI operator kit"}{" "}
+              · Free PDF ↓
+            </a>
+          )}
           {related && (
             <Link className="nm-pack" href={"/vault/" + entry.related}>
-              Practice with the tool · {related} →
+              Template archive · {related} →
             </Link>
           )}
         </article>
       </div>
-      <section className="nm-transcript">
+      <section id="guide" className="nm-transcript">
         <h2>Read the guide</h2>
         {slides.map((s, i) => (
           <details key={i} open={i === index}>

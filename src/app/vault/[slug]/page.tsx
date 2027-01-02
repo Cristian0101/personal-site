@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { Viewer } from "../Viewer";
-import { editions } from "../editions";
+import { editions } from "../catalog";
 import { academy, outflow } from "@/lib/platforms";
 import { library } from "../library";
 import { meta } from "../seo";

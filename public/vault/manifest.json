@@ -1,16 +1,164 @@
 {
   "totals": {
-    "slide": 90,
-    "thumbnail": 62,
-    "story": 12,
-    "carousel": 12,
+    "slide": 136,
+    "thumbnail": 102,
+    "story": 18,
+    "carousel": 18,
     "workbook": 2
   },
+  "original": 62,
+  "added": 40,
+  "exercises": [
+    {
+      "id": "workflow",
+      "title": "AI Workflow Architect",
+      "guide": "inbound-journey"
+    },
+    {
+      "id": "objections",
+      "title": "Objection Arena",
+      "guide": "objection-matrix"
+    },
+    {
+      "id": "launch",
+      "title": "SaaS Launch Simulator",
+      "guide": "payer-gates"
+    },
+    {
+      "id": "interview",
+      "title": "Interview Hot Seat",
+      "guide": "sdr-work-sample"
+    },
+    {
+      "id": "roi",
+      "title": "Automation ROI",
+      "guide": "agent-scorecard"
+    },
+    {
+      "id": "discovery",
+      "title": "Discovery Call",
+      "guide": "discovery-tree"
+    },
+    {
+      "id": "funnel",
+      "title": "Sales Funnel Diagnostic",
+      "guide": "sales-math"
+    },
+    {
+      "id": "reset",
+      "title": "100-Day Personal Reset",
+      "guide": "hundred-day-map"
+    }
+  ],
   "visuals": [
+    {
+      "slug": "inbound-journey",
+      "title": "From a ManyChat reply to a CRM handoff",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "journey",
+        "console"
+      ],
+      "format": "Journey map",
+      "objective": "Improve intake",
+      "featured": true,
+      "slides": 2,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "sdr-work-sample",
+      "title": "A work sample for an SDR interview",
+      "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "v3",
+      "layouts": [
+        "frames",
+        "drill"
+      ],
+      "format": "Storyboard",
+      "objective": "Land a role",
+      "featured": true,
+      "slides": 2,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "agent-scorecard",
+      "title": "Read a weekly agent scorecard",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "dash",
+        "check"
+      ],
+      "format": "Dashboard",
+      "objective": "Measure automation",
+      "featured": true,
+      "slides": 2,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "discount-request",
+      "title": "Handle a discount request without guessing",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "split",
+        "compare"
+      ],
+      "format": "Before and after",
+      "objective": "Negotiate",
+      "featured": true,
+      "slides": 2,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "payer-gates",
+      "title": "The first paid account decision tree",
+      "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "v3",
+      "layouts": [
+        "fork",
+        "matrix"
+      ],
+      "format": "Decision tree",
+      "objective": "Ship software",
+      "featured": true,
+      "slides": 2,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "hundred-day-map",
+      "title": "A 100-day reset with room to miss",
+      "brand": "Northmark",
+      "pillar": "Self Improvement",
+      "series": "v3",
+      "layouts": [
+        "road",
+        "os"
+      ],
+      "format": "Roadmap",
+      "objective": "Plan your week",
+      "featured": true,
+      "slides": 2,
+      "revised": "2027-01-02"
+    },
     {
       "slug": "interview-questions",
       "title": "10 questions to end a sales interview",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "cover",
+        "steps",
+        "steps",
+        "steps"
+      ],
       "format": "Question bank",
       "objective": "Land a role",
       "featured": true,
@@ -21,6 +169,13 @@
       "slug": "first-saas",
       "title": "Build your first SaaS",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "stack",
+        "timeline",
+        "compare"
+      ],
       "format": "Architecture",
       "objective": "Ship software",
       "featured": true,
@@ -31,6 +186,13 @@
       "slug": "ask-for-the-meeting",
       "title": "How to ask for the meeting",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "script",
+        "branch",
+        "receipt"
+      ],
       "format": "Annotated script",
       "objective": "Book meetings",
       "featured": true,
@@ -41,6 +203,14 @@
       "slug": "grok-bot-team",
       "title": "Set up a Grok bot team",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "flow",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
       "format": "Workflow map",
       "objective": "Use AI",
       "featured": true,
@@ -51,6 +221,16 @@
       "slug": "objection-matrix",
       "title": "15 objections worth practicing",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "cover",
+        "matrix",
+        "matrix",
+        "matrix",
+        "matrix",
+        "matrix"
+      ],
       "format": "Response matrix",
       "objective": "Book meetings",
       "featured": true,
@@ -61,6 +241,13 @@
       "slug": "brand-in-2027",
       "title": "Build a personal brand in 2027",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "funnel",
+        "timeline",
+        "redline"
+      ],
       "format": "Content funnel",
       "objective": "Grow an audience",
       "featured": true,
@@ -71,6 +258,13 @@
       "slug": "cold-email-sequences",
       "title": "Two cold email sequences with stop rules",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "wave",
+        "timeline",
+        "timeline"
+      ],
       "format": "Sequence",
       "objective": "Book meetings",
       "featured": true,
@@ -81,6 +275,15 @@
       "slug": "repo-audit-prompts",
       "title": "5 read-only audit prompts for Claude Code or Codex",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt",
+        "prompt"
+      ],
       "format": "Prompt kit",
       "objective": "Ship software",
       "featured": true,
@@ -91,6 +294,12 @@
       "slug": "resume-redline",
       "title": "Redline a résumé without inventing results",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "redline",
+        "check"
+      ],
       "format": "Before and after",
       "objective": "Land a role",
       "featured": true,
@@ -101,6 +310,13 @@
       "slug": "coding-skills",
       "title": "Six skills that make coding easier",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "orbit",
+        "timeline",
+        "timeline"
+      ],
       "format": "Skills map",
       "objective": "Ship software",
       "featured": true,
@@ -111,6 +327,12 @@
       "slug": "discovery-tree",
       "title": "Discovery when the buyer says “it depends”",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "branch",
+        "board"
+      ],
       "format": "Decision tree",
       "objective": "Run discovery",
       "featured": true,
@@ -121,6 +343,12 @@
       "slug": "automation-blueprint",
       "title": "Design an automation that can safely stop",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "board",
+        "matrix"
+      ],
       "format": "Workflow map",
       "objective": "Use AI",
       "featured": true,
@@ -128,9 +356,524 @@
       "revised": "2027-01-02"
     },
     {
+      "slug": "ai-workday",
+      "title": "One workday with five AI assistants",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "day"
+      ],
+      "format": "Day planner",
+      "objective": "Use AI",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "agent-mandate",
+      "title": "Give a support agent a narrow mandate",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "os"
+      ],
+      "format": "Operating board",
+      "objective": "Use AI",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "stage-stack",
+      "title": "Choose an AI stack by business stage",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "heat"
+      ],
+      "format": "Decision matrix",
+      "objective": "Use AI",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "upgrade-test",
+      "title": "Free or paid? Test the constraint first",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "fork"
+      ],
+      "format": "Decision tree",
+      "objective": "Measure automation",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "five-small-automations",
+      "title": "Five small automations worth timing",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "check"
+      ],
+      "format": "Checklist",
+      "objective": "Measure automation",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "editorial-queue",
+      "title": "A human approval queue for AI content",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "os"
+      ],
+      "format": "Operating board",
+      "objective": "Grow an audience",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "field-contract",
+      "title": "Map a CRM update without overwriting good data",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "console"
+      ],
+      "format": "Record walkthrough",
+      "objective": "Improve intake",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "bring-your-own-ai",
+      "title": "Design a bring-your-own-AI feature",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "fork"
+      ],
+      "format": "Decision tree",
+      "objective": "Use AI",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "time-value-test",
+      "title": "What is a saved hour actually worth?",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "equation"
+      ],
+      "format": "Worked calculation",
+      "objective": "Measure automation",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "research-to-revenue",
+      "title": "Connect research, content and revenue",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "journey"
+      ],
+      "format": "Journey map",
+      "objective": "Grow an audience",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "privacy-preflight",
+      "title": "What to remove before asking a model",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "split"
+      ],
+      "format": "Before and after",
+      "objective": "Use AI",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "procedure-first",
+      "title": "Write the SOP before building the automation",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "road"
+      ],
+      "format": "Roadmap",
+      "objective": "Improve intake",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "prompt-regression",
+      "title": "A release test for a reusable prompt",
+      "brand": "Northmark",
+      "pillar": "AI Business Optimization",
+      "series": "v3",
+      "layouts": [
+        "matrix"
+      ],
+      "format": "Test matrix",
+      "objective": "Use AI",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "discovery-clock",
+      "title": "Run a 20-minute discovery call",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "road"
+      ],
+      "format": "Roadmap",
+      "objective": "Run discovery",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "meeting-contract",
+      "title": "End a meeting with a shared decision",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "console"
+      ],
+      "format": "Record walkthrough",
+      "objective": "Manage deals",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "useful-follow-up",
+      "title": "Follow up with something the buyer can use",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "script"
+      ],
+      "format": "Annotated script",
+      "objective": "Manage deals",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "offer-friction",
+      "title": "Improve an offer by reducing buyer effort",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "os"
+      ],
+      "format": "Operating board",
+      "objective": "Design an offer",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "ethical-deadline",
+      "title": "When urgency is justified",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "fork"
+      ],
+      "format": "Decision tree",
+      "objective": "Negotiate",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "demo-interruption",
+      "title": "Recover when the demo takes a wrong turn",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "drill"
+      ],
+      "format": "Rehearsal",
+      "objective": "Manage deals",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "procurement-path",
+      "title": "Map procurement before forecasting a signature",
+      "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "v3",
+      "layouts": [
+        "journey"
+      ],
+      "format": "Journey map",
+      "objective": "Manage deals",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "role-fit-test",
+      "title": "Choose between inbound and outbound SDR work",
+      "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "v3",
+      "layouts": [
+        "split"
+      ],
+      "format": "Comparison",
+      "objective": "Land a role",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "mock-call-retry",
+      "title": "Use coaching on the second mock call",
+      "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "v3",
+      "layouts": [
+        "drill"
+      ],
+      "format": "Rehearsal",
+      "objective": "Land a role",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "sample-rejection",
+      "title": "Diagnose a rejected SDR assignment",
+      "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "v3",
+      "layouts": [
+        "matrix"
+      ],
+      "format": "Test matrix",
+      "objective": "Land a role",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "training-shadow",
+      "title": "Turn a call shadow into a practice plan",
+      "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "v3",
+      "layouts": [
+        "os"
+      ],
+      "format": "Operating board",
+      "objective": "Prospect better",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "first-pipeline-review",
+      "title": "Prepare for your first pipeline review",
+      "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "v3",
+      "layouts": [
+        "console"
+      ],
+      "format": "Record walkthrough",
+      "objective": "Prospect better",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "coding-skill-tree",
+      "title": "Choose what to learn from a broken feature",
+      "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "v3",
+      "layouts": [
+        "fork"
+      ],
+      "format": "Decision tree",
+      "objective": "Ship software",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "ux-acceptance",
+      "title": "Make a mobile feature testable",
+      "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "v3",
+      "layouts": [
+        "matrix"
+      ],
+      "format": "Test matrix",
+      "objective": "Ship software",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "concierge-pilot",
+      "title": "Validate a product with the first customer",
+      "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "v3",
+      "layouts": [
+        "frames"
+      ],
+      "format": "Storyboard",
+      "objective": "Validate a business",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "migration-rehearsal",
+      "title": "Rehearse a data change without risking users",
+      "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "v3",
+      "layouts": [
+        "road"
+      ],
+      "format": "Roadmap",
+      "objective": "Ship software",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "first-run-friction",
+      "title": "Observe the first five minutes of onboarding",
+      "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "v3",
+      "layouts": [
+        "journey"
+      ],
+      "format": "Journey map",
+      "objective": "Ship software",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "week-design",
+      "title": "Give work, training and rest a place",
+      "brand": "Northmark",
+      "pillar": "Self Improvement",
+      "series": "v3",
+      "layouts": [
+        "os"
+      ],
+      "format": "Operating board",
+      "objective": "Plan your week",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "habit-cue",
+      "title": "Build a habit that survives a missed day",
+      "brand": "Northmark",
+      "pillar": "Self Improvement",
+      "series": "v3",
+      "layouts": [
+        "frames"
+      ],
+      "format": "Storyboard",
+      "objective": "Build consistency",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "time-envelope",
+      "title": "Budget the hour you actually have",
+      "brand": "Northmark",
+      "pillar": "Self Improvement",
+      "series": "v3",
+      "layouts": [
+        "equation"
+      ],
+      "format": "Worked calculation",
+      "objective": "Plan your week",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
+      "slug": "practice-loop",
+      "title": "Run a deliberate practice review",
+      "brand": "Northmark",
+      "pillar": "Self Improvement",
+      "series": "v3",
+      "layouts": [
+        "drill"
+      ],
+      "format": "Rehearsal",
+      "objective": "Build consistency",
+      "featured": false,
+      "slides": 1,
+      "revised": "2027-01-02"
+    },
+    {
       "slug": "decode-a-job-ad",
       "title": "Decode an SDR job posting",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "compare"
+      ],
       "format": "Reference sheet",
       "objective": "Land a role",
       "featured": false,
@@ -141,6 +884,11 @@
       "slug": "manual-before-software",
       "title": "Test the service before building software",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "scene"
+      ],
       "format": "Field guide",
       "objective": "Validate a business",
       "featured": false,
@@ -151,6 +899,11 @@
       "slug": "experience-passport",
       "title": "From a retail shift to a sales story",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "map"
+      ],
       "format": "Skills map",
       "objective": "Land a role",
       "featured": false,
@@ -161,6 +914,11 @@
       "slug": "buyer-interview",
       "title": "Run a 15-minute buyer interview",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "timeline"
+      ],
       "format": "Timeline",
       "objective": "Validate a business",
       "featured": false,
@@ -171,6 +929,11 @@
       "slug": "linkedin-first-screen",
       "title": "Fix the first screen of your LinkedIn profile",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "redline"
+      ],
       "format": "Before and after",
       "objective": "Land a role",
       "featured": false,
@@ -181,6 +944,11 @@
       "slug": "evidence-ladder",
       "title": "Separate compliments from buying evidence",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "ladder"
+      ],
       "format": "Decision ladder",
       "objective": "Validate a business",
       "featured": false,
@@ -191,6 +959,11 @@
       "slug": "recruiter-screen",
       "title": "Prepare for a recruiter screen in 20 minutes",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "check"
+      ],
       "format": "Checklist",
       "objective": "Land a role",
       "featured": false,
@@ -201,6 +974,11 @@
       "slug": "pilot-pricing",
       "title": "Price a small service pilot",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "equation"
+      ],
       "format": "Worked example",
       "objective": "Design an offer",
       "featured": false,
@@ -211,6 +989,11 @@
       "slug": "company-research",
       "title": "Research an account in three passes",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "scene"
+      ],
       "format": "Field guide",
       "objective": "Prospect better",
       "featured": false,
@@ -221,6 +1004,11 @@
       "slug": "pilot-scope",
       "title": "Set clear boundaries for a pilot",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "receipt"
+      ],
       "format": "Scope sheet",
       "objective": "Design an offer",
       "featured": false,
@@ -231,6 +1019,11 @@
       "slug": "account-priority",
       "title": "Sort accounts by fit and timing",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "quadrant"
+      ],
       "format": "Decision grid",
       "objective": "Prospect better",
       "featured": false,
@@ -241,6 +1034,11 @@
       "slug": "niche-choice",
       "title": "Pick a reachable first market",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "quadrant"
+      ],
       "format": "Decision grid",
       "objective": "Validate a business",
       "featured": false,
@@ -251,6 +1049,11 @@
       "slug": "buying-committee",
       "title": "Map the voices in a buying decision",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "orbit"
+      ],
       "format": "Stakeholder map",
       "objective": "Run discovery",
       "featured": false,
@@ -261,6 +1064,11 @@
       "slug": "one-person-ai-stack",
       "title": "Choose an AI stack by job",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "compare"
+      ],
       "format": "Reference sheet",
       "objective": "Use AI",
       "featured": false,
@@ -271,6 +1079,11 @@
       "slug": "permission-opener",
       "title": "Open a cold call without trapping the buyer",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "script"
+      ],
       "format": "Annotated script",
       "objective": "Book meetings",
       "featured": false,
@@ -281,6 +1094,11 @@
       "slug": "prompt-spec",
       "title": "Write a prompt you can grade",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "prompt"
+      ],
       "format": "Prompt kit",
       "objective": "Use AI",
       "featured": false,
@@ -291,6 +1109,11 @@
       "slug": "gatekeeper",
       "title": "Work with the front desk",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "branch"
+      ],
       "format": "Decision tree",
       "objective": "Book meetings",
       "featured": false,
@@ -301,6 +1124,11 @@
       "slug": "model-evaluation",
       "title": "Compare two AI drafts fairly",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "ratio"
+      ],
       "format": "Scorecard",
       "objective": "Use AI",
       "featured": false,
@@ -311,6 +1139,11 @@
       "slug": "voicemail",
       "title": "Leave a useful voicemail",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "wave"
+      ],
       "format": "Annotated script",
       "objective": "Book meetings",
       "featured": false,
@@ -321,6 +1154,11 @@
       "slug": "human-approval",
       "title": "Decide what an agent can do",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "branch"
+      ],
       "format": "Decision tree",
       "objective": "Use AI",
       "featured": false,
@@ -331,6 +1169,11 @@
       "slug": "follow-up-recap",
       "title": "Send a recap that earns a correction",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "memo"
+      ],
       "format": "Message template",
       "objective": "Manage deals",
       "featured": false,
@@ -341,6 +1184,11 @@
       "slug": "crm-dedup",
       "title": "Keep one lead through repeated events",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "flow"
+      ],
       "format": "Workflow map",
       "objective": "Use AI",
       "featured": false,
@@ -351,6 +1199,11 @@
       "slug": "quantify-impact",
       "title": "Calculate the cost of a repeated delay",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "equation"
+      ],
       "format": "Worked example",
       "objective": "Run discovery",
       "featured": false,
@@ -361,6 +1214,11 @@
       "slug": "failure-queue",
       "title": "Write a recovery ticket for a stuck workflow",
       "brand": "BLDR",
+      "pillar": "AI Business Optimization",
+      "series": "original",
+      "layouts": [
+        "ticket"
+      ],
       "format": "Incident card",
       "objective": "Use AI",
       "featured": false,
@@ -371,6 +1229,11 @@
       "slug": "qualify-a-meeting",
       "title": "Decide whether a meeting is qualified",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "check"
+      ],
       "format": "Checklist",
       "objective": "Run discovery",
       "featured": false,
@@ -381,6 +1244,11 @@
       "slug": "landing-page-wireframe",
       "title": "Design a landing page around one action",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "map"
+      ],
       "format": "Page anatomy",
       "objective": "Ship software",
       "featured": false,
@@ -391,6 +1259,11 @@
       "slug": "ae-handoff",
       "title": "Give your AE a five-line handoff",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "ticket"
+      ],
       "format": "Handoff note",
       "objective": "Manage deals",
       "featured": false,
@@ -401,6 +1274,11 @@
       "slug": "data-model",
       "title": "Model a booking app on one page",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "flow"
+      ],
       "format": "Data map",
       "objective": "Ship software",
       "featured": false,
@@ -411,6 +1289,11 @@
       "slug": "mutual-plan",
       "title": "Build a mutual action plan",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "timeline"
+      ],
       "format": "Timeline",
       "objective": "Manage deals",
       "featured": false,
@@ -421,6 +1304,11 @@
       "slug": "ship-checklist",
       "title": "Decide whether a release is ready",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "check"
+      ],
       "format": "Checklist",
       "objective": "Ship software",
       "featured": false,
@@ -431,6 +1319,11 @@
       "slug": "discovery-demo",
       "title": "Run a demo around one buyer task",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "board"
+      ],
       "format": "Playbook",
       "objective": "Manage deals",
       "featured": false,
@@ -441,6 +1334,11 @@
       "slug": "first-user-test",
       "title": "Watch a user try your prototype",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "script"
+      ],
       "format": "Annotated script",
       "objective": "Ship software",
       "featured": false,
@@ -451,6 +1349,11 @@
       "slug": "deal-stalled",
       "title": "Restart a stalled deal respectfully",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "branch"
+      ],
       "format": "Decision tree",
       "objective": "Manage deals",
       "featured": false,
@@ -461,6 +1364,11 @@
       "slug": "defect-report",
       "title": "Write a bug report someone can reproduce",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "ticket"
+      ],
       "format": "Incident card",
       "objective": "Ship software",
       "featured": false,
@@ -471,6 +1379,11 @@
       "slug": "call-block",
       "title": "Plan a 50-minute call block",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "timeline"
+      ],
       "format": "Timeline",
       "objective": "Prospect better",
       "featured": false,
@@ -481,6 +1394,11 @@
       "slug": "content-pipeline",
       "title": "Turn a recording into three useful assets",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "scene"
+      ],
       "format": "Workflow map",
       "objective": "Grow an audience",
       "featured": false,
@@ -491,6 +1409,11 @@
       "slug": "sales-math",
       "title": "Read a sales funnel without fooling yourself",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "ratio"
+      ],
       "format": "Scorecard",
       "objective": "Prospect better",
       "featured": false,
@@ -501,6 +1424,11 @@
       "slug": "distribution-experiment",
       "title": "Run one distribution experiment",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "ticket"
+      ],
       "format": "Experiment card",
       "objective": "Grow an audience",
       "featured": false,
@@ -511,6 +1439,11 @@
       "slug": "customer-story",
       "title": "Tell a rejection story without blaming the buyer",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "script"
+      ],
       "format": "Annotated script",
       "objective": "Land a role",
       "featured": false,
@@ -521,6 +1454,11 @@
       "slug": "voice-edit",
       "title": "Make a generic AI draft sound specific",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "redline"
+      ],
       "format": "Before and after",
       "objective": "Grow an audience",
       "featured": false,
@@ -531,6 +1469,11 @@
       "slug": "score-a-call",
       "title": "Review a practice call in three passes",
       "brand": "Outflow",
+      "pillar": "Sales Advice",
+      "series": "original",
+      "layouts": [
+        "ratio"
+      ],
       "format": "Scorecard",
       "objective": "Book meetings",
       "featured": false,
@@ -541,6 +1484,11 @@
       "slug": "lead-to-cash",
       "title": "Trace a lead to collected cash",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "ladder"
+      ],
       "format": "Revenue map",
       "objective": "Founder operations",
       "featured": false,
@@ -551,6 +1499,11 @@
       "slug": "offer-questions",
       "title": "Ask about the commission plan",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "steps"
+      ],
       "format": "Question bank",
       "objective": "Land a role",
       "featured": false,
@@ -561,6 +1514,11 @@
       "slug": "service-capacity",
       "title": "Set a client limit before selling",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "equation"
+      ],
       "format": "Worked example",
       "objective": "Founder operations",
       "featured": false,
@@ -571,6 +1529,11 @@
       "slug": "mock-panel",
       "title": "Prepare for three interview perspectives",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "compare"
+      ],
       "format": "Reference sheet",
       "objective": "Land a role",
       "featured": false,
@@ -581,6 +1544,11 @@
       "slug": "activation-event",
       "title": "Define the first useful product event",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "redline"
+      ],
       "format": "Before and after",
       "objective": "Founder operations",
       "featured": false,
@@ -591,6 +1559,11 @@
       "slug": "territory-reset",
       "title": "Reset a territory after a handoff",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "flow"
+      ],
       "format": "Workflow map",
       "objective": "Prospect better",
       "featured": false,
@@ -601,6 +1574,11 @@
       "slug": "retain-or-rebuild",
       "title": "Decide whether to fix, teach or retire",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "branch"
+      ],
       "format": "Decision tree",
       "objective": "Founder operations",
       "featured": false,
@@ -611,6 +1589,11 @@
       "slug": "first-month",
       "title": "Plan your first month as a BDR",
       "brand": "Outflow",
+      "pillar": "Tech Sales",
+      "series": "original",
+      "layouts": [
+        "ladder"
+      ],
       "format": "Playbook",
       "objective": "Prospect better",
       "featured": false,
@@ -621,6 +1604,11 @@
       "slug": "friday-review",
       "title": "Run a founder review that changes Monday",
       "brand": "BLDR",
+      "pillar": "BLDR",
+      "series": "original",
+      "layouts": [
+        "quadrant"
+      ],
       "format": "Decision grid",
       "objective": "Founder operations",
       "featured": false,
@@ -629,6 +1617,288 @@
     }
   ],
   "assets": [
+    {
+      "owner": "inbound-journey",
+      "kind": "slide",
+      "path": "/vault/media/inbound-journey/1.jpg",
+      "bytes": 244784,
+      "sha256": "59335b45983d00fdb8221ea3d1ac156b3f743d7f90beea5f3446ed50d000b48d",
+      "width": 1080,
+      "height": 1350,
+      "alt": "One reply, four handoffs · ManyChat — “Can I get the size chart?” — Intent · chart only"
+    },
+    {
+      "owner": "inbound-journey",
+      "kind": "slide",
+      "path": "/vault/media/inbound-journey/2.jpg",
+      "bytes": 175904,
+      "sha256": "655c27ddffc1a0f66653bdf1ea89c35168d7c7756667ac73a01fb60e352c6ae4",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Inspect the handoff · request_id — demo-41 — Replay? Return the prior receipt."
+    },
+    {
+      "owner": "inbound-journey",
+      "kind": "thumbnail",
+      "path": "/vault/media/inbound-journey/thumb.webp",
+      "bytes": 49814,
+      "sha256": "ef128914dd2f9a4246e36eb0e7649792ba4c8f1b891675ba00bb32d07cbc2cc7",
+      "width": 640,
+      "height": 800,
+      "alt": "From a ManyChat reply to a CRM handoff"
+    },
+    {
+      "owner": "inbound-journey",
+      "kind": "story",
+      "path": "/vault/media/inbound-journey/story.jpg",
+      "bytes": 305778,
+      "sha256": "d23122c466ec635b4eec2a2cc93a95b11e24741be64988756045c0b64d4a8185",
+      "width": 1080,
+      "height": 1920,
+      "alt": "From a ManyChat reply to a CRM handoff"
+    },
+    {
+      "owner": "inbound-journey",
+      "kind": "carousel",
+      "path": "/vault/media/inbound-journey/guide.pdf",
+      "bytes": 516928,
+      "sha256": "892c1287bb0cf5916635578d4e005e6237bb4073ceaa3f538af9a96bb7fa707a"
+    },
+    {
+      "owner": "sdr-work-sample",
+      "kind": "slide",
+      "path": "/vault/media/sdr-work-sample/1.jpg",
+      "bytes": 194975,
+      "sha256": "111d756a2f51b398ec8aecc84dbdb450137a3d7ccbef15225c8d5a5516dd806d",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Show how you think · The clue — A studio lists evening classes. — Point to the schedule."
+    },
+    {
+      "owner": "sdr-work-sample",
+      "kind": "slide",
+      "path": "/vault/media/sdr-work-sample/2.jpg",
+      "bytes": 178215,
+      "sha256": "d07d18cbbf89f2288bc8f08fea312f534d6663ad65c68388bed60916b2389cd2",
+      "width": 1080,
+      "height": 1350,
+      "alt": "When the panel pushes back · “We have full coverage.” — “What makes it reliable?” — Test your assumption."
+    },
+    {
+      "owner": "sdr-work-sample",
+      "kind": "thumbnail",
+      "path": "/vault/media/sdr-work-sample/thumb.webp",
+      "bytes": 42554,
+      "sha256": "090ed621db230751947b0fff2932c334557f71483790b21c6b788f942b2107a2",
+      "width": 640,
+      "height": 800,
+      "alt": "A work sample for an SDR interview"
+    },
+    {
+      "owner": "sdr-work-sample",
+      "kind": "story",
+      "path": "/vault/media/sdr-work-sample/story.jpg",
+      "bytes": 231309,
+      "sha256": "ccd9173937b3126d801e144b3ebb473a426670e9164571f0da6f2b1ca08b0fbe",
+      "width": 1080,
+      "height": 1920,
+      "alt": "A work sample for an SDR interview"
+    },
+    {
+      "owner": "sdr-work-sample",
+      "kind": "carousel",
+      "path": "/vault/media/sdr-work-sample/guide.pdf",
+      "bytes": 449616,
+      "sha256": "ef993c55fda103e2cb851bb2034a58eca39a63de942ff12bb278121ab391a3ae"
+    },
+    {
+      "owner": "agent-scorecard",
+      "kind": "slide",
+      "path": "/vault/media/agent-scorecard/1.jpg",
+      "bytes": 216801,
+      "sha256": "4f1d8fa1e175632f4fed5c07ff12662baec01e3c28b217057b8e4b7614e1cb48",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Did the agent help? · First pass — 14/20 — Accepted without edits"
+    },
+    {
+      "owner": "agent-scorecard",
+      "kind": "slide",
+      "path": "/vault/media/agent-scorecard/2.jpg",
+      "bytes": 190132,
+      "sha256": "356983f8afcad430c66464c26968a35077ddc301f84f0ca162fb65a1cf8835b0",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Check the denominator · Keep all 20 — Count rejected work in the same week."
+    },
+    {
+      "owner": "agent-scorecard",
+      "kind": "thumbnail",
+      "path": "/vault/media/agent-scorecard/thumb.webp",
+      "bytes": 43762,
+      "sha256": "6b0e8b842a837766a08cb45ae9d2f691b6a425e54030e274b7823f987d1df1f1",
+      "width": 640,
+      "height": 800,
+      "alt": "Read a weekly agent scorecard"
+    },
+    {
+      "owner": "agent-scorecard",
+      "kind": "story",
+      "path": "/vault/media/agent-scorecard/story.jpg",
+      "bytes": 282998,
+      "sha256": "57429a16b6d4b0d3ba556e1704686c93e2ee095a87f6c432f4c3b7c90bd9b92f",
+      "width": 1080,
+      "height": 1920,
+      "alt": "Read a weekly agent scorecard"
+    },
+    {
+      "owner": "agent-scorecard",
+      "kind": "carousel",
+      "path": "/vault/media/agent-scorecard/guide.pdf",
+      "bytes": 495186,
+      "sha256": "3f02b778fc43df18759ab5de589d2e7b9d3711182327c6cd932c2bfd5a4476ff"
+    },
+    {
+      "owner": "discount-request",
+      "kind": "slide",
+      "path": "/vault/media/discount-request/1.jpg",
+      "bytes": 199216,
+      "sha256": "916cdfccc543e6dbabdf114cb402897512f93cd6be29cc4c4fa1f35a79ff2c2f",
+      "width": 1080,
+      "height": 1350,
+      "alt": "“Can you do 20% less?” · Quick concession — “I can do that if you sign today.” — You gave up scope without learning the constraint."
+    },
+    {
+      "owner": "discount-request",
+      "kind": "slide",
+      "path": "/vault/media/discount-request/2.jpg",
+      "bytes": 177413,
+      "sha256": "d4261f3996dfa62583ee6f88446d156ca58bb17f5e6d9fdaa2d276e5d2a22b31",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Trade scope transparently · Original — $1,000 for two workshops and a written plan."
+    },
+    {
+      "owner": "discount-request",
+      "kind": "thumbnail",
+      "path": "/vault/media/discount-request/thumb.webp",
+      "bytes": 45310,
+      "sha256": "67f5fa79505ba0836100b2a816169019d8350c3e8eb37b5d77e937500d8a213d",
+      "width": 640,
+      "height": 800,
+      "alt": "Handle a discount request without guessing"
+    },
+    {
+      "owner": "discount-request",
+      "kind": "story",
+      "path": "/vault/media/discount-request/story.jpg",
+      "bytes": 229748,
+      "sha256": "0e1ab9210103e0d03568630ad7ed90e06bbe2f5baf46ae4d6da0a5143c489cce",
+      "width": 1080,
+      "height": 1920,
+      "alt": "Handle a discount request without guessing"
+    },
+    {
+      "owner": "discount-request",
+      "kind": "carousel",
+      "path": "/vault/media/discount-request/guide.pdf",
+      "bytes": 452617,
+      "sha256": "6472097a1bdaa55b9181bf71f0cb9b506307f038e61d9532c566aa5ee8f6d7de"
+    },
+    {
+      "owner": "payer-gates",
+      "kind": "slide",
+      "path": "/vault/media/payer-gates/1.jpg",
+      "bytes": 251208,
+      "sha256": "de5f57ab78721927b94d61924169a59e741ace9b333c8f319554dc0efeaa5db9",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Can we unlock access? · Signed in? — Check account membership on the server. — No → sign in"
+    },
+    {
+      "owner": "payer-gates",
+      "kind": "slide",
+      "path": "/vault/media/payer-gates/2.jpg",
+      "bytes": 147538,
+      "sha256": "d9247933de67492155876d35f4d95f2e80df0f9b0919f67fa306dee17f09d140",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Sandbox rehearsal · Replay — Deliver the same test event twice. — One access record?"
+    },
+    {
+      "owner": "payer-gates",
+      "kind": "thumbnail",
+      "path": "/vault/media/payer-gates/thumb.webp",
+      "bytes": 50604,
+      "sha256": "9cc66e07f138a053152d16c756a03c40ea332a8015c4069aba9e1d411edcece2",
+      "width": 640,
+      "height": 800,
+      "alt": "The first paid account decision tree"
+    },
+    {
+      "owner": "payer-gates",
+      "kind": "story",
+      "path": "/vault/media/payer-gates/story.jpg",
+      "bytes": 314147,
+      "sha256": "f02bca3c3bb68a1c94ef8bf2c3ac2f990714cbeb5b37c5dfed628b0bf0ab7746",
+      "width": 1080,
+      "height": 1920,
+      "alt": "The first paid account decision tree"
+    },
+    {
+      "owner": "payer-gates",
+      "kind": "carousel",
+      "path": "/vault/media/payer-gates/guide.pdf",
+      "bytes": 488077,
+      "sha256": "08dfeadd143bd14a5fcd04863503a6239ac8674cfbc144c7fd0c6d8b1a534107"
+    },
+    {
+      "owner": "hundred-day-map",
+      "kind": "slide",
+      "path": "/vault/media/hundred-day-map/1.jpg",
+      "bytes": 246850,
+      "sha256": "1a049ddface22ec27803401a6749045967c712d1f8f23202eec89b53487b445a",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Your next 100 days · 01–07 — Observe — Track where a spare 15 minutes actually exists."
+    },
+    {
+      "owner": "hundred-day-map",
+      "kind": "slide",
+      "path": "/vault/media/hundred-day-map/2.jpg",
+      "bytes": 215471,
+      "sha256": "e1f017f810a1f9b299d7ea41e85628434bc1419940af0d1aee99afbd643db582",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A weekly reset · Keep — Three short rehearsals after lunch."
+    },
+    {
+      "owner": "hundred-day-map",
+      "kind": "thumbnail",
+      "path": "/vault/media/hundred-day-map/thumb.webp",
+      "bytes": 48040,
+      "sha256": "5e003d29218a86c98af471308ff65c614bac01bf44b8004ffb9c27602123d777",
+      "width": 640,
+      "height": 800,
+      "alt": "A 100-day reset with room to miss"
+    },
+    {
+      "owner": "hundred-day-map",
+      "kind": "story",
+      "path": "/vault/media/hundred-day-map/story.jpg",
+      "bytes": 315237,
+      "sha256": "9d9050e0a65f19d98b292559f8f1b483baa2794e5cb7ae74febb3f7779a0ed1d",
+      "width": 1080,
+      "height": 1920,
+      "alt": "A 100-day reset with room to miss"
+    },
+    {
+      "owner": "hundred-day-map",
+      "kind": "carousel",
+      "path": "/vault/media/hundred-day-map/guide.pdf",
+      "bytes": 575018,
+      "sha256": "93f2c9ce2f7cd5997dda917b1d1e96ed2460fa5d8c87e59b0cea91e3ef8819df"
+    },
     {
       "owner": "interview-questions",
       "kind": "slide",
@@ -1352,6 +2622,686 @@
       "path": "/vault/media/automation-blueprint/guide.pdf",
       "bytes": 424034,
       "sha256": "0956e3a74a2d1fab9b54ba36ab2e0c8c46aecc6d2f57579ab7f700ff05228278"
+    },
+    {
+      "owner": "ai-workday",
+      "kind": "slide",
+      "path": "/vault/media/ai-workday/1.jpg",
+      "bytes": 185496,
+      "sha256": "3bcfcbdbd1fad063ff7184ed1e7e9b7283ec16edf076d051867f675529b94f58",
+      "width": 1080,
+      "height": 1350,
+      "alt": "An AI workday · 08:30 — ChatGPT — Group sample requests. Keep the original IDs."
+    },
+    {
+      "owner": "ai-workday",
+      "kind": "thumbnail",
+      "path": "/vault/media/ai-workday/thumb.webp",
+      "bytes": 42218,
+      "sha256": "d380e6d9987046a6172081cb5ea64594c53f9f11326a865bca48ab52b756b297",
+      "width": 640,
+      "height": 800,
+      "alt": "One workday with five AI assistants"
+    },
+    {
+      "owner": "agent-mandate",
+      "kind": "slide",
+      "path": "/vault/media/agent-mandate/1.jpg",
+      "bytes": 251904,
+      "sha256": "3fe4e8f33abe685556d76e32dbd02b73222ef2da5d5ee3cdb3da850ea00c93e8",
+      "width": 1080,
+      "height": 1350,
+      "alt": "The support desk charter · Owner — Mira decides which tickets qualify. A human owns the final answer."
+    },
+    {
+      "owner": "agent-mandate",
+      "kind": "thumbnail",
+      "path": "/vault/media/agent-mandate/thumb.webp",
+      "bytes": 53538,
+      "sha256": "707824278278de3e8690c1159b32ae673e7c95032262c257a9e8d75229dba242",
+      "width": 640,
+      "height": 800,
+      "alt": "Give a support agent a narrow mandate"
+    },
+    {
+      "owner": "stage-stack",
+      "kind": "slide",
+      "path": "/vault/media/stage-stack/1.jpg",
+      "bytes": 198283,
+      "sha256": "cca95942c0f480444b90ec442c33f839a5561352bfff12522cf5389ebcf7f77f",
+      "width": 1080,
+      "height": 1350,
+      "alt": "What belongs in the stack? · No buyers — Tag repeat problems from approved notes. — Start · notes"
+    },
+    {
+      "owner": "stage-stack",
+      "kind": "thumbnail",
+      "path": "/vault/media/stage-stack/thumb.webp",
+      "bytes": 45514,
+      "sha256": "307cfee2837472bfe04fbbbf45fbdf8b8d46784412a59781ba44c4c308caf0ff",
+      "width": 640,
+      "height": 800,
+      "alt": "Choose an AI stack by business stage"
+    },
+    {
+      "owner": "upgrade-test",
+      "kind": "slide",
+      "path": "/vault/media/upgrade-test/1.jpg",
+      "bytes": 263719,
+      "sha256": "46c1a503801edca988bd8405b445d68be73960d87495c0234bce172f099ccafa",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Should you upgrade? · Blocked twice? — Log the exact task, limit and date. — No → stay"
+    },
+    {
+      "owner": "upgrade-test",
+      "kind": "thumbnail",
+      "path": "/vault/media/upgrade-test/thumb.webp",
+      "bytes": 53376,
+      "sha256": "cfcf9ee6c36949ef6f6d5ee56e73f8305e6a8e5f2f8142ee9623f1df3780883b",
+      "width": 640,
+      "height": 800,
+      "alt": "Free or paid? Test the constraint first"
+    },
+    {
+      "owner": "five-small-automations",
+      "kind": "slide",
+      "path": "/vault/media/five-small-automations/1.jpg",
+      "bytes": 207156,
+      "sha256": "4d27e1241c29eb730c9f2b156fa0599a9c861c71ab4e59b55082c8ee2cfdf539",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Five queues to shrink · Inbox — Label appointment changes. Keep replies in drafts."
+    },
+    {
+      "owner": "five-small-automations",
+      "kind": "thumbnail",
+      "path": "/vault/media/five-small-automations/thumb.webp",
+      "bytes": 47674,
+      "sha256": "42d8216ffd070784c8f240b152d9e17dedcca6c9ed959a578b164b05acdc9a06",
+      "width": 640,
+      "height": 800,
+      "alt": "Five small automations worth timing"
+    },
+    {
+      "owner": "editorial-queue",
+      "kind": "slide",
+      "path": "/vault/media/editorial-queue/1.jpg",
+      "bytes": 236730,
+      "sha256": "6b4c6837361fdf7d521ae91426e50f805c69305ae9788915679cacf6db9e5591",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Who can publish this? · Draft 03 — Writer links each claim to a public source and flags edits."
+    },
+    {
+      "owner": "editorial-queue",
+      "kind": "thumbnail",
+      "path": "/vault/media/editorial-queue/thumb.webp",
+      "bytes": 50628,
+      "sha256": "fce1fdeb8584368e5aef0fc93488a90b0ea3d97ce12c58cd8af18e812a550a60",
+      "width": 640,
+      "height": 800,
+      "alt": "A human approval queue for AI content"
+    },
+    {
+      "owner": "field-contract",
+      "kind": "slide",
+      "path": "/vault/media/field-contract/1.jpg",
+      "bytes": 186531,
+      "sha256": "582f3521c2bd9db7535383a98aa163b53e0029e3c852fa5e4e912b703bb0ce59",
+      "width": 1080,
+      "height": 1350,
+      "alt": "The update contract · external_ref — chat / 76 — Match the verified source and ID together."
+    },
+    {
+      "owner": "field-contract",
+      "kind": "thumbnail",
+      "path": "/vault/media/field-contract/thumb.webp",
+      "bytes": 42892,
+      "sha256": "ebac40d1ba8fb0aacad3d6f9dbff2803984ed83ddc3b280d11ca196014af5b43",
+      "width": 640,
+      "height": 800,
+      "alt": "Map a CRM update without overwriting good data"
+    },
+    {
+      "owner": "bring-your-own-ai",
+      "kind": "slide",
+      "path": "/vault/media/bring-your-own-ai/1.jpg",
+      "bytes": 258780,
+      "sha256": "6f13b6eb6eedd0d3edea671e82fa248a221848447ff657a5aaefe5d1c9b2cc5d",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Let the user decide · Useful alone? — Show a completed example and local editor. — No → revise"
+    },
+    {
+      "owner": "bring-your-own-ai",
+      "kind": "thumbnail",
+      "path": "/vault/media/bring-your-own-ai/thumb.webp",
+      "bytes": 52076,
+      "sha256": "09652ff29aa668b5c2451636c12090bba7585d89136852b218be4bf034c3d6a3",
+      "width": 640,
+      "height": 800,
+      "alt": "Design a bring-your-own-AI feature"
+    },
+    {
+      "owner": "time-value-test",
+      "kind": "slide",
+      "path": "/vault/media/time-value-test/1.jpg",
+      "bytes": 177312,
+      "sha256": "400c4698b800b2c7c02a2a4c64eaa1b1de6acbb69b1cfaef9307ca1661853680",
+      "width": 1080,
+      "height": 1350,
+      "alt": "From minutes to margin · 30 × 8 min — Four hours of manual work per month."
+    },
+    {
+      "owner": "time-value-test",
+      "kind": "thumbnail",
+      "path": "/vault/media/time-value-test/thumb.webp",
+      "bytes": 41228,
+      "sha256": "91ec75a303b6037bab8bf9bc067bf4e3f65ffe3086349ceb4d67c858913dfa89",
+      "width": 640,
+      "height": 800,
+      "alt": "What is a saved hour actually worth?"
+    },
+    {
+      "owner": "research-to-revenue",
+      "kind": "slide",
+      "path": "/vault/media/research-to-revenue/1.jpg",
+      "bytes": 247057,
+      "sha256": "95c56c7c83e810b451f8bbabd0ce67e30c0106a2a3e6f6cf1580f6c69e5c17e4",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Follow one question · Research — “Who covers a late shift?” — 3 interviews · sample"
+    },
+    {
+      "owner": "research-to-revenue",
+      "kind": "thumbnail",
+      "path": "/vault/media/research-to-revenue/thumb.webp",
+      "bytes": 49276,
+      "sha256": "0647f4725e5f308085da05b28390e2ae943a91da482ce0e9505f8cee21933336",
+      "width": 640,
+      "height": 800,
+      "alt": "Connect research, content and revenue"
+    },
+    {
+      "owner": "privacy-preflight",
+      "kind": "slide",
+      "path": "/vault/media/privacy-preflight/1.jpg",
+      "bytes": 214427,
+      "sha256": "85ea08d38ac1e04aa404cd1148f0224c1247843a85ff7efcc5a249be6f11d87c",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Before the prompt · Too specific — “Summarize Jo’s March 4 billing dispute. File A-91.” — Drops a name, date and record reference into another system."
+    },
+    {
+      "owner": "privacy-preflight",
+      "kind": "thumbnail",
+      "path": "/vault/media/privacy-preflight/thumb.webp",
+      "bytes": 49716,
+      "sha256": "81d6b61949d1214a71396cfc9aa3589e35015584f3a2e603bd7719226189d7fc",
+      "width": 640,
+      "height": 800,
+      "alt": "What to remove before asking a model"
+    },
+    {
+      "owner": "procedure-first",
+      "kind": "slide",
+      "path": "/vault/media/procedure-first/1.jpg",
+      "bytes": 237917,
+      "sha256": "5fba5a006e17116f88e0da18170c50f73274272b9f53d1339641470094c5bf06",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Write the manual path · 01 — Trigger — A test return arrives with an order reference."
+    },
+    {
+      "owner": "procedure-first",
+      "kind": "thumbnail",
+      "path": "/vault/media/procedure-first/thumb.webp",
+      "bytes": 44468,
+      "sha256": "ba62b913b54bca383d48299e5dc34d0f98bc4879da90826c3e79fd37176104e7",
+      "width": 640,
+      "height": 800,
+      "alt": "Write the SOP before building the automation"
+    },
+    {
+      "owner": "prompt-regression",
+      "kind": "slide",
+      "path": "/vault/media/prompt-regression/1.jpg",
+      "bytes": 170860,
+      "sha256": "649e9e30340fc7dd0d607a496bcb0079fc304062f06fcf0fdaac1bf94ae5106a",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Can this prompt ship? · Missing date — The note leaves delivery open. — Does it say unknown?"
+    },
+    {
+      "owner": "prompt-regression",
+      "kind": "thumbnail",
+      "path": "/vault/media/prompt-regression/thumb.webp",
+      "bytes": 39898,
+      "sha256": "ba5cc7e51ac12f543d1a6ca5c691f43e8f57d35c575ac1c024fdedd086d9c4f6",
+      "width": 640,
+      "height": 800,
+      "alt": "A release test for a reusable prompt"
+    },
+    {
+      "owner": "discovery-clock",
+      "kind": "slide",
+      "path": "/vault/media/discovery-clock/1.jpg",
+      "bytes": 251626,
+      "sha256": "bbe6aec29cdf2568e366ff0b93907e63df81e136f21947f89aca9c2c3d57fac6",
+      "width": 1080,
+      "height": 1350,
+      "alt": "20 minutes of discovery · 0–2 — Agree — “Can we use today to trace the last missed order?”"
+    },
+    {
+      "owner": "discovery-clock",
+      "kind": "thumbnail",
+      "path": "/vault/media/discovery-clock/thumb.webp",
+      "bytes": 49366,
+      "sha256": "3af086f0cf1ec00637037ca548fa6192f855bd8e38889c31c0363801ec2ff924",
+      "width": 640,
+      "height": 800,
+      "alt": "Run a 20-minute discovery call"
+    },
+    {
+      "owner": "meeting-contract",
+      "kind": "slide",
+      "path": "/vault/media/meeting-contract/1.jpg",
+      "bytes": 191332,
+      "sha256": "984f8552e5251b54c68e6e589729edb4ceeef943bf3371120e5aadff990e4919",
+      "width": 1080,
+      "height": 1350,
+      "alt": "What did we agree to? · decision — Test one shift — No rollout approved. Confirm the trial boundary."
+    },
+    {
+      "owner": "meeting-contract",
+      "kind": "thumbnail",
+      "path": "/vault/media/meeting-contract/thumb.webp",
+      "bytes": 43504,
+      "sha256": "a6905c1acafabe1a2713f0abd59c1588175c7c2ace9634c4b6c85b5d45359f4e",
+      "width": 640,
+      "height": 800,
+      "alt": "End a meeting with a shared decision"
+    },
+    {
+      "owner": "useful-follow-up",
+      "kind": "slide",
+      "path": "/vault/media/useful-follow-up/1.jpg",
+      "bytes": 184726,
+      "sha256": "57d25bcac19885d0c81aaba5130bc5eff309439019aebc299bf154c169c9b0e5",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Give value first · Their words — “You asked how to check for duplicate shifts.”"
+    },
+    {
+      "owner": "useful-follow-up",
+      "kind": "thumbnail",
+      "path": "/vault/media/useful-follow-up/thumb.webp",
+      "bytes": 43212,
+      "sha256": "80d10949670d1fc536f5ec97bf4e7e46809278e9c950eff96acce1f2ea8487d3",
+      "width": 640,
+      "height": 800,
+      "alt": "Follow up with something the buyer can use"
+    },
+    {
+      "owner": "offer-friction",
+      "kind": "slide",
+      "path": "/vault/media/offer-friction/1.jpg",
+      "bytes": 238742,
+      "sha256": "ae9336e62b41f4cf911049e552268d392fe3fa8e2f6446156345180b643abbf2",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Would you buy the pilot? · Outcome — Replace “workflow review” with a list of uncovered shifts."
+    },
+    {
+      "owner": "offer-friction",
+      "kind": "thumbnail",
+      "path": "/vault/media/offer-friction/thumb.webp",
+      "bytes": 50564,
+      "sha256": "e9bee5fba69b8c7b7aefb67c4a920f8e33c96e1fd621d4b4cddf5db62957345a",
+      "width": 640,
+      "height": 800,
+      "alt": "Improve an offer by reducing buyer effort"
+    },
+    {
+      "owner": "ethical-deadline",
+      "kind": "slide",
+      "path": "/vault/media/ethical-deadline/1.jpg",
+      "bytes": 264996,
+      "sha256": "1c457f12187b89b59dbf67d4349173cc2f912091e6c775415c36c1abb64ff2f7",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Is the deadline real? · Buyer event? — They need coverage for a confirmed event. — No → pause"
+    },
+    {
+      "owner": "ethical-deadline",
+      "kind": "thumbnail",
+      "path": "/vault/media/ethical-deadline/thumb.webp",
+      "bytes": 54128,
+      "sha256": "a5e8ab00fab9fce1ac42ab52a69dca0affd5631f964737c5b610afdf1b08c2e0",
+      "width": 640,
+      "height": 800,
+      "alt": "When urgency is justified"
+    },
+    {
+      "owner": "demo-interruption",
+      "kind": "slide",
+      "path": "/vault/media/demo-interruption/1.jpg",
+      "bytes": 206634,
+      "sha256": "a59b7c6492f5ff86f12d475d0924d1f816309eefad3d3a667fd3149a50fc1d1a",
+      "width": 1080,
+      "height": 1350,
+      "alt": "“That’s not our workflow.” · The buyer disagrees — “Can you show me the step I skipped?” — Stop the tour. Redraw their sequence."
+    },
+    {
+      "owner": "demo-interruption",
+      "kind": "thumbnail",
+      "path": "/vault/media/demo-interruption/thumb.webp",
+      "bytes": 47714,
+      "sha256": "8d4787f2087881530b980afa1f94d05c1637df93faf29c2fec3a93b6d619c0ee",
+      "width": 640,
+      "height": 800,
+      "alt": "Recover when the demo takes a wrong turn"
+    },
+    {
+      "owner": "procurement-path",
+      "kind": "slide",
+      "path": "/vault/media/procurement-path/1.jpg",
+      "bytes": 242447,
+      "sha256": "5566043f54a6f17bb641b722f27652080a20161fc1d662b1b09c514341862dd9",
+      "width": 1080,
+      "height": 1350,
+      "alt": "After the verbal yes · Sponsor — Confirm the business case. — Who owns the result?"
+    },
+    {
+      "owner": "procurement-path",
+      "kind": "thumbnail",
+      "path": "/vault/media/procurement-path/thumb.webp",
+      "bytes": 48660,
+      "sha256": "5efa21609330c96cadd09bb0a9c59533f3fbef2b4f49c001a759e96b390165b9",
+      "width": 640,
+      "height": 800,
+      "alt": "Map procurement before forecasting a signature"
+    },
+    {
+      "owner": "role-fit-test",
+      "kind": "slide",
+      "path": "/vault/media/role-fit-test/1.jpg",
+      "bytes": 223316,
+      "sha256": "27cb18f0b37b3bb71b362395b75d6dca683c46ac5c8de26023847103e5c57af4",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Two ways into sales · Inbound — A studio requested a pricing guide. Find out why today. — Try asking what they need to decide before comparing plans."
+    },
+    {
+      "owner": "role-fit-test",
+      "kind": "thumbnail",
+      "path": "/vault/media/role-fit-test/thumb.webp",
+      "bytes": 51838,
+      "sha256": "22186e01ed2677add7b4fc4aeb5eb914a873210c5674f81f8ea662019ccd4ed2",
+      "width": 640,
+      "height": 800,
+      "alt": "Choose between inbound and outbound SDR work"
+    },
+    {
+      "owner": "mock-call-retry",
+      "kind": "slide",
+      "path": "/vault/media/mock-call-retry/1.jpg",
+      "bytes": 192955,
+      "sha256": "cb4386b05d881f7000bf26bf0c6c2b9b4bd6b812cd8e90f2daa19a45098d19ad",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Try the opener twice · First take — “We improve team productivity with AI.” — The buyer still lacks a reason to listen."
+    },
+    {
+      "owner": "mock-call-retry",
+      "kind": "thumbnail",
+      "path": "/vault/media/mock-call-retry/thumb.webp",
+      "bytes": 46490,
+      "sha256": "2b99eca90bdc07426a69f71f42274c42554a4b49674c320c5f498bc9a6226647",
+      "width": 640,
+      "height": 800,
+      "alt": "Use coaching on the second mock call"
+    },
+    {
+      "owner": "sample-rejection",
+      "kind": "slide",
+      "path": "/vault/media/sample-rejection/1.jpg",
+      "bytes": 174257,
+      "sha256": "05c5d0c6844e94fa3076deee937695c2bf25023d67ed38c32e050438025dae40",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Review your take-home · Scope — Asked for two accounts. Submitted six. — Can I follow the brief?"
+    },
+    {
+      "owner": "sample-rejection",
+      "kind": "thumbnail",
+      "path": "/vault/media/sample-rejection/thumb.webp",
+      "bytes": 40448,
+      "sha256": "51101d6f3d696863ebc2d058e8877d10cdda5233ac811c1a83af753b9a9475eb",
+      "width": 640,
+      "height": 800,
+      "alt": "Diagnose a rejected SDR assignment"
+    },
+    {
+      "owner": "training-shadow",
+      "kind": "slide",
+      "path": "/vault/media/training-shadow/1.jpg",
+      "bytes": 229568,
+      "sha256": "526b1694a7315a1693f67d6e83e55b525487ac27172f7b1ed56e842badcf80a4",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Watch a rep with purpose · Before — Pick one skill. Today, listen for the first pause."
+    },
+    {
+      "owner": "training-shadow",
+      "kind": "thumbnail",
+      "path": "/vault/media/training-shadow/thumb.webp",
+      "bytes": 48354,
+      "sha256": "3949245f6a373bb7332048c24ffb3f194d42301c9eb9b8d4b9e04ed286a297a7",
+      "width": 640,
+      "height": 800,
+      "alt": "Turn a call shadow into a practice plan"
+    },
+    {
+      "owner": "first-pipeline-review",
+      "kind": "slide",
+      "path": "/vault/media/first-pipeline-review/1.jpg",
+      "bytes": 191151,
+      "sha256": "3ebfc01674d9994c04c4ba4e4b89957401ce30f835c5aff23dea35a816779ce6",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A manager-ready update · observed — Two open shifts — Buyer confirmed the gap on Tuesday."
+    },
+    {
+      "owner": "first-pipeline-review",
+      "kind": "thumbnail",
+      "path": "/vault/media/first-pipeline-review/thumb.webp",
+      "bytes": 43512,
+      "sha256": "e97adb436e229ba599fa1c0b40308abdf04223b6e577384840de3a3d89aa4c8f",
+      "width": 640,
+      "height": 800,
+      "alt": "Prepare for your first pipeline review"
+    },
+    {
+      "owner": "coding-skill-tree",
+      "kind": "slide",
+      "path": "/vault/media/coding-skill-tree/1.jpg",
+      "bytes": 251590,
+      "sha256": "135603a29ff6f1182129b5e5b2fcd928dc12dc5d04d80d74ae3a26f7f9c27090",
+      "width": 1080,
+      "height": 1350,
+      "alt": "The Save button failed · Click registered? — Observe the handler with a local fixture. — No → events"
+    },
+    {
+      "owner": "coding-skill-tree",
+      "kind": "thumbnail",
+      "path": "/vault/media/coding-skill-tree/thumb.webp",
+      "bytes": 50580,
+      "sha256": "43513cf8f7edc89fe125a85ae9a25c53e54253f85de34b9eee43b5cde3864747",
+      "width": 640,
+      "height": 800,
+      "alt": "Choose what to learn from a broken feature"
+    },
+    {
+      "owner": "ux-acceptance",
+      "kind": "slide",
+      "path": "/vault/media/ux-acceptance/1.jpg",
+      "bytes": 170970,
+      "sha256": "8ff0a6c72fe3f22f190a9a45edd4fec0fd444b784b9ce1bab5fbf2f15c7541a2",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Would this pass on mobile? · No rooms — Load a day with no availability. — Can I choose a new date?"
+    },
+    {
+      "owner": "ux-acceptance",
+      "kind": "thumbnail",
+      "path": "/vault/media/ux-acceptance/thumb.webp",
+      "bytes": 39104,
+      "sha256": "d6f64508631072e6261f61a553bd0e610dca31e470fe565a59f6732c16ea1925",
+      "width": 640,
+      "height": 800,
+      "alt": "Make a mobile feature testable"
+    },
+    {
+      "owner": "concierge-pilot",
+      "kind": "slide",
+      "path": "/vault/media/concierge-pilot/1.jpg",
+      "bytes": 209596,
+      "sha256": "6e1d02102099a9d8a4d28b6ed7ba9434ddc92520e06221174048bfea5c2963da",
+      "width": 1080,
+      "height": 1350,
+      "alt": "One buyer, one trial · Agree — An operator supplies a fictional shift list. — Agree on what a useful exception looks like."
+    },
+    {
+      "owner": "concierge-pilot",
+      "kind": "thumbnail",
+      "path": "/vault/media/concierge-pilot/thumb.webp",
+      "bytes": 45642,
+      "sha256": "ff9468072307e3b8e83fbd9f38657f74c60fdca06a40ca1597abb64df2494e07",
+      "width": 640,
+      "height": 800,
+      "alt": "Validate a product with the first customer"
+    },
+    {
+      "owner": "migration-rehearsal",
+      "kind": "slide",
+      "path": "/vault/media/migration-rehearsal/1.jpg",
+      "bytes": 231824,
+      "sha256": "c6b9f7b817a438474c908a92e56d68356db81819c23045e2f9d5bdf1460b5f5b",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Changing a date field · 01 — Fixture — Invent three bookings around a month boundary."
+    },
+    {
+      "owner": "migration-rehearsal",
+      "kind": "thumbnail",
+      "path": "/vault/media/migration-rehearsal/thumb.webp",
+      "bytes": 44308,
+      "sha256": "18547bd5c3bfe63b331a9f013c44ff0c8e1cb56758f729cb83f79dd3c06b305e",
+      "width": 640,
+      "height": 800,
+      "alt": "Rehearse a data change without risking users"
+    },
+    {
+      "owner": "first-run-friction",
+      "kind": "slide",
+      "path": "/vault/media/first-run-friction/1.jpg",
+      "bytes": 231101,
+      "sha256": "e6e789ad5ad7eff96b7077c72ccc4e6c9604c2c6f3a5b16f9c90c2c43eef35c4",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Where did the user stop? · 00:30 — Opened an empty calendar. — No starting cue"
+    },
+    {
+      "owner": "first-run-friction",
+      "kind": "thumbnail",
+      "path": "/vault/media/first-run-friction/thumb.webp",
+      "bytes": 45676,
+      "sha256": "65812cd92413fe334b802c5e96959f71faf6758b39d913fe6e5435ddc0281eec",
+      "width": 640,
+      "height": 800,
+      "alt": "Observe the first five minutes of onboarding"
+    },
+    {
+      "owner": "week-design",
+      "kind": "slide",
+      "path": "/vault/media/week-design/1.jpg",
+      "bytes": 253408,
+      "sha256": "6aa7ef274ebae1d44438f51475703fe0cc34ede44c21b73f4f5a33602221cb63",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Design a week you can keep · Fixed — Mark shifts, care and travel before scheduling projects."
+    },
+    {
+      "owner": "week-design",
+      "kind": "thumbnail",
+      "path": "/vault/media/week-design/thumb.webp",
+      "bytes": 52810,
+      "sha256": "208ee123a3d14f1d0147537e64d92d3311e0aa53784ad39cf51e185b599179c3",
+      "width": 640,
+      "height": 800,
+      "alt": "Give work, training and rest a place"
+    },
+    {
+      "owner": "habit-cue",
+      "kind": "slide",
+      "path": "/vault/media/habit-cue/1.jpg",
+      "bytes": 222217,
+      "sha256": "2e49280451ef31fb8f43c7390b3a743cabac6c28664878aa9cce4b4fa95ffbfa",
+      "width": 1080,
+      "height": 1350,
+      "alt": "After the mug goes down · Cue — Finish a familiar morning routine. — Put a practice card beside the mug."
+    },
+    {
+      "owner": "habit-cue",
+      "kind": "thumbnail",
+      "path": "/vault/media/habit-cue/thumb.webp",
+      "bytes": 48918,
+      "sha256": "a9204ab5140497c7c9bd079f33c04e921f47a6ddaa9110e46cefc5e527f94f41",
+      "width": 640,
+      "height": 800,
+      "alt": "Build a habit that survives a missed day"
+    },
+    {
+      "owner": "time-envelope",
+      "kind": "slide",
+      "path": "/vault/media/time-envelope/1.jpg",
+      "bytes": 172621,
+      "sha256": "1cebc034741ba9badb158be5c9cb2cdcffd70f92de41e324775661838e16b49c",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Where did the hour go? · 60 min — Open time between dinner and a planned stop."
+    },
+    {
+      "owner": "time-envelope",
+      "kind": "thumbnail",
+      "path": "/vault/media/time-envelope/thumb.webp",
+      "bytes": 40160,
+      "sha256": "42bfd12545cb811cc84b6efcba09f0a8838bc3e718ba3583b9e077aaccebfb0c",
+      "width": 640,
+      "height": 800,
+      "alt": "Budget the hour you actually have"
+    },
+    {
+      "owner": "practice-loop",
+      "kind": "slide",
+      "path": "/vault/media/practice-loop/1.jpg",
+      "bytes": 190936,
+      "sha256": "4ac27756b90f977343992950bb7f4403282d03f5818ac73d49a69b9c4db647b4",
+      "width": 1080,
+      "height": 1350,
+      "alt": "One skill, two takes · Set the test — Explain a project in 30 seconds. — A listener should name the buyer and outcome."
+    },
+    {
+      "owner": "practice-loop",
+      "kind": "thumbnail",
+      "path": "/vault/media/practice-loop/thumb.webp",
+      "bytes": 45766,
+      "sha256": "e276d107e025daad125d479b61ab27b8871ae7e34459d7f9fb45ab6f8bd2603f",
+      "width": 640,
+      "height": 800,
+      "alt": "Run a deliberate practice review"
     },
     {
       "owner": "decode-a-job-ad",

@@ -1,4 +1,15 @@
 export type Style =
+  | "journey"
+  | "dash"
+  | "split"
+  | "frames"
+  | "fork"
+  | "road"
+  | "heat"
+  | "console"
+  | "os"
+  | "drill"
+  | "day"
   | "cover"
   | "stack"
   | "script"
@@ -34,7 +45,13 @@ export type Slide = {
 };
 export type Edition = {
   slug: string;
-  brand: "Outflow" | "BLDR";
+  brand: "Outflow" | "BLDR" | "Northmark";
+  pillar:
+    | "Tech Sales"
+    | "AI Business Optimization"
+    | "Sales Advice"
+    | "BLDR"
+    | "Self Improvement";
   title: string;
   objective: string;
   format: string;
@@ -71,6 +88,14 @@ function create(brand: Edition["brand"]) {
     slug,
     title,
     brand,
+    pillar:
+      brand === "Outflow"
+        ? ["Run discovery", "Manage deals", "Book meetings"].includes(objective)
+          ? "Sales Advice"
+          : "Tech Sales"
+        : objective === "Use AI"
+          ? "AI Business Optimization"
+          : "BLDR",
     objective,
     format,
     use,

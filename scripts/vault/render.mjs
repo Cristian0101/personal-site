@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
-import { editions } from "../../src/app/vault/editions.ts";
+import { editions } from "./catalog.mjs";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
@@ -28,6 +28,36 @@ function row(style, values, i) {
   const body = "<p>" + text + "</p>";
   const head = "<h2>" + title + "</h2>";
   switch (style) {
+    case "journey":
+    case "frames":
+    case "road":
+    case "drill":
+    case "fork":
+    case "console":
+    case "dash":
+    case "heat":
+    case "split":
+    case "day": {
+      const index = num(i + 1);
+      const vendor =
+        style === "day" && ["Gemini", "Claude"].includes(text)
+          ? '<img class="vendor" src="marks/' +
+            (text === "Gemini" ? "gemini.png" : "claude.svg") +
+            '">'
+          : "";
+      return (
+        "<b>" +
+        index +
+        "</b>" +
+        tag(title) +
+        "<h2>" +
+        vendor +
+        text +
+        "</h2><aside>" +
+        extra +
+        "</aside>"
+      );
+    }
     case "ratio": {
       const [a, b] = text.split("/").map(Number);
       return (
@@ -103,19 +133,36 @@ function art(e, i, story = false) {
   const { style, heading, rows, takeaway, art } = slides[i];
   const logo = brand.toLowerCase();
   const columns =
-    brand === "Outflow"
-      ? ["Hear", "Respond", "Next question"]
-      : ["Case", "Response", "Check"];
+    e.format === "Test matrix"
+      ? ["Case", "Example", "Check"]
+      : brand === "Outflow"
+        ? ["Hear", "Respond", "Next question"]
+        : ["Case", "Response", "Check"];
   const matrixHead =
     '<div class="key">' +
     columns.map((label) => "<span>" + label + "</span>").join("") +
     "</div>";
+  const personal = e.pillar === "Self Improvement";
+  const destination = personal
+    ? "The Vault / Practice Lab"
+    : brand === "Outflow"
+      ? "outflow.academy/free"
+      : "bldr.academy/lite";
+  const annotation = {
+    dash: "Illustration · Sample week",
+    console: "Illustration · Test record",
+    heat: "Illustrative ratings",
+    day: "Example day · Manual steps",
+    frames: "Practice case",
+    drill: "Rehearsal",
+    os: "Operating board",
+  }[style];
   return `<article class="art ${brand} ${style} ${story ? "story" : ""}">
- ${["stack", "flow", "orbit", "board", "map", "ladder"].includes(style) ? grid : ""}${art ? '<img class="photo" src="' + image(art) + '">' : ""}
+ ${["stack", "flow", "orbit", "board", "map", "ladder", "journey", "fork", "dash", "road", "os"].includes(style) ? grid : ""}${art ? '<img class="photo" src="' + image(art) + '">' : ""}
  ${style === "script" ? '<div class="quote">“</div>' : ""}
  <header><img src="${mark(logo)}"><strong>${brand.toUpperCase()}</strong><span>${esc(e.objective)}</span></header>
  <main>${style === "prompt" ? '<div class="terminal"><b></b><b></b><b></b><span>Role brief</span></div>' : ""}${style === "cover" ? '<div class="big">' + (e.slug === "interview-questions" ? "10" : "15") + "</div>" : ""}
- <h1>${esc(heading)}</h1><div class="rows">${style === "matrix" ? matrixHead : ""}${style === "orbit" ? '<img class="orb" src="' + mark(logo) + '">' : ""}${
+ <h1>${esc(heading)}</h1>${annotation ? '<div class="caption">' + annotation + "</div>" : ""}<div class="rows">${style === "matrix" ? matrixHead : ""}${style === "orbit" ? '<img class="orb" src="' + mark(logo) + '">' : ""}${
    style === "wave"
      ? '<svg class="waveform" viewBox="0 0 960 270">' +
        Array.from({ length: 118 }, (_, x) => {
@@ -137,7 +184,7 @@ function art(e, i, story = false) {
  }${rows.map((a, j) => '<div class="row">' + row(style, a, j) + "</div>").join("")}</div>
  </main><div class="lesson">${esc(takeaway)}</div>
  ${story ? '<div class="follow"><div class="eyebrow">Try this next</div><p>' + esc(e.next) + "</p></div>" : ""}
- <footer><img src="${mark("northmark")}"><span>Northmark Vault</span><b>${brand === "BLDR" ? "bldr.academy/lite" : "outflow.academy/free"}</b>${num(i + 1)} / ${num(slides.length)}</footer></article>`;
+ <footer><img src="${mark("northmark")}"><span>Northmark Vault</span><b>${destination}</b>${num(i + 1)} / ${num(slides.length)}</footer></article>`;
 }
 async function mount(p, html) {
   await p.evaluate(async (markup) => {

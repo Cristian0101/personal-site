@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
-import { editions } from "../../src/app/vault/editions.ts";
+import { editions } from "./catalog.mjs";
+import { labs } from "../../src/app/vault/lab/data.ts";
+import { editions as original } from "../../src/app/vault/editions.ts";
 import { library } from "../../src/app/vault/library.ts";
 
 const root = "public/vault/";
@@ -16,6 +18,20 @@ assert.deepEqual(
   (await readdir(root + "media")).filter((n) => !n.startsWith(".")).sort(),
   editions.map((e) => e.slug).sort(),
 );
+const previous = new Set(original.map((x) => x.slug));
+const added = editions.filter((e) => !previous.has(e.slug));
+const pillars = {
+  "AI Business Optimization": 15,
+  "Sales Advice": 8,
+  "Tech Sales": 6,
+  BLDR: 6,
+  "Self Improvement": 5,
+};
+for (const [name, min] of Object.entries(pillars))
+  assert(added.filter((e) => e.pillar === name).length >= min);
+assert(!["archive", "lab", "cards"].some((route) => slugs.has(route)));
+assert.equal(new Set(labs.map((e) => e.id)).size, 8);
+for (const lab of labs) assert(editions.some((e) => e.slug === lab.guide));
 const assets = [],
   unique = new Set();
 async function file(owner, kind, path, w, h, alt) {
@@ -80,10 +96,16 @@ const totals = Object.fromEntries(
 );
 const manifest = {
   totals,
+  original: original.length,
+  added: added.length,
+  exercises: labs.map(({ id, title, guide }) => ({ id, title, guide })),
   visuals: editions.map((e) => ({
     slug: e.slug,
     title: e.title,
     brand: e.brand,
+    pillar: e.pillar,
+    series: previous.has(e.slug) ? "original" : "v3",
+    layouts: e.slides.map((s) => s.style),
     format: e.format,
     objective: e.objective,
     featured: e.featured,

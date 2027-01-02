@@ -21,6 +21,9 @@ export default function Vault({ children }: { children: React.ReactNode }) {
         </Link>
         <nav aria-label="Vault">
           <Link href="/vault">The Vault</Link>
+          <Link className="lab-jump" href="/vault/lab">
+            Practice Lab ↗
+          </Link>
           <Link href="/vault#packs">
             Free packs <span aria-hidden>↗</span>
           </Link>
@@ -39,6 +42,7 @@ export default function Vault({ children }: { children: React.ReactNode }) {
           />
           Northmark Vault
         </Link>
+        <Link href="/vault/archive">Template archive</Link>
         <Link href="#top">Back to top ↑</Link>
       </footer>
     </main>
