@@ -1,4 +1,5 @@
 "use client";
+import { SquaresFour } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { primarySections, librarySections, moreSections, profileLinks } from "@/lib/nav";
@@ -46,10 +47,11 @@ export function Header() {
               <Link
                 key={href}
                 className={moreSections.some((item) => item.href === href) ? "menu-more" : undefined}
-                prefetch={editorial ? null : false}
+                prefetch={editorial && href !== "/vault" ? null : false}
                 href={current && path === "/northmark" ? "#top" : href}
                 aria-current={current ? "page" : undefined}
               >
+                {href === "/vault" && <SquaresFour size="1.1em" weight="bold" aria-hidden />}
                 {label}
               </Link>
             );

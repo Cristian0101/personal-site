@@ -52,9 +52,17 @@ try {
       await width(w);
       await go(entry);
       await size();
-      const link = p.locator('a[href="/vault"]').first();
-      await link.evaluate((e) => e.scrollIntoView({ block: "center" }));
-      await link.click();
+      if (entry === "/") {
+        const topLink = p.getByRole("navigation", { name: "Primary" })
+          .getByRole("link", { name: "The Vault", exact: true });
+        assert.equal(await topLink.getAttribute("href"), "/vault");
+        assert(await topLink.isVisible());
+        assert(await p.locator('main a[href="/vault"]').isVisible());
+        await topLink.focus();
+        await p.keyboard.press("Enter");
+      } else {
+        await p.locator('main a[href="/vault"]').click();
+      }
       await btn("All visuals").waitFor();
       await p.locator('a[href="/vault#library"]').click();
       await p.waitForURL("**/vault#library");
